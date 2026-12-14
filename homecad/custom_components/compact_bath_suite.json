@@ -1,0 +1,20 @@
+{
+  "name": "Compact Bath Suite",
+  "width": 2.5,
+  "height": 2.2,
+  "walls": [
+    { "x1": 0, "y1": 0, "x2": 2.5, "y2": 0, "thickness": 0.12, "wallType": "interior" },
+    { "x1": 2.5, "y1": 0, "x2": 2.5, "y2": 2.2, "thickness": 0.12, "wallType": "interior" },
+    { "x1": 2.5, "y1": 2.2, "x2": 0, "y2": 2.2, "thickness": 0.12, "wallType": "interior" },
+    { "x1": 0, "y1": 2.2, "x2": 0, "y2": 0, "thickness": 0.12, "wallType": "interior" }
+  ],
+  "rooms": [
+    { "name": "Bathroom", "category": "bathroom", "finish": "tile", "x": 0, "y": 0, "w": 2.5, "h": 2.2 }
+  ],
+  "items": [
+    { "type": "door_swing", "name": "Swing Door", "ref": "D", "x": 0.65, "y": 2.2, "w": 0.75, "h": 0.14, "rotation": 0, "flipX": false, "val": "750mm" },
+    { "type": "toilet", "name": "WC", "ref": "P1", "x": 2.0, "y": 0.5, "w": 0.5, "h": 0.7, "rotation": 0 },
+    { "type": "basin", "name": "Wash Basin", "ref": "P2", "x": 0.7, "y": 0.35, "w": 0.65, "h": 0.5, "rotation": 0 },
+    { "type": "shower", "name": "Shower", "ref": "P3", "x": 1.95, "y": 1.65, "w": 0.9, "h": 0.9, "rotation": 0 }
+  ]
+}

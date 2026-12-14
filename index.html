@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAD Studio • HomeCAD & ProtoBoard CAD</title>
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --panel-bg: #0f172a;
+      --panel-border: #1e293b;
+      --card-bg: #162033;
+      --card-hover: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.10), transparent 42%),
+                  radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.09), transparent 40%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--panel-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #0369a1;
+      color: #bae6fd;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .pill-link:hover {
+      border-color: var(--accent);
+      background: #24334a;
+      transform: translateY(-1px);
+    }
+
+    .pill-link.homecad:hover {
+      border-color: var(--emerald);
+    }
+
+    .pill-link.protocad:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 6px 2px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 3.4vw, 36px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.4px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 780px;
+      line-height: 1.6;
+    }
+
+    /* STUDIO SELECTION GRID */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .studio-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .studio-card:hover {
+      transform: translateY(-2px);
+      border-color: #334155;
+    }
+
+    .studio-card.selected-homecad {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 16px 36px rgba(16, 185, 129, 0.10);
+    }
+
+    .studio-card.selected-protocad {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3), 0 16px 36px rgba(56, 189, 248, 0.12);
+    }
+
+    .studio-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .studio-icon-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .studio-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .studio-icon.homecad {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(2, 132, 199, 0.25));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .studio-icon.protocad {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .studio-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .studio-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .studio-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      white-space: nowrap;
+    }
+
+    .studio-desc {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #162033;
+      border: 1px solid #26354d;
+      color: #cbd5e1;
+    }
+
+    .studio-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .studio-stats {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .studio-stats strong {
+      color: var(--text-main);
+    }
+
+    .btn-launch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-launch:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-launch.homecad {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+    }
+
+    .btn-launch.protocad {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #082f49;
+    }
+
+    /* DYNAMIC WORKSPACE INSPECTOR (COMPONENTS & OPTIONS PREVIEW) */
+    .inspector-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--panel-border);
+      padding-bottom: 14px;
+    }
+
+    .inspector-tabs {
+      display: inline-flex;
+      background: #090d16;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .inspector-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .inspector-tab.active-homecad {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .inspector-tab.active-protocad {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .inspector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-card {
+      background: var(--card-bg);
+      border: 1px solid #26354d;
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sub-card h3 {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+    }
+
+    .sub-card.homecad h3 {
+      color: #34d399;
+    }
+
+    .list-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: rgba(9, 13, 22, 0.55);
+      border: 1px solid #1e293b;
+      text-decoration: none;
+    }
+
+    a.list-item:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .list-item small {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .hardware-banner {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(22, 32, 51, 0.95));
+      border: 1px solid #26354d;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hardware-banner-info h3 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hardware-banner-info p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid #334155;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #7dd3fc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 24px 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--panel-border);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo">◈</div>
+      <span class="brand-title">CAD STUDIO</span>
+      <span class="brand-badge" id="studioVersionBadge">UNIFIED</span>
+    </div>
+
+    <div class="header-actions">
+      <a class="pill-link homecad" href="/homecad/">🏠 Open HomeCAD</a>
+      <a class="pill-link protocad" href="/protocad/">⚡ Open ProtoBoard CAD</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-eyebrow">Unified Local-First CAD Workspace</div>
+      <h1>Choose a CAD Studio to launch its components, tools &amp; project options</h1>
+      <p>
+        <strong>CAD Studio</strong> merges <strong>HomeCAD</strong> (Architectural Floorplans &amp; 3D WebGL Buildings) and
+        <strong>ProtoBoard CAD</strong> (Perfboard Circuits &amp; Universal IR Remote Hardware) under one unified FastAPI host.
+        Select a studio below to preview its component library, toolbar options, and saved projects—or jump straight into editing.
+      </p>
+    </section>
+
+    <section class="studio-grid">
+      <article class="studio-card selected-homecad" id="cardHomecad" onclick="selectStudio('homecad')">
+        <div class="studio-top">
+          <div class="studio-icon-wrap">
+            <div class="studio-icon homecad">🏠</div>
+            <div>
+              <div class="studio-name">HomeCAD</div>
+              <div class="studio-subtitle">Architectural Floorplan &amp; 3D Building Studio</div>
+            </div>
+          </div>
+          <span class="studio-tag">Architecture · 2D / 3D</span>
+        </div>
+
+        <p class="studio-desc">
+          Design multi-floor building plans with smart wall snapping, room area zones, doors &amp; windows, staircases,
+          furniture, electrical/plumbing fixtures, architectural code checks, and an interactive 3D WebGL cutaway viewer.
+        </p>
+
+        <div class="chip-group">
+          <span class="chip">Walls &amp; Rooms</span>
+          <span class="chip">Doors, Windows &amp; Stairs</span>
+          <span class="chip">Furniture, Kitchen &amp; Bath</span>
+          <span class="chip">3D WebGL Orbit</span>
+          <span class="chip">Metric / Imperial</span>
+          <span class="chip">SVG Export &amp; BOM</span>
+        </div>
+
+        <div class="studio-footer">
+          <div class="studio-stats" id="homecadStats">Loading models...</div>
+          <a class="btn-launch homecad" href="/homecad/" onclick="event.stopPropagation()">Launch HomeCAD →</a>
+        </div>
+      </article>
+
+      <article class="studio-card" id="cardProtocad" onclick="selectStudio('protocad')">
+        <div class="studio-top">
+          <div class="studio-icon-wrap">
+            <div class="studio-icon protocad">⚡</div>
+            <div>
+              <div class="studio-name">ProtoBoard CAD</div>
+              <div class="studio-subtitle">Universal 2.54mm Perfboard &amp; PCB Prototyping</div>
+            </div>
+          </div>
+          <span class="studio-tag">Electronics · Top / Bottom / X-Ray</span>
+        </div>
+
+        <p class="studio-desc">
+          Lay out dual-sided 2.54mm perfboards with RP2040 Pico, ESP32 variants, PCF8575 breakouts, discrete passives,
+          tactile keypads, IR optics, netlist/DRC validation, solder joint inspection, and interactive BOM reports.
+        </p>
+
+        <div class="chip-group">
+          <span class="chip">Pico / ESP32 / PCF8575</span>
+          <span class="chip">SMD &amp; Through-Hole</span>
+          <span class="chip">Top / Bottom / X-Ray</span>
+          <span class="chip">Orthogonal Wiring</span>
+          <span class="chip">Netlist &amp; DRC Check</span>
+          <span class="chip">Custom Modules</span>
+        </div>
+
+        <div class="studio-footer">
+          <div class="studio-stats" id="protocadStats">Loading models...</div>
+          <a class="btn-launch protocad" href="/protocad/" onclick="event.stopPropagation()">Launch ProtoBoard CAD →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="inspector-panel">
+      <div class="inspector-head">
+        <div>
+          <h2 id="inspectorTitle" style="font-size:16px; font-weight:800;">HomeCAD — Active Components, Options &amp; Saved Models</h2>
+          <p id="inspectorSubtitle" style="font-size:12.5px; color:var(--text-muted); margin-top:3px;">
+            Switch between HomeCAD and ProtoBoard CAD to see how the workspace palette, tools, and storage adapt.
+          </p>
+        </div>
+
+        <div class="inspector-tabs">
+          <button type="button" class="inspector-tab active-homecad" id="tabHomecad" onclick="selectStudio('homecad')">🏠 HomeCAD</button>
+          <button type="button" class="inspector-tab" id="tabProtocad" onclick="selectStudio('protocad')">⚡ ProtoBoard CAD</button>
+        </div>
+      </div>
+
+      <div class="inspector-grid" id="inspectorGrid"></div>
+    </section>
+
+    <section class="hardware-banner">
+      <div class="hardware-banner-info">
+        <h3>📡 Included Hardware Project: Universal IR Remote (Raspberry Pi Pico RP2040)</h3>
+        <p>
+          MicroPython firmware (<code>universal-ir-remote/controller code/</code>) and perfboard layout
+          (<code>circuit_default.json</code>) are bundled in this workspace.
+        </p>
+      </div>
+      <a class="pill-link protocad" href="/protocad/?model=circuit_default.json">Open IR Remote Perfboard Layout →</a>
+    </section>
+  </main>
+
+  <footer>
+    CAD Studio • Unified HomeCAD &amp; ProtoBoard CAD Host · Switch studios anytime from the top bar inside either editor.
+  </footer>
+
+  <script>
+    const STUDIO_PROFILES = {
+      homecad: {
+        title: "HomeCAD — Active Components, Options & Saved Models",
+        subtitle: "Architectural floorplan tools, building library categories, and floorplan JSON storage in homecad/.",
+        accentClass: "homecad",
+        launchUrl: "/homecad/",
+        components: [
+          { name: "Openings & Structure", detail: "Swing/Double/Sliding Doors, Windows, Columns, Stairs" },
+          { name: "Living & Bedroom", detail: "Sofas, Beds, Wardrobes, Dining Sets, Desks" },
+          { name: "Kitchen & Bath", detail: "Counters, Hob, Sink, Fridge, WC, Basin, Shower" },
+          { name: "Electrical & Site", detail: "Split AC, Ceiling Lights, Smart/IR Hub, Parking, Planters" },
+        ],
+        options: [
+          { name: "Drawing Tools", detail: "Select (V), Wall (W), Room Zone (M), Dim (D), Text (T)" },
+          { name: "2D / 3D & Multi-Floor", detail: "2D Blueprint, 3D WebGL Orbit & Cutaway, Ghost Underlay" },
+          { name: "Units & Themes", detail: "Metric (m/m²) / Imperial (ft-in), 4 Blueprint Themes" },
+          { name: "Verification & Export", detail: "Architectural Code Check, Area BOM, SVG & JSON" },
+        ],
+      },
+      protocad: {
+        title: "ProtoBoard CAD — Active Components, Options & Saved Models",
+        subtitle: "Electronics perfboard parts, layer & wiring controls, and circuit JSON storage in protocad/.",
+        accentClass: "protocad",
+        launchUrl: "/protocad/",
+        components: [
+          { name: "MCUs & Breakouts", detail: "RP2040 Pico, ESP32 Variants, PCF8575 I2C Expander" },
+          { name: "Optics & IR Hardware", detail: "940nm IR LEDs, VS1838B Receiver, WS2812B RGB Strip" },
+          { name: "Switches & Discretes", detail: "Tactile 4.5mm Buttons, 2N2222 NPN, 1206 SMD & Axial R" },
+          { name: "Power & Headers", detail: "Battery Leads, Pin Headers, Bus Rails, Custom Modules" },
+        ],
+        options: [
+          { name: "Routing Tools", detail: "Select (V), Solder Weld (S), Orthogonal Wire (W)" },
+          { name: "Board Layer Views", detail: "Top Component (1), Bottom Mirrored (2), X-Ray (3)" },
+          { name: "Grid & Board Themes", detail: "Configurable Cols × Rows, Amber / Green / Blue / Slate" },
+          { name: "Verification & Export", detail: "Circuit Netlist & DRC Check, Electronics BOM & JSON" },
+        ],
+      },
+    };
+
+    let activeStudio = "homecad";
+    let studioApiData = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function selectStudio(studioId) {
+      activeStudio = studioId === "protocad" ? "protocad" : "homecad";
+      document.getElementById("cardHomecad").classList.toggle("selected-homecad", activeStudio === "homecad");
+      document.getElementById("cardProtocad").classList.toggle("selected-protocad", activeStudio === "protocad");
+
+      const tabH = document.getElementById("tabHomecad");
+      const tabP = document.getElementById("tabProtocad");
+      tabH.className = "inspector-tab" + (activeStudio === "homecad" ? " active-homecad" : "");
+      tabP.className = "inspector-tab" + (activeStudio === "protocad" ? " active-protocad" : "");
+
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const profile = STUDIO_PROFILES[activeStudio];
+      document.getElementById("inspectorTitle").textContent = profile.title;
+      document.getElementById("inspectorSubtitle").textContent = profile.subtitle;
+
+      const live = studioApiData && studioApiData.studios ? studioApiData.studios[activeStudio] : null;
+      const models = live ? live.models : [];
+      const custom = live ? live.custom_components : [];
+
+      const modelRows = models.length
+        ? models.map(name => `
+            <a class="list-item" href="/${activeStudio}/?model=${encodeURIComponent(name)}">
+              <span>📄 ${escapeHtml(name)}</span>
+              <small>Open →</small>
+            </a>
+          `).join("")
+        : `<div class="list-item"><span>No saved models yet</span><small>Open editor</small></div>`;
+
+      const customRows = custom.length
+        ? custom.map(c => `
+            <div class="list-item">
+              <span>🧩 ${escapeHtml(c.name || c.filename)}</span>
+              <small>${escapeHtml(c.filename)}</small>
+            </div>
+          `).join("")
+        : `<div class="list-item"><span>No custom blocks yet</span><small>Save in editor</small></div>`;
+
+      document.getElementById("inspectorGrid").innerHTML = `
+        <div class="sub-card ${profile.accentClass}">
+          <h3>Component Palette</h3>
+          <div class="list-items">
+            ${profile.components.map(item => `
+              <div class="list-item" style="flex-direction:column; align-items:flex-start; gap:2px;">
+                <strong>${escapeHtml(item.name)}</strong>
+                <small>${escapeHtml(item.detail)}</small>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="sub-card ${profile.accentClass}">
+          <h3>Studio Options &amp; Tools</h3>
+          <div class="list-items">
+            ${profile.options.map(item => `
+              <div class="list-item" style="flex-direction:column; align-items:flex-start; gap:2px;">
+                <strong>${escapeHtml(item.name)}</strong>
+                <small>${escapeHtml(item.detail)}</small>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="sub-card ${profile.accentClass}">
+          <h3>Saved Models &amp; Custom Blocks</h3>
+          <div class="list-items">
+            ${modelRows}
+            ${customRows}
+          </div>
+          <a class="btn-launch ${profile.accentClass}" href="${profile.launchUrl}" style="justify-content:center; margin-top:auto;">
+            Open ${activeStudio === "homecad" ? "HomeCAD" : "ProtoBoard CAD"} Workspace →
+          </a>
+        </div>
+      `;
+    }
+
+    async function loadStudioOverview() {
+      try {
+        const res = await fetch("/api/studio");
+        if (!res.ok) throw new Error("Failed to load studio overview");
+        studioApiData = await res.json();
+
+        if (studioApiData.version) {
+          document.getElementById("studioVersionBadge").textContent = studioApiData.version;
+        }
+
+        const hc = studioApiData.studios.homecad;
+        const pc = studioApiData.studios.protocad;
+        document.getElementById("homecadStats").innerHTML =
+          `<strong>${hc.models.length}</strong> model(s) · <strong>${hc.custom_components.length}</strong> custom block(s)`;
+        document.getElementById("protocadStats").innerHTML =
+          `<strong>${pc.models.length}</strong> model(s) · <strong>${pc.custom_components.length}</strong> custom module(s)`;
+      } catch (err) {
+        document.getElementById("homecadStats").textContent = "Ready";
+        document.getElementById("protocadStats").textContent = "Ready";
+      }
+      renderInspector();
+    }
+
+    renderInspector();
+    loadStudioOverview();
+  </script>
+</body>
+
+</html>

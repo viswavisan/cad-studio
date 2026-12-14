@@ -1,0 +1,2451 @@
+{
+  "board": {
+    "cols": 22,
+    "rows": 65
+  },
+  "boardTheme": "amber",
+  "customBoardColor": "#c98954",
+  "viewMode": "light",
+  "components": {
+    "pico": {
+      "id": "pico",
+      "type": "pico",
+      "name": "RP2040 Pico",
+      "ref": "U1",
+      "col": "B",
+      "row": 15,
+      "rotation": 90
+    },
+    "led1": {
+      "id": "led1",
+      "type": "ir_led",
+      "name": "IR LED 1",
+      "ref": "LED1",
+      "col": "Q",
+      "row": 1,
+      "rotation": 0
+    },
+    "led2": {
+      "id": "led2",
+      "type": "ir_led",
+      "name": "IR LED 2",
+      "ref": "LED2",
+      "col": "T",
+      "row": 2,
+      "rotation": 0,
+      "leadExt": 1
+    },
+    "r1": {
+      "id": "r1",
+      "type": "resistor",
+      "name": "R1 (220Ω Base)",
+      "ref": "R1",
+      "col": "P",
+      "row": 4,
+      "rotation": 90,
+      "val": "220Ω"
+    },
+    "r2": {
+      "id": "r2",
+      "type": "resistor",
+      "name": "R2 (22Ω Limiter)",
+      "ref": "R2",
+      "col": "O",
+      "row": 1,
+      "rotation": 0,
+      "val": "22Ω"
+    },
+    "r3": {
+      "id": "r3",
+      "type": "resistor",
+      "name": "R3 (22Ω Limiter)",
+      "ref": "R3",
+      "col": "O",
+      "row": 2,
+      "rotation": 0,
+      "val": "22Ω"
+    },
+    "q1": {
+      "id": "q1",
+      "type": "q1",
+      "name": "2N2222 Transistor",
+      "ref": "Q1",
+      "col": "O",
+      "row": 3,
+      "rotation": 180
+    },
+    "battery_18650_1": {
+      "id": "battery_18650_1",
+      "type": "battery_18650",
+      "name": "18650 Battery (3.7V 2000mAh)",
+      "ref": "BAT1",
+      "col": "B",
+      "row": 9,
+      "rotation": 270,
+      "val": "2000mAh"
+    },
+    "tp4056_1": {
+      "id": "tp4056_1",
+      "type": "tp4056",
+      "name": "TP4056 Li-ion Charger",
+      "ref": "U1",
+      "col": "A",
+      "row": 1,
+      "rotation": 0,
+      "val": ""
+    },
+    "button_1": {
+      "id": "button_1",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW1",
+      "col": "D",
+      "row": 42,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_2": {
+      "id": "button_2",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW2",
+      "col": "R",
+      "row": 26,
+      "rotation": 270,
+      "val": "K"
+    },
+    "button_3": {
+      "id": "button_3",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW3",
+      "col": "K",
+      "row": 28,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_4": {
+      "id": "button_4",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW4",
+      "col": "D",
+      "row": 26,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_5": {
+      "id": "button_5",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW5",
+      "col": "F",
+      "row": 32,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_6": {
+      "id": "button_6",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW6",
+      "col": "K",
+      "row": 32,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_7": {
+      "id": "button_7",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW7",
+      "col": "P",
+      "row": 32,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_8": {
+      "id": "button_8",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW8",
+      "col": "K",
+      "row": 36,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_9": {
+      "id": "button_9",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW9",
+      "col": "D",
+      "row": 38,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_10": {
+      "id": "button_10",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW10",
+      "col": "R",
+      "row": 38,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_11": {
+      "id": "button_11",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW11",
+      "col": "K",
+      "row": 42,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_12": {
+      "id": "button_12",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW12",
+      "col": "K",
+      "row": 46,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_13": {
+      "id": "button_13",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW13",
+      "col": "R",
+      "row": 42,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_14": {
+      "id": "button_14",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW14",
+      "col": "D",
+      "row": 46,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_15": {
+      "id": "button_15",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW15",
+      "col": "R",
+      "row": 46,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_16": {
+      "id": "button_16",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW16",
+      "col": "D",
+      "row": 50,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_17": {
+      "id": "button_17",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW17",
+      "col": "K",
+      "row": 50,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_18": {
+      "id": "button_18",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW18",
+      "col": "R",
+      "row": 50,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_19": {
+      "id": "button_19",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW19",
+      "col": "K",
+      "row": 54,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_20": {
+      "id": "button_20",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW20",
+      "col": "D",
+      "row": 54,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_21": {
+      "id": "button_21",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW21",
+      "col": "R",
+      "row": 54,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_22": {
+      "id": "button_22",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW22",
+      "col": "D",
+      "row": 58,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_23": {
+      "id": "button_23",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW23",
+      "col": "K",
+      "row": 58,
+      "rotation": 90,
+      "val": "K"
+    },
+    "button_24": {
+      "id": "button_24",
+      "type": "button",
+      "name": "Tactile Switch",
+      "ref": "SW24",
+      "col": "R",
+      "row": 58,
+      "rotation": 90,
+      "val": "K"
+    },
+    "rx1_1": {
+      "id": "rx1_1",
+      "type": "rx1",
+      "name": "TSOP38238 Receiver",
+      "ref": "RX1",
+      "col": "M",
+      "row": 4,
+      "rotation": 0,
+      "val": ""
+    },
+    "slide_switch_1": {
+      "id": "slide_switch_1",
+      "type": "slide_switch",
+      "name": "Power Slide Switch (SPDT)",
+      "ref": "SW_PWR",
+      "col": "L",
+      "row": 1,
+      "rotation": 0,
+      "state": "left"
+    }
+  },
+  "wires": [
+    {
+      "id": "wire_1796104192981_x6yf",
+      "from": {
+        "col": "D",
+        "row": 25
+      },
+      "to": {
+        "col": "D",
+        "row": 59
+      },
+      "color": "#38bdf8",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104227144_r8dx",
+      "from": {
+        "col": "S",
+        "row": 26
+      },
+      "to": {
+        "col": "S",
+        "row": 59
+      },
+      "color": "#38bdf8",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104547005_o2e2",
+      "from": {
+        "col": "F",
+        "row": 45
+      },
+      "to": {
+        "col": "Q",
+        "row": 45
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104555024_w8h1",
+      "from": {
+        "col": "F",
+        "row": 49
+      },
+      "to": {
+        "col": "Q",
+        "row": 49
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104564303_t4kl",
+      "from": {
+        "col": "F",
+        "row": 53
+      },
+      "to": {
+        "col": "Q",
+        "row": 53
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104574705_dczk",
+      "from": {
+        "col": "F",
+        "row": 57
+      },
+      "to": {
+        "col": "Q",
+        "row": 57
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104581821_xf1z",
+      "from": {
+        "col": "F",
+        "row": 61
+      },
+      "to": {
+        "col": "Q",
+        "row": 61
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104634126_xmgz",
+      "from": {
+        "col": "L",
+        "row": 35
+      },
+      "to": {
+        "col": "L",
+        "row": 32
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104643377_iidv",
+      "from": {
+        "col": "L",
+        "row": 39
+      },
+      "to": {
+        "col": "L",
+        "row": 36
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104662685_4ya5",
+      "from": {
+        "col": "L",
+        "row": 45
+      },
+      "to": {
+        "col": "L",
+        "row": 42
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104675928_232b",
+      "from": {
+        "col": "L",
+        "row": 49
+      },
+      "to": {
+        "col": "L",
+        "row": 46
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104686401_wozp",
+      "from": {
+        "col": "L",
+        "row": 50
+      },
+      "to": {
+        "col": "L",
+        "row": 53
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104717984_9y9l",
+      "from": {
+        "col": "L",
+        "row": 54
+      },
+      "to": {
+        "col": "L",
+        "row": 57
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104726728_djjw",
+      "from": {
+        "col": "L",
+        "row": 58
+      },
+      "to": {
+        "col": "L",
+        "row": 61
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104777511_nx6b",
+      "from": {
+        "col": "L",
+        "row": 41
+      },
+      "to": {
+        "col": "L",
+        "row": 39
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104821051_iyxl",
+      "from": {
+        "col": "R",
+        "row": 26
+      },
+      "to": {
+        "col": "R",
+        "row": 25
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104890852_fw73",
+      "from": {
+        "col": "E",
+        "row": 31
+      },
+      "to": {
+        "col": "R",
+        "row": 31
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104892454_1zps",
+      "from": {
+        "col": "R",
+        "row": 31
+      },
+      "to": {
+        "col": "R",
+        "row": 28
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104908435_yw7r",
+      "from": {
+        "col": "E",
+        "row": 31
+      },
+      "to": {
+        "col": "E",
+        "row": 28
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104949489_xs6j",
+      "from": {
+        "col": "F",
+        "row": 32
+      },
+      "to": {
+        "col": "D",
+        "row": 32
+      },
+      "color": "#38bdf8",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104957006_g32w",
+      "from": {
+        "col": "S",
+        "row": 32
+      },
+      "to": {
+        "col": "Q",
+        "row": 32
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796104994461_mw93",
+      "from": {
+        "col": "G",
+        "row": 34
+      },
+      "to": {
+        "col": "G",
+        "row": 35
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105001288_8f7b",
+      "from": {
+        "col": "P",
+        "row": 35
+      },
+      "to": {
+        "col": "P",
+        "row": 34
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105176027_vlua",
+      "from": {
+        "col": "G",
+        "row": 32
+      },
+      "to": {
+        "col": "G",
+        "row": 22
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105214851_1cnv",
+      "from": {
+        "col": "H",
+        "row": 41
+      },
+      "to": {
+        "col": "H",
+        "row": 22
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105244996_cvji",
+      "from": {
+        "col": "M",
+        "row": 49
+      },
+      "to": {
+        "col": "M",
+        "row": 22
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105305196_ht4f",
+      "from": {
+        "col": "N",
+        "row": 53
+      },
+      "to": {
+        "col": "N",
+        "row": 24
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105307216_yoth",
+      "from": {
+        "col": "N",
+        "row": 24
+      },
+      "to": {
+        "col": "O",
+        "row": 22
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105324703_8prp",
+      "from": {
+        "col": "P",
+        "row": 22
+      },
+      "to": {
+        "col": "O",
+        "row": 24
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105328543_8mx5",
+      "from": {
+        "col": "O",
+        "row": 24
+      },
+      "to": {
+        "col": "O",
+        "row": 57
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105373706_xb2f",
+      "from": {
+        "col": "S",
+        "row": 26
+      },
+      "to": {
+        "col": "S",
+        "row": 24
+      },
+      "color": "#38bdf8",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105380554_5l6s",
+      "from": {
+        "col": "S",
+        "row": 24
+      },
+      "to": {
+        "col": "R",
+        "row": 22
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105422746_sdst",
+      "from": {
+        "col": "I",
+        "row": 24
+      },
+      "to": {
+        "col": "I",
+        "row": 61
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105481695_48j5",
+      "from": {
+        "col": "D",
+        "row": 25
+      },
+      "to": {
+        "col": "D",
+        "row": 24
+      },
+      "color": "#38bdf8",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105482841_csvr",
+      "from": {
+        "col": "D",
+        "row": 24
+      },
+      "to": {
+        "col": "E",
+        "row": 22
+      },
+      "color": "#38bdf8",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105551086_u6na",
+      "from": {
+        "col": "F",
+        "row": 31
+      },
+      "to": {
+        "col": "F",
+        "row": 22
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105612895_6jcc",
+      "from": {
+        "col": "K",
+        "row": 24
+      },
+      "to": {
+        "col": "L",
+        "row": 22
+      },
+      "color": "#38bdf8",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105627873_flai",
+      "from": {
+        "col": "J",
+        "row": 24
+      },
+      "to": {
+        "col": "K",
+        "row": 22
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105633612_f53t",
+      "from": {
+        "col": "I",
+        "row": 24
+      },
+      "to": {
+        "col": "J",
+        "row": 22
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105650815_0ziu",
+      "from": {
+        "col": "J",
+        "row": 24
+      },
+      "to": {
+        "col": "J",
+        "row": 45
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796105685231_noi1",
+      "from": {
+        "col": "K",
+        "row": 24
+      },
+      "to": {
+        "col": "K",
+        "row": 60
+      },
+      "color": "#38bdf8",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796544629495_kg0h",
+      "from": {
+        "col": "Q",
+        "row": 3
+      },
+      "to": {
+        "col": "R",
+        "row": 3
+      },
+      "color": "#f59e0b",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796544638182_77bu",
+      "from": {
+        "col": "O",
+        "row": 3
+      },
+      "to": {
+        "col": "N",
+        "row": 3
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796545963225_q9xk",
+      "from": {
+        "col": "N",
+        "row": 4
+      },
+      "to": {
+        "col": "N",
+        "row": 15
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796546092801_tlk1",
+      "from": {
+        "col": "O",
+        "row": 4
+      },
+      "to": {
+        "col": "O",
+        "row": 15
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796546126857_xuj7",
+      "from": {
+        "col": "M",
+        "row": 4
+      },
+      "to": {
+        "col": "M",
+        "row": 15
+      },
+      "color": "#a855f7",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796546347443_z2b7",
+      "from": {
+        "col": "N",
+        "row": 4
+      },
+      "to": {
+        "col": "N",
+        "row": 3
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796546972004_hw7l",
+      "from": {
+        "col": "P",
+        "row": 4
+      },
+      "to": {
+        "col": "P",
+        "row": 3
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796546986528_dj5a",
+      "from": {
+        "col": "P",
+        "row": 5
+      },
+      "to": {
+        "col": "P",
+        "row": 15
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796547358337_pags",
+      "from": {
+        "col": "N",
+        "row": 3
+      },
+      "to": {
+        "col": "M",
+        "row": 3
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796547417972_6rx7",
+      "from": {
+        "col": "J",
+        "row": 5
+      },
+      "to": {
+        "col": "I",
+        "row": 6
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796547425781_cap5",
+      "from": {
+        "col": "I",
+        "row": 6
+      },
+      "to": {
+        "col": "I",
+        "row": 7
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796549521352_6a4t",
+      "from": {
+        "col": "B",
+        "row": 11
+      },
+      "to": {
+        "col": "A",
+        "row": 11
+      },
+      "color": "#1e293b",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550332142_oqv5",
+      "from": {
+        "col": "B",
+        "row": 11
+      },
+      "to": {
+        "col": "J",
+        "row": 3
+      },
+      "color": "#1e293b",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550440691_deny",
+      "from": {
+        "col": "C",
+        "row": 11
+      },
+      "to": {
+        "col": "C",
+        "row": 15
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550737979_4j3u",
+      "from": {
+        "col": "L",
+        "row": 2
+      },
+      "to": {
+        "col": "L",
+        "row": 3
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550739385_lild",
+      "from": {
+        "col": "L",
+        "row": 3
+      },
+      "to": {
+        "col": "K",
+        "row": 4
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550740342_85bn",
+      "from": {
+        "col": "K",
+        "row": 4
+      },
+      "to": {
+        "col": "J",
+        "row": 4
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550747012_s5ht",
+      "from": {
+        "col": "J",
+        "row": 4
+      },
+      "to": {
+        "col": "C",
+        "row": 11
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550754749_82yg",
+      "from": {
+        "col": "J",
+        "row": 3
+      },
+      "to": {
+        "col": "K",
+        "row": 3
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550773911_snqa",
+      "from": {
+        "col": "J",
+        "row": 5
+      },
+      "to": {
+        "col": "K",
+        "row": 5
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550784514_kcp9",
+      "from": {
+        "col": "M",
+        "row": 3
+      },
+      "to": {
+        "col": "L",
+        "row": 4
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550787845_va8j",
+      "from": {
+        "col": "L",
+        "row": 4
+      },
+      "to": {
+        "col": "L",
+        "row": 5
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550845418_7wlq",
+      "from": {
+        "col": "J",
+        "row": 7
+      },
+      "to": {
+        "col": "K",
+        "row": 7
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550846947_92d2",
+      "from": {
+        "col": "K",
+        "row": 7
+      },
+      "to": {
+        "col": "L",
+        "row": 6
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796550847948_n011",
+      "from": {
+        "col": "L",
+        "row": 6
+      },
+      "to": {
+        "col": "L",
+        "row": 5
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796551264284_2eja",
+      "from": {
+        "col": "L",
+        "row": 8
+      },
+      "to": {
+        "col": "Q",
+        "row": 8
+      },
+      "color": "#475569",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796551276569_e26m",
+      "from": {
+        "col": "Q",
+        "row": 8
+      },
+      "to": {
+        "col": "T",
+        "row": 11
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796551277692_psgo",
+      "from": {
+        "col": "T",
+        "row": 11
+      },
+      "to": {
+        "col": "V",
+        "row": 11
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796551304675_92wn",
+      "from": {
+        "col": "L",
+        "row": 8
+      },
+      "to": {
+        "col": "J",
+        "row": 8
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796551306122_q0p4",
+      "from": {
+        "col": "J",
+        "row": 8
+      },
+      "to": {
+        "col": "I",
+        "row": 7
+      },
+      "color": "#475569",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796551675898_aajd",
+      "from": {
+        "col": "L",
+        "row": 31
+      },
+      "to": {
+        "col": "L",
+        "row": 30
+      },
+      "color": "#10b981",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796551827219_veaa",
+      "from": {
+        "col": "P",
+        "row": 35
+      },
+      "to": {
+        "col": "G",
+        "row": 35
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552284009_ijct",
+      "from": {
+        "col": "Q",
+        "row": 61
+      },
+      "to": {
+        "col": "R",
+        "row": 60
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552289618_xd5c",
+      "from": {
+        "col": "F",
+        "row": 61
+      },
+      "to": {
+        "col": "E",
+        "row": 60
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552300250_a3iu",
+      "from": {
+        "col": "R",
+        "row": 56
+      },
+      "to": {
+        "col": "Q",
+        "row": 57
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552339172_bzat",
+      "from": {
+        "col": "F",
+        "row": 57
+      },
+      "to": {
+        "col": "E",
+        "row": 56
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552347683_0p00",
+      "from": {
+        "col": "Q",
+        "row": 53
+      },
+      "to": {
+        "col": "R",
+        "row": 52
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552355042_se6g",
+      "from": {
+        "col": "F",
+        "row": 53
+      },
+      "to": {
+        "col": "E",
+        "row": 52
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552360424_ggcj",
+      "from": {
+        "col": "Q",
+        "row": 49
+      },
+      "to": {
+        "col": "R",
+        "row": 48
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552364732_wcbt",
+      "from": {
+        "col": "F",
+        "row": 49
+      },
+      "to": {
+        "col": "E",
+        "row": 48
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552379925_i7ap",
+      "from": {
+        "col": "Q",
+        "row": 45
+      },
+      "to": {
+        "col": "R",
+        "row": 44
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552384556_nji3",
+      "from": {
+        "col": "F",
+        "row": 45
+      },
+      "to": {
+        "col": "E",
+        "row": 44
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552407611_u960",
+      "from": {
+        "col": "R",
+        "row": 40
+      },
+      "to": {
+        "col": "Q",
+        "row": 41
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552412116_7kqj",
+      "from": {
+        "col": "Q",
+        "row": 41
+      },
+      "to": {
+        "col": "F",
+        "row": 41
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796552413233_axp4",
+      "from": {
+        "col": "F",
+        "row": 41
+      },
+      "to": {
+        "col": "E",
+        "row": 40
+      },
+      "color": "#10b981",
+      "layer": "top",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_opt3_3a_K1_L1",
+      "from": {
+        "col": "K",
+        "row": 1
+      },
+      "to": {
+        "col": "L",
+        "row": 1
+      },
+      "color": "#f59e0b",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_opt3_3a_M1_M2",
+      "from": {
+        "col": "M",
+        "row": 1
+      },
+      "to": {
+        "col": "M",
+        "row": 2
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_opt3_3a_M2_L2",
+      "from": {
+        "col": "M",
+        "row": 2
+      },
+      "to": {
+        "col": "L",
+        "row": 2
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_opt3_3a_M2_O2",
+      "from": {
+        "col": "M",
+        "row": 2
+      },
+      "to": {
+        "col": "O",
+        "row": 2
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_opt3_3a_O2_O1",
+      "from": {
+        "col": "O",
+        "row": 2
+      },
+      "to": {
+        "col": "O",
+        "row": 1
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_opt3_3a_P1_Q1",
+      "from": {
+        "col": "P",
+        "row": 1
+      },
+      "to": {
+        "col": "Q",
+        "row": 1
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_opt3_3a_U2_U3",
+      "from": {
+        "col": "U",
+        "row": 2
+      },
+      "to": {
+        "col": "U",
+        "row": 3
+      },
+      "color": "#f59e0b",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_opt3_3a_U3_R3",
+      "from": {
+        "col": "U",
+        "row": 3
+      },
+      "to": {
+        "col": "R",
+        "row": 3
+      },
+      "color": "#f59e0b",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796557706413_fhpi",
+      "from": {
+        "col": "R",
+        "row": 1
+      },
+      "to": {
+        "col": "U",
+        "row": 1
+      },
+      "color": "#f59e0b",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796557707596_v1jq",
+      "from": {
+        "col": "U",
+        "row": 1
+      },
+      "to": {
+        "col": "U",
+        "row": 2
+      },
+      "color": "#f59e0b",
+      "layer": "bottom",
+      "routing": "direct"
+    },
+    {
+      "id": "wire_1796557772417_wsls",
+      "from": {
+        "col": "T",
+        "row": 2
+      },
+      "to": {
+        "col": "P",
+        "row": 2
+      },
+      "color": "#ef4444",
+      "layer": "bottom",
+      "routing": "direct"
+    }
+  ],
+  "welds": {
+    "M_1": {
+      "col": "M",
+      "row": 1,
+      "size": 1
+    },
+    "F_22": {
+      "col": "F",
+      "row": 22,
+      "size": 1
+    },
+    "E_22": {
+      "col": "E",
+      "row": 22,
+      "size": 1
+    },
+    "D_25": {
+      "col": "D",
+      "row": 25,
+      "size": 1
+    },
+    "D_59": {
+      "col": "D",
+      "row": 59,
+      "size": 1
+    },
+    "S_26": {
+      "col": "S",
+      "row": 26,
+      "size": 1
+    },
+    "S_59": {
+      "col": "S",
+      "row": 59,
+      "size": 1
+    },
+    "R_28": {
+      "col": "R",
+      "row": 28,
+      "size": 1
+    },
+    "E_28": {
+      "col": "E",
+      "row": 28,
+      "size": 1
+    },
+    "K_22": {
+      "col": "K",
+      "row": 22,
+      "size": 1
+    },
+    "L_28": {
+      "col": "L",
+      "row": 28,
+      "size": 1
+    },
+    "F_45": {
+      "col": "F",
+      "row": 45,
+      "size": 1
+    },
+    "Q_45": {
+      "col": "Q",
+      "row": 45,
+      "size": 1
+    },
+    "F_49": {
+      "col": "F",
+      "row": 49,
+      "size": 1
+    },
+    "Q_49": {
+      "col": "Q",
+      "row": 49,
+      "size": 1
+    },
+    "F_53": {
+      "col": "F",
+      "row": 53,
+      "size": 1
+    },
+    "Q_53": {
+      "col": "Q",
+      "row": 53,
+      "size": 1
+    },
+    "F_57": {
+      "col": "F",
+      "row": 57,
+      "size": 1
+    },
+    "Q_57": {
+      "col": "Q",
+      "row": 57,
+      "size": 1
+    },
+    "F_61": {
+      "col": "F",
+      "row": 61,
+      "size": 1
+    },
+    "Q_61": {
+      "col": "Q",
+      "row": 61,
+      "size": 1
+    },
+    "L_30": {
+      "col": "L",
+      "row": 30,
+      "size": 1
+    },
+    "L_35": {
+      "col": "L",
+      "row": 35,
+      "size": 1
+    },
+    "L_32": {
+      "col": "L",
+      "row": 32,
+      "size": 1
+    },
+    "L_39": {
+      "col": "L",
+      "row": 39,
+      "size": 1
+    },
+    "L_36": {
+      "col": "L",
+      "row": 36,
+      "size": 1
+    },
+    "L_44": {
+      "col": "L",
+      "row": 44,
+      "size": 1
+    },
+    "L_45": {
+      "col": "L",
+      "row": 45,
+      "size": 1
+    },
+    "L_42": {
+      "col": "L",
+      "row": 42,
+      "size": 1
+    },
+    "L_49": {
+      "col": "L",
+      "row": 49,
+      "size": 1
+    },
+    "L_46": {
+      "col": "L",
+      "row": 46,
+      "size": 1
+    },
+    "L_50": {
+      "col": "L",
+      "row": 50,
+      "size": 1
+    },
+    "L_53": {
+      "col": "L",
+      "row": 53,
+      "size": 1
+    },
+    "L_54": {
+      "col": "L",
+      "row": 54,
+      "size": 1
+    },
+    "L_57": {
+      "col": "L",
+      "row": 57,
+      "size": 1
+    },
+    "L_58": {
+      "col": "L",
+      "row": 58,
+      "size": 1
+    },
+    "L_61": {
+      "col": "L",
+      "row": 61,
+      "size": 1
+    },
+    "R_38": {
+      "col": "R",
+      "row": 38,
+      "size": 1
+    },
+    "E_38": {
+      "col": "E",
+      "row": 38,
+      "size": 1
+    },
+    "L_41": {
+      "col": "L",
+      "row": 41,
+      "size": 1
+    },
+    "R_25": {
+      "col": "R",
+      "row": 25,
+      "size": 1
+    },
+    "R_26": {
+      "col": "R",
+      "row": 26,
+      "size": 1
+    },
+    "E_31": {
+      "col": "E",
+      "row": 31,
+      "size": 1
+    },
+    "R_31": {
+      "col": "R",
+      "row": 31,
+      "size": 1
+    },
+    "F_32": {
+      "col": "F",
+      "row": 32,
+      "size": 1
+    },
+    "D_32": {
+      "col": "D",
+      "row": 32,
+      "size": 1
+    },
+    "S_32": {
+      "col": "S",
+      "row": 32,
+      "size": 1
+    },
+    "Q_32": {
+      "col": "Q",
+      "row": 32,
+      "size": 1
+    },
+    "G_34": {
+      "col": "G",
+      "row": 34,
+      "size": 1
+    },
+    "G_35": {
+      "col": "G",
+      "row": 35,
+      "size": 1
+    },
+    "P_35": {
+      "col": "P",
+      "row": 35,
+      "size": 1
+    },
+    "P_34": {
+      "col": "P",
+      "row": 34,
+      "size": 1
+    },
+    "E_26": {
+      "col": "E",
+      "row": 26,
+      "size": 1
+    },
+    "G_32": {
+      "col": "G",
+      "row": 32,
+      "size": 1
+    },
+    "G_22": {
+      "col": "G",
+      "row": 22,
+      "size": 1
+    },
+    "H_41": {
+      "col": "H",
+      "row": 41,
+      "size": 1
+    },
+    "H_22": {
+      "col": "H",
+      "row": 22,
+      "size": 1
+    },
+    "J_45": {
+      "col": "J",
+      "row": 45,
+      "size": 1
+    },
+    "J_22": {
+      "col": "J",
+      "row": 22,
+      "size": 1
+    },
+    "M_49": {
+      "col": "M",
+      "row": 49,
+      "size": 1
+    },
+    "M_22": {
+      "col": "M",
+      "row": 22,
+      "size": 1
+    },
+    "O_22": {
+      "col": "O",
+      "row": 22,
+      "size": 1
+    },
+    "N_53": {
+      "col": "N",
+      "row": 53,
+      "size": 1
+    },
+    "N_24": {
+      "col": "N",
+      "row": 24,
+      "size": 1
+    },
+    "P_22": {
+      "col": "P",
+      "row": 22,
+      "size": 1
+    },
+    "O_24": {
+      "col": "O",
+      "row": 24,
+      "size": 1
+    },
+    "O_57": {
+      "col": "O",
+      "row": 57,
+      "size": 1
+    },
+    "S_24": {
+      "col": "S",
+      "row": 24,
+      "size": 1
+    },
+    "R_22": {
+      "col": "R",
+      "row": 22,
+      "size": 1
+    },
+    "I_24": {
+      "col": "I",
+      "row": 24,
+      "size": 1
+    },
+    "I_61": {
+      "col": "I",
+      "row": 61,
+      "size": 1
+    },
+    "D_24": {
+      "col": "D",
+      "row": 24,
+      "size": 1
+    },
+    "F_31": {
+      "col": "F",
+      "row": 31,
+      "size": 1
+    },
+    "K_24": {
+      "col": "K",
+      "row": 24,
+      "size": 1
+    },
+    "L_22": {
+      "col": "L",
+      "row": 22,
+      "size": 1
+    },
+    "J_24": {
+      "col": "J",
+      "row": 24,
+      "size": 1
+    },
+    "K_60": {
+      "col": "K",
+      "row": 60,
+      "size": 1
+    },
+    "L_1": {
+      "col": "L",
+      "row": 1,
+      "size": 1
+    },
+    "J_3": {
+      "col": "J",
+      "row": 3,
+      "size": 1
+    },
+    "C_15": {
+      "col": "C",
+      "row": 15,
+      "size": 1
+    },
+    "N_1": {
+      "col": "N",
+      "row": 1,
+      "size": 1
+    },
+    "L_2": {
+      "col": "L",
+      "row": 2,
+      "size": 1
+    },
+    "O_1": {
+      "col": "O",
+      "row": 1,
+      "size": 1
+    },
+    "V_11": {
+      "col": "V",
+      "row": 11,
+      "size": 1
+    },
+    "R_1": {
+      "col": "R",
+      "row": 1,
+      "size": 1
+    },
+    "P_3": {
+      "col": "P",
+      "row": 3,
+      "size": 1
+    },
+    "R_3": {
+      "col": "R",
+      "row": 3,
+      "size": 1
+    },
+    "N_15": {
+      "col": "N",
+      "row": 15,
+      "size": 1
+    },
+    "N_3": {
+      "col": "N",
+      "row": 3,
+      "size": 1
+    },
+    "O_15": {
+      "col": "O",
+      "row": 15,
+      "size": 1
+    },
+    "M_15": {
+      "col": "M",
+      "row": 15,
+      "size": 1
+    },
+    "P_15": {
+      "col": "P",
+      "row": 15,
+      "size": 1
+    },
+    "P_5": {
+      "col": "P",
+      "row": 5,
+      "size": 1
+    },
+    "Q_3": {
+      "col": "Q",
+      "row": 3,
+      "size": 1
+    },
+    "O_3": {
+      "col": "O",
+      "row": 3,
+      "size": 1
+    },
+    "A_11": {
+      "col": "A",
+      "row": 11,
+      "size": 1
+    },
+    "N_4": {
+      "col": "N",
+      "row": 4,
+      "size": 1
+    },
+    "M_4": {
+      "col": "M",
+      "row": 4,
+      "size": 1
+    },
+    "O_4": {
+      "col": "O",
+      "row": 4,
+      "size": 1
+    },
+    "J_5": {
+      "col": "J",
+      "row": 5,
+      "size": 1
+    },
+    "P_4": {
+      "col": "P",
+      "row": 4,
+      "size": 1
+    },
+    "M_2": {
+      "col": "M",
+      "row": 2,
+      "size": 1
+    },
+    "M_3": {
+      "col": "M",
+      "row": 3,
+      "size": 1
+    },
+    "I_6": {
+      "col": "I",
+      "row": 6,
+      "size": 1
+    },
+    "I_7": {
+      "col": "I",
+      "row": 7,
+      "size": 1
+    },
+    "B_11": {
+      "col": "B",
+      "row": 11,
+      "size": 1
+    },
+    "D_15": {
+      "col": "D",
+      "row": 15,
+      "size": 1
+    },
+    "C_11": {
+      "col": "C",
+      "row": 11,
+      "size": 1
+    },
+    "K_1": {
+      "col": "K",
+      "row": 1,
+      "size": 1
+    },
+    "L_3": {
+      "col": "L",
+      "row": 3,
+      "size": 1
+    },
+    "K_4": {
+      "col": "K",
+      "row": 4,
+      "size": 1
+    },
+    "J_4": {
+      "col": "J",
+      "row": 4,
+      "size": 1
+    },
+    "K_3": {
+      "col": "K",
+      "row": 3,
+      "size": 1
+    },
+    "K_5": {
+      "col": "K",
+      "row": 5,
+      "size": 1
+    },
+    "L_4": {
+      "col": "L",
+      "row": 4,
+      "size": 1
+    },
+    "L_5": {
+      "col": "L",
+      "row": 5,
+      "size": 1
+    },
+    "J_7": {
+      "col": "J",
+      "row": 7,
+      "size": 1
+    },
+    "K_7": {
+      "col": "K",
+      "row": 7,
+      "size": 1
+    },
+    "L_6": {
+      "col": "L",
+      "row": 6,
+      "size": 1
+    },
+    "L_8": {
+      "col": "L",
+      "row": 8,
+      "size": 1
+    },
+    "Q_8": {
+      "col": "Q",
+      "row": 8,
+      "size": 1
+    },
+    "T_11": {
+      "col": "T",
+      "row": 11,
+      "size": 1
+    },
+    "J_8": {
+      "col": "J",
+      "row": 8,
+      "size": 1
+    },
+    "L_31": {
+      "col": "L",
+      "row": 31,
+      "size": 1
+    },
+    "R_60": {
+      "col": "R",
+      "row": 60,
+      "size": 1
+    },
+    "E_60": {
+      "col": "E",
+      "row": 60,
+      "size": 1
+    },
+    "R_56": {
+      "col": "R",
+      "row": 56,
+      "size": 1
+    },
+    "E_56": {
+      "col": "E",
+      "row": 56,
+      "size": 1
+    },
+    "R_52": {
+      "col": "R",
+      "row": 52,
+      "size": 1
+    },
+    "E_52": {
+      "col": "E",
+      "row": 52,
+      "size": 1
+    },
+    "R_48": {
+      "col": "R",
+      "row": 48,
+      "size": 1
+    },
+    "E_48": {
+      "col": "E",
+      "row": 48,
+      "size": 1
+    },
+    "R_44": {
+      "col": "R",
+      "row": 44,
+      "size": 1
+    },
+    "E_44": {
+      "col": "E",
+      "row": 44,
+      "size": 1
+    },
+    "R_40": {
+      "col": "R",
+      "row": 40,
+      "size": 1
+    },
+    "Q_41": {
+      "col": "Q",
+      "row": 41,
+      "size": 1
+    },
+    "F_41": {
+      "col": "F",
+      "row": 41,
+      "size": 1
+    },
+    "E_40": {
+      "col": "E",
+      "row": 40,
+      "size": 1
+    },
+    "O_2": {
+      "col": "O",
+      "row": 2,
+      "size": 1
+    },
+    "P_1": {
+      "col": "P",
+      "row": 1,
+      "size": 1
+    },
+    "Q_1": {
+      "col": "Q",
+      "row": 1,
+      "size": 1
+    },
+    "P_2": {
+      "col": "P",
+      "row": 2,
+      "size": 1
+    },
+    "U_2": {
+      "col": "U",
+      "row": 2,
+      "size": 1
+    },
+    "U_3": {
+      "col": "U",
+      "row": 3,
+      "size": 1
+    },
+    "U_1": {
+      "col": "U",
+      "row": 1,
+      "size": 1
+    },
+    "T_2": {
+      "col": "T",
+      "row": 2,
+      "size": 1
+    }
+  },
+  "savedAt": "2026-12-06T18:48:03.394Z"
+}

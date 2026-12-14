@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "projectName": "Modern 2BHK Residence",
+  "board": {
+    "widthM": 16,
+    "heightM": 12
+  },
+  "units": "metric",
+  "snapM": 0.25,
+  "ortho": true,
+  "planTheme": "blueprint_dark",
+  "customCanvasColor": "#0b192c",
+  "viewMode": "dark",
+  "activeFloorId": "floor_1",
+  "showGhostFloor": true,
+  "floors": [
+    {
+      "id": "floor_1",
+      "name": "Ground Floor",
+      "elevationM": 0,
+      "walls": [
+        { "id": "w_ext_n", "x1": 1.5, "y1": 1.5, "x2": 14.5, "y2": 1.5, "thickness": 0.23, "wallType": "exterior" },
+        { "id": "w_ext_e", "x1": 14.5, "y1": 1.5, "x2": 14.5, "y2": 9.5, "thickness": 0.23, "wallType": "exterior" },
+        { "id": "w_ext_s", "x1": 14.5, "y1": 9.5, "x2": 1.5, "y2": 9.5, "thickness": 0.23, "wallType": "exterior" },
+        { "id": "w_ext_w", "x1": 1.5, "y1": 9.5, "x2": 1.5, "y2": 1.5, "thickness": 0.23, "wallType": "exterior" },
+        { "id": "w_mbed_s", "x1": 1.5, "y1": 5.25, "x2": 7.25, "y2": 5.25, "thickness": 0.12, "wallType": "interior" },
+        { "id": "w_mbed_e", "x1": 6.25, "y1": 1.5, "x2": 6.25, "y2": 5.25, "thickness": 0.12, "wallType": "interior" },
+        { "id": "w_bath_s", "x1": 6.25, "y1": 3.5, "x2": 10.5, "y2": 3.5, "thickness": 0.12, "wallType": "interior" },
+        { "id": "w_bath_mid", "x1": 8.5, "y1": 1.5, "x2": 8.5, "y2": 3.5, "thickness": 0.12, "wallType": "interior" },
+        { "id": "w_bed2_w", "x1": 10.5, "y1": 1.5, "x2": 10.5, "y2": 5.25, "thickness": 0.12, "wallType": "interior" },
+        { "id": "w_bed2_s", "x1": 10.5, "y1": 5.25, "x2": 14.5, "y2": 5.25, "thickness": 0.12, "wallType": "interior" },
+        { "id": "w_kit_w", "x1": 10.0, "y1": 5.25, "x2": 10.0, "y2": 9.5, "thickness": 0.12, "wallType": "interior" },
+        { "id": "w_porch_w", "x1": 2.5, "y1": 9.5, "x2": 2.5, "y2": 10.75, "thickness": 0.1, "wallType": "railing" },
+        { "id": "w_porch_s1", "x1": 2.5, "y1": 10.75, "x2": 3.5, "y2": 10.75, "thickness": 0.1, "wallType": "railing" },
+        { "id": "w_porch_s2", "x1": 5.0, "y1": 10.75, "x2": 6.0, "y2": 10.75, "thickness": 0.1, "wallType": "railing" },
+        { "id": "w_porch_e", "x1": 6.0, "y1": 10.75, "x2": 6.0, "y2": 9.5, "thickness": 0.1, "wallType": "railing" }
+      ],
+      "rooms": [
+        { "id": "rm_mbed", "name": "Master Bedroom", "category": "bedroom", "finish": "wood", "x": 1.5, "y": 1.5, "w": 4.75, "h": 3.75 },
+        { "id": "rm_mbath", "name": "Master Bath", "category": "bathroom", "finish": "tile", "x": 6.25, "y": 1.5, "w": 2.25, "h": 2.0 },
+        { "id": "rm_cbath", "name": "Common Bath", "category": "bathroom", "finish": "tile", "x": 8.5, "y": 1.5, "w": 2.0, "h": 2.0 },
+        { "id": "rm_hall", "name": "Hallway", "category": "hallway", "finish": "tile", "x": 6.25, "y": 3.5, "w": 4.25, "h": 1.75 },
+        { "id": "rm_bed2", "name": "Bedroom 2", "category": "bedroom", "finish": "wood", "x": 10.5, "y": 1.5, "w": 4.0, "h": 3.75 },
+        { "id": "rm_living", "name": "Living & Dining", "category": "living", "finish": "wood", "x": 1.5, "y": 5.25, "w": 8.5, "h": 4.25 },
+        { "id": "rm_kitchen", "name": "Kitchen", "category": "kitchen", "finish": "tile", "x": 10.0, "y": 5.25, "w": 4.5, "h": 4.25 },
+        { "id": "rm_porch", "name": "Entry Porch", "category": "balcony", "finish": "concrete", "x": 2.5, "y": 9.5, "w": 3.5, "h": 1.25 }
+      ],
+      "items": [
+        { "id": "it_d_main", "type": "door_double", "name": "Main Entry Door", "ref": "D1", "x": 4.25, "y": 9.5, "w": 1.4, "h": 0.23, "rotation": 180, "flipX": false, "val": "1400mm" },
+        { "id": "it_d_mbed", "type": "door_swing", "name": "Swing Door", "ref": "D2", "x": 6.25, "y": 4.4, "w": 0.9, "h": 0.14, "rotation": 90, "flipX": true, "val": "900mm" },
+        { "id": "it_d_mbath", "type": "door_swing", "name": "Swing Door", "ref": "D3", "x": 6.25, "y": 2.5, "w": 0.75, "h": 0.14, "rotation": 270, "flipX": false, "val": "750mm" },
+        { "id": "it_d_cbath", "type": "door_swing", "name": "Swing Door", "ref": "D4", "x": 9.5, "y": 3.5, "w": 0.75, "h": 0.14, "rotation": 0, "flipX": false, "val": "750mm" },
+        { "id": "it_d_bed2", "type": "door_swing", "name": "Swing Door", "ref": "D5", "x": 10.5, "y": 4.4, "w": 0.9, "h": 0.14, "rotation": 270, "flipX": false, "val": "900mm" },
+        { "id": "it_d_kit", "type": "door_swing", "name": "Swing Door", "ref": "D6", "x": 10.0, "y": 6.5, "w": 0.9, "h": 0.14, "rotation": 270, "flipX": true, "val": "900mm" },
+        { "id": "it_w_living1", "type": "window_std", "name": "Window", "ref": "W1", "x": 1.5, "y": 7.25, "w": 1.8, "h": 0.23, "rotation": 90, "val": "1800mm" },
+        { "id": "it_w_living2", "type": "window_std", "name": "Window", "ref": "W2", "x": 7.75, "y": 9.5, "w": 1.8, "h": 0.23, "rotation": 0, "val": "1800mm" },
+        { "id": "it_w_mbed", "type": "window_std", "name": "Window", "ref": "W3", "x": 3.75, "y": 1.5, "w": 1.8, "h": 0.23, "rotation": 0, "val": "1800mm" },
+        { "id": "it_w_bed2", "type": "window_std", "name": "Window", "ref": "W4", "x": 12.5, "y": 1.5, "w": 1.6, "h": 0.23, "rotation": 0, "val": "1600mm" },
+        { "id": "it_w_kit", "type": "window_std", "name": "Window", "ref": "W5", "x": 14.5, "y": 7.25, "w": 1.5, "h": 0.23, "rotation": 90, "val": "1500mm" },
+        { "id": "it_col_1", "type": "column_sq", "name": "RCC Column", "ref": "C1", "x": 1.5, "y": 1.5, "w": 0.3, "h": 0.3, "rotation": 0 },
+        { "id": "it_col_2", "type": "column_sq", "name": "RCC Column", "ref": "C2", "x": 14.5, "y": 1.5, "w": 0.3, "h": 0.3, "rotation": 0 },
+        { "id": "it_col_3", "type": "column_sq", "name": "RCC Column", "ref": "C3", "x": 1.5, "y": 9.5, "w": 0.3, "h": 0.3, "rotation": 0 },
+        { "id": "it_col_4", "type": "column_sq", "name": "RCC Column", "ref": "C4", "x": 14.5, "y": 9.5, "w": 0.3, "h": 0.3, "rotation": 0 },
+        { "id": "it_bed_king", "type": "bed_queen", "name": "King Bed", "ref": "F1", "x": 3.25, "y": 2.85, "w": 2.0, "h": 2.1, "rotation": 0 },
+        { "id": "it_wardrobe_1", "type": "wardrobe", "name": "Wardrobe", "ref": "F2", "x": 5.5, "y": 2.05, "w": 1.2, "h": 0.6, "rotation": 0 },
+        { "id": "it_bed_2", "type": "bed_queen", "name": "Queen Bed", "ref": "F3", "x": 12.75, "y": 2.85, "w": 1.8, "h": 2.0, "rotation": 0 },
+        { "id": "it_desk_2", "type": "desk_office", "name": "Study Desk", "ref": "F4", "x": 12.5, "y": 4.75, "w": 1.4, "h": 0.7, "rotation": 180 },
+        { "id": "it_sofa_l", "type": "sofa_l", "name": "L-Sectional Sofa", "ref": "F5", "x": 3.1, "y": 6.75, "w": 2.6, "h": 1.9, "rotation": 90 },
+        { "id": "it_coffee", "type": "table_coffee", "name": "Coffee Table", "ref": "F6", "x": 4.25, "y": 7.0, "w": 1.1, "h": 0.65, "rotation": 90 },
+        { "id": "it_tv", "type": "tv_unit", "name": "TV Console", "ref": "F7", "x": 5.75, "y": 7.0, "w": 1.8, "h": 0.45, "rotation": 270 },
+        { "id": "it_dining", "type": "dining_6", "name": "6-Seater Dining", "ref": "F8", "x": 8.0, "y": 7.5, "w": 1.8, "h": 1.1, "rotation": 90 },
+        { "id": "it_counter", "type": "kitchen_counter", "name": "Kitchen Counter", "ref": "K1", "x": 13.9, "y": 7.25, "w": 3.2, "h": 0.65, "rotation": 270 },
+        { "id": "it_stove", "type": "stove_4", "name": "4-Burner Hob", "ref": "K2", "x": 13.9, "y": 6.3, "w": 0.75, "h": 0.55, "rotation": 270 },
+        { "id": "it_sink_k", "type": "sink_kitchen", "name": "Kitchen Sink", "ref": "K3", "x": 13.9, "y": 7.8, "w": 0.9, "h": 0.55, "rotation": 270 },
+        { "id": "it_fridge", "type": "fridge", "name": "Refrigerator", "ref": "K4", "x": 11.2, "y": 5.75, "w": 0.85, "h": 0.75, "rotation": 0 },
+        { "id": "it_wc_1", "type": "toilet", "name": "WC", "ref": "P1", "x": 7.8, "y": 2.0, "w": 0.5, "h": 0.7, "rotation": 0 },
+        { "id": "it_basin_1", "type": "basin", "name": "Wash Basin", "ref": "P2", "x": 6.85, "y": 1.9, "w": 0.65, "h": 0.5, "rotation": 0 },
+        { "id": "it_shower_1", "type": "shower", "name": "Shower", "ref": "P3", "x": 7.8, "y": 2.95, "w": 0.95, "h": 0.9, "rotation": 0 },
+        { "id": "it_wc_2", "type": "toilet", "name": "WC", "ref": "P4", "x": 10.0, "y": 2.0, "w": 0.5, "h": 0.7, "rotation": 0 },
+        { "id": "it_basin_2", "type": "basin", "name": "Wash Basin", "ref": "P5", "x": 9.1, "y": 1.9, "w": 0.65, "h": 0.5, "rotation": 0 },
+        { "id": "it_ac_1", "type": "ac_split", "name": "Split AC", "ref": "E1", "x": 1.75, "y": 3.0, "w": 0.95, "h": 0.25, "rotation": 90 }
+      ],
+      "dimensions": [
+        { "id": "dim_top", "x1": 1.5, "y1": 0.9, "x2": 14.5, "y2": 0.9, "label": "" },
+        { "id": "dim_left", "x1": 0.9, "y1": 1.5, "x2": 0.9, "y2": 9.5, "label": "" },
+        { "id": "dim_mbed", "x1": 1.5, "y1": 1.2, "x2": 6.25, "y2": 1.2, "label": "" }
+      ],
+      "labels": [
+        { "id": "lbl_title", "x": 8.0, "y": 11.35, "text": "GROUND FLOOR PLAN • 104.0 m² BUILT-UP", "size": 13 }
+      ]
+    },
+    {
+      "id": "floor_2",
+      "name": "Terrace / Roof",
+      "elevationM": 3.2,
+      "walls": [
+        { "id": "w_r_n", "x1": 1.5, "y1": 1.5, "x2": 14.5, "y2": 1.5, "thickness": 0.15, "wallType": "railing" },
+        { "id": "w_r_e", "x1": 14.5, "y1": 1.5, "x2": 14.5, "y2": 9.5, "thickness": 0.15, "wallType": "railing" },
+        { "id": "w_r_s", "x1": 14.5, "y1": 9.5, "x2": 1.5, "y2": 9.5, "thickness": 0.15, "wallType": "railing" },
+        { "id": "w_r_w", "x1": 1.5, "y1": 9.5, "x2": 1.5, "y2": 1.5, "thickness": 0.15, "wallType": "railing" },
+        { "id": "w_r_s1", "x1": 6.25, "y1": 1.5, "x2": 6.25, "y2": 5.25, "thickness": 0.23, "wallType": "exterior" },
+        { "id": "w_r_s2", "x1": 6.25, "y1": 5.25, "x2": 10.5, "y2": 5.25, "thickness": 0.23, "wallType": "exterior" },
+        { "id": "w_r_s3", "x1": 10.5, "y1": 5.25, "x2": 10.5, "y2": 1.5, "thickness": 0.23, "wallType": "exterior" }
+      ],
+      "rooms": [
+        { "id": "rm_terrace", "name": "Open Roof Terrace", "category": "balcony", "finish": "concrete", "x": 1.5, "y": 1.5, "w": 13.0, "h": 8.0 },
+        { "id": "rm_study", "name": "Terrace Lounge", "category": "office", "finish": "wood", "x": 6.25, "y": 1.5, "w": 4.25, "h": 3.75 }
+      ],
+      "items": [
+        { "id": "it_r_slide", "type": "door_sliding", "name": "Sliding Door", "ref": "SD1", "x": 8.35, "y": 5.25, "w": 2.0, "h": 0.23, "rotation": 0, "val": "2000mm" },
+        { "id": "it_r_tree1", "type": "tree_planter", "name": "Planter", "ref": "G1", "x": 2.5, "y": 2.5, "w": 0.9, "h": 0.9, "rotation": 0 },
+        { "id": "it_r_tree2", "type": "tree_planter", "name": "Planter", "ref": "G2", "x": 2.5, "y": 8.5, "w": 0.9, "h": 0.9, "rotation": 0 }
+      ],
+      "dimensions": [],
+      "labels": [
+        { "id": "lbl_r_title", "x": 8.0, "y": 11.35, "text": "TERRACE LEVEL • +3.20m ELEVATION", "size": 13 }
+      ]
+    }
+  ]
+}

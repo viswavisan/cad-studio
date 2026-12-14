@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+
+# Runtime IR database generated on device
+ir_codes.json
+
+# Local editor and environment files
+.vscode/
+.idea/
+scratch/
+*.swp
+*.bak
+.DS_Store
