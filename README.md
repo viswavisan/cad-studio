@@ -8,7 +8,7 @@ A unified, local-first CAD web workspace served by **FastAPI**, merging **HomeCA
 
 1. **Common Studio Home (`/`)** — `index.html`
    - Choose between **HomeCAD** and **ProtoBoard CAD**, preview each studio's active component library and options, and jump straight into any saved model or custom block.
-   - Both editors also feature a top-bar **Studio Switcher** (`⌂ Studio` · `🏠 HomeCAD` · `⚡ ProtoBoard`) so you can switch studios anytime.
+   - Both editors also feature a top-bar **Home** button (`⌂ Home`) to return to the studio home page anytime.
 
 2. **HomeCAD (`/homecad/`)** — `homecad/homecad.html`
    - 2D architectural floorplans & zero-dependency 3D WebGL building viewer (`Iso` / `Front` / `Side` / `Top`, cutaway mode, multi-floor ghost underlay).

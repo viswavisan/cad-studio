@@ -48,14 +48,36 @@
       border-bottom: 1px solid var(--panel-border);
       padding: 6px 12px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
       z-index: 50;
       flex-shrink: 0;
-      min-height: 50px;
-      overflow-x: auto;
-      scrollbar-width: thin;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 32px;
+    }
+
+    .header-options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      padding-top: 5px;
+      border-top: 1px solid var(--panel-border);
+    }
+
+    .header-options-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .brand {
@@ -858,10 +880,16 @@
       background: #ffffff;
       border-color: #cbd5e1;
     }
-    body.light-theme .view-btn-group {
+    body.light-theme .view-btn-group,
+    body.light-theme .studio-switcher {
       background: #e2e8f0;
       border-color: #cbd5e1;
     }
+    body.light-theme .header-options-row {
+      border-top-color: #e2e8f0;
+    }
+    body.light-theme .studio-switch-link { color: #334155; }
+    body.light-theme .studio-switch-link:hover { color: #0f172a; background: rgba(0, 0, 0, 0.06); }
     body.light-theme .view-btn { color: #475569; }
     body.light-theme .view-btn:hover:not(:disabled) { color: #0f172a; background: rgba(0, 0, 0, 0.05); }
     body.light-theme .btn-action,
@@ -936,74 +964,76 @@
 <body>
   <!-- TOP HEADER -->
   <header>
-    <div class="brand">
-      <div class="brand-logo">🏠</div>
-      <span class="brand-title">HOME-CAD</span>
-      <span class="brand-badge" id="appVersionBadge">ARCHITECT</span>
-      <nav class="studio-switcher" aria-label="CAD Studio Switcher">
-        <a class="studio-switch-link" href="../" title="Back to CAD Studio Home">⌂ Studio</a>
-        <a class="studio-switch-link active" href="./" aria-current="page">🏠 HomeCAD</a>
-        <a class="studio-switch-link" href="../protocad/" title="Switch to ProtoBoard CAD">⚡ ProtoBoard</a>
+    <div class="header-title-row">
+      <div class="brand">
+        <div class="brand-logo">🏠</div>
+        <span class="brand-title">HOME-CAD</span>
+        <span class="brand-badge" id="appVersionBadge">ARCHITECT</span>
+      </div>
+      <nav class="studio-switcher" aria-label="CAD Studio Home">
+        <a class="studio-switch-link" href="../" title="Back to CAD Studio Home">⌂ Home</a>
       </nav>
     </div>
 
-    <!-- DRAWING TOOLS & FLOOR CONTROLS -->
-    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-      <div class="view-btn-group" role="group" aria-label="CAD Drawing Tools">
-        <button type="button" class="view-btn active" id="btnToolSelect" title="Select / Move / Resize (Hotkey: V)">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
-          </svg>
-          <span>Select</span>
-        </button>
-        <button type="button" class="view-btn" id="btnToolWall" title="Draw Wall (Hotkey: W)">
-          <span>🧱</span><span>Wall</span>
-        </button>
-        <button type="button" class="view-btn" id="btnToolRoom" title="Draw Room / Floor Zone (Hotkey: M)">
-          <span>📐</span><span>Room</span>
-        </button>
-        <button type="button" class="view-btn" id="btnToolDim" title="Measure / Dimension Line (Hotkey: D)">
-          <span>📏</span><span>Dim</span>
-        </button>
-        <button type="button" class="view-btn" id="btnToolText" title="Place Text Annotation (Hotkey: T)">
-          <span>🔤</span><span>Text</span>
-        </button>
+    <div class="header-options-row">
+      <!-- DRAWING TOOLS & FLOOR CONTROLS -->
+      <div class="header-options-group">
+        <div class="view-btn-group" role="group" aria-label="CAD Drawing Tools">
+          <button type="button" class="view-btn active" id="btnToolSelect" title="Select / Move / Resize (Hotkey: V)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
+            </svg>
+            <span>Select</span>
+          </button>
+          <button type="button" class="view-btn" id="btnToolWall" title="Draw Wall (Hotkey: W)">
+            <span>🧱</span><span>Wall</span>
+          </button>
+          <button type="button" class="view-btn" id="btnToolRoom" title="Draw Room / Floor Zone (Hotkey: M)">
+            <span>📐</span><span>Room</span>
+          </button>
+          <button type="button" class="view-btn" id="btnToolDim" title="Measure / Dimension Line (Hotkey: D)">
+            <span>📏</span><span>Dim</span>
+          </button>
+          <button type="button" class="view-btn" id="btnToolText" title="Place Text Annotation (Hotkey: T)">
+            <span>🔤</span><span>Text</span>
+          </button>
+        </div>
+
+        <!-- MULTI-FLOOR & OVERLAY -->
+        <div class="view-btn-group" role="group" aria-label="Floor Selector">
+          <span style="font-size:11px; padding-left:4px; color:var(--text-muted); font-weight:700;">Floor:</span>
+          <select id="floorSelect" class="floor-select" title="Active Building Floor"></select>
+          <button type="button" class="view-btn" id="btnAddFloor" title="Add New Floor Level">+ Floor</button>
+          <button type="button" class="view-btn active" id="btnToggleGhost" title="Toggle Ghost Underlay of Lower Floor (Hotkey: G)">👁 Ghost</button>
+          <span style="width:1px; height:16px; background:#334155; margin:0 2px;"></span>
+          <button type="button" class="view-btn active" id="btnView2D" title="2D Architectural Plan View (Hotkey: 1)">📐 2D</button>
+          <button type="button" class="view-btn" id="btnView3D" title="3D Building Model View (Hotkey: 3)">🧊 3D</button>
+          <span style="width:1px; height:16px; background:#334155; margin:0 2px;"></span>
+          <button type="button" class="view-btn" id="btnThemeToggle" title="Toggle Light / Dark UI Mode">
+            <span id="themeToggleIcon">☀️</span>
+            <span id="themeToggleLabel">Light</span>
+          </button>
+        </div>
       </div>
 
-      <!-- MULTI-FLOOR & OVERLAY -->
-      <div class="view-btn-group" role="group" aria-label="Floor Selector">
-        <span style="font-size:11px; padding-left:4px; color:var(--text-muted); font-weight:700;">Floor:</span>
-        <select id="floorSelect" class="floor-select" title="Active Building Floor"></select>
-        <button type="button" class="view-btn" id="btnAddFloor" title="Add New Floor Level">+ Floor</button>
-        <button type="button" class="view-btn active" id="btnToggleGhost" title="Toggle Ghost Underlay of Lower Floor (Hotkey: G)">👁 Ghost</button>
-        <span style="width:1px; height:16px; background:#334155; margin:0 2px;"></span>
-        <button type="button" class="view-btn active" id="btnView2D" title="2D Architectural Plan View (Hotkey: 1)">📐 2D</button>
-        <button type="button" class="view-btn" id="btnView3D" title="3D Building Model View (Hotkey: 3)">🧊 3D</button>
-        <span style="width:1px; height:16px; background:#334155; margin:0 2px;"></span>
-        <button type="button" class="view-btn" id="btnThemeToggle" title="Toggle Light / Dark UI Mode">
-          <span id="themeToggleIcon">☀️</span>
-          <span id="themeToggleLabel">Light</span>
-        </button>
-      </div>
-    </div>
+      <!-- PROJECT ACTIONS -->
+      <div class="header-options-group">
+        <div class="view-btn-group" role="group" aria-label="File and History">
+          <button type="button" class="view-btn" id="btnSaveModel" title="Save floorplan into models/ folder" style="color:#38bdf8; font-weight:700;">💾 Save</button>
+          <button type="button" class="view-btn" id="btnLoadModel" title="Load floorplan from models/ or local JSON" style="color:#f59e0b; font-weight:700;">📂 Load</button>
+          <button type="button" class="view-btn" id="btnExportJson" title="Download JSON" style="color:#10b981; font-weight:700;">⬇ JSON</button>
+          <button type="button" class="view-btn" id="btnExportSvg" title="Export Architectural Blueprint as SVG" style="color:#c084fc; font-weight:700;">🖼 SVG</button>
+          <span style="width:1px; height:16px; background:#334155; margin:0 2px;"></span>
+          <button type="button" class="view-btn" id="btnUndo" title="Undo (Ctrl+Z)" disabled style="opacity:0.45;">↩ Undo</button>
+          <button type="button" class="view-btn" id="btnRedo" title="Redo (Ctrl+Y)" disabled style="opacity:0.45;">↪ Redo</button>
+        </div>
+        <input type="file" id="fileInput" accept=".json" style="display:none;">
 
-    <!-- PROJECT ACTIONS -->
-    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-      <div class="view-btn-group" role="group" aria-label="File and History">
-        <button type="button" class="view-btn" id="btnSaveModel" title="Save floorplan into models/ folder" style="color:#38bdf8; font-weight:700;">💾 Save</button>
-        <button type="button" class="view-btn" id="btnLoadModel" title="Load floorplan from models/ or local JSON" style="color:#f59e0b; font-weight:700;">📂 Load</button>
-        <button type="button" class="view-btn" id="btnExportJson" title="Download JSON" style="color:#10b981; font-weight:700;">⬇ JSON</button>
-        <button type="button" class="view-btn" id="btnExportSvg" title="Export Architectural Blueprint as SVG" style="color:#c084fc; font-weight:700;">🖼 SVG</button>
-        <span style="width:1px; height:16px; background:#334155; margin:0 2px;"></span>
-        <button type="button" class="view-btn" id="btnUndo" title="Undo (Ctrl+Z)" disabled style="opacity:0.45;">↩ Undo</button>
-        <button type="button" class="view-btn" id="btnRedo" title="Redo (Ctrl+Y)" disabled style="opacity:0.45;">↪ Redo</button>
+        <button class="btn-action" id="btnCheckDesign" title="Run Architectural & Clearance Check" style="border-color:#10b981; color:#34d399; font-weight:700;">✓ Check</button>
+        <button class="btn-action" id="btnRotateCW" title="Rotate Selected 90° (Hotkey: R)">↻ Rotate</button>
+        <button class="btn-action" id="btnFlipSel" title="Flip Door Swing / Mirror (Hotkey: F)">⇄ Flip</button>
+        <button class="btn-action danger" id="btnClearFloor" title="Clear Current Floor">Clear</button>
       </div>
-      <input type="file" id="fileInput" accept=".json" style="display:none;">
-
-      <button class="btn-action" id="btnCheckDesign" title="Run Architectural & Clearance Check" style="border-color:#10b981; color:#34d399; font-weight:700;">✓ Check</button>
-      <button class="btn-action" id="btnRotateCW" title="Rotate Selected 90° (Hotkey: R)">↻ Rotate</button>
-      <button class="btn-action" id="btnFlipSel" title="Flip Door Swing / Mirror (Hotkey: F)">⇄ Flip</button>
-      <button class="btn-action danger" id="btnClearFloor" title="Clear Current Floor">Clear</button>
     </div>
   </header>
 
