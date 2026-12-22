@@ -1731,6 +1731,38 @@
               <div class="comp-card-name">Red LED 5mm</div>
               <div class="comp-card-detail">Indicator LED</div>
             </div>
+            <div class="component-card" data-comp-type="rgb_led">
+              <svg viewBox="0 0 44 24">
+                <line x1="15" y1="15" x2="15" y2="22" stroke="#ef4444" stroke-width="1.4" />
+                <line x1="20" y1="15" x2="20" y2="22" stroke="#cbd5e1" stroke-width="1.4" />
+                <line x1="25" y1="15" x2="25" y2="22" stroke="#22c55e" stroke-width="1.4" />
+                <line x1="30" y1="15" x2="30" y2="22" stroke="#38bdf8" stroke-width="1.4" />
+                <path d="M 14 15 L 14 9 A 8 7 0 0 1 30 9 L 30 15 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="1" />
+                <circle cx="19" cy="9.5" r="2.2" fill="#ef4444" opacity="0.85" />
+                <circle cx="23" cy="8.5" r="2.2" fill="#22c55e" opacity="0.85" />
+                <circle cx="26" cy="10.5" r="2.2" fill="#38bdf8" opacity="0.85" />
+              </svg>
+              <div class="comp-card-name">RGB LED 5mm</div>
+              <div class="comp-card-detail">4-Pin (R · COM · G · B)</div>
+            </div>
+            <div class="component-card" data-comp-type="rgb_strip">
+              <svg viewBox="0 0 44 24">
+                <rect x="4" y="7" width="36" height="10" rx="1.5" fill="#f8fafc" stroke="#64748b" stroke-width="1" />
+                <circle cx="7" cy="9.5" r="0.9" fill="#ef4444" />
+                <circle cx="7" cy="12" r="0.9" fill="#22c55e" />
+                <circle cx="7" cy="14.5" r="0.9" fill="#64748b" />
+                <rect x="11" y="9" width="5" height="6" rx="0.8" fill="#1e293b" />
+                <circle cx="13.5" cy="12" r="1.7" fill="#ef4444" />
+                <rect x="19" y="9" width="5" height="6" rx="0.8" fill="#1e293b" />
+                <circle cx="21.5" cy="12" r="1.7" fill="#22c55e" />
+                <rect x="27" y="9" width="5" height="6" rx="0.8" fill="#1e293b" />
+                <circle cx="29.5" cy="12" r="1.7" fill="#38bdf8" />
+                <rect x="34.5" y="9" width="4.5" height="6" rx="0.8" fill="#1e293b" />
+                <circle cx="36.75" cy="12" r="1.5" fill="#f59e0b" />
+              </svg>
+              <div class="comp-card-name">RGB LED Strip</div>
+              <div class="comp-card-detail">WS2812B 3-Pin (Configurable)</div>
+            </div>
             <div class="component-card" data-comp-type="rx1">
               <svg viewBox="0 0 44 24">
                 <line x1="16" y1="17" x2="16" y2="22" stroke="#cbd5e1" stroke-width="1.5" />
@@ -3112,6 +3144,10 @@
           html += renderResistorSvg(c, p, rot);
         } else if (c.type === 'ir_led' || c.type === 'led_red') {
           html += renderLedSvg(c, p, rot);
+        } else if (c.type === 'rgb_led') {
+          html += renderRgbLedSvg(c, p, rot);
+        } else if (c.type === 'rgb_strip') {
+          html += renderRgbStripSvg(c, p, rot);
         } else if (c.type === 'q1' || c.type === 'pmos') {
           html += renderTransistorSvg(c, p, rot);
         } else if (c.type === 'rx1') {
@@ -3454,6 +3490,16 @@
       } else if (c.type === 'piezo_disc') {
         wHoles = 13;
         hHoles = 13;
+      } else if (c.type === 'rgb_led') {
+        const isHoriz = (rot === 0 || rot === 180);
+        wHoles = isHoriz ? 4 : 1;
+        hHoles = isHoriz ? 1 : 4;
+      } else if (c.type === 'rgb_strip') {
+        const numLeds = Math.max(1, Math.min(16, parseInt(c.leds, 10) || 8));
+        const stripLen = numLeds * 2;
+        const isHoriz = (rot === 0 || rot === 180);
+        wHoles = isHoriz ? stripLen : 3;
+        hHoles = isHoriz ? 3 : stripLen;
       } else if (c.type === 'resistor' || c.type === 'diode' || c.type === 'cap_ceramic' || c.type === 'cap_elec') {
         const isHoriz = (rot === 0 || rot === 180);
         const span = c.span || 2;
@@ -4599,6 +4645,104 @@
           <rect x="${mx + 6.5}" y="${my - 6.5}" width="2.5" height="13" fill="${bands.tol}" stroke="#d97706" stroke-width="0.5" />
           <rect x="${mx - 14}" y="${my - 4.5}" width="28" height="2.5" rx="1" fill="#ffffff" opacity="0.4" />
           <text x="${mx}" y="${my - 9}" fill="#f8fafc" font-size="6.8" font-weight="900" font-family="monospace" text-anchor="middle" class="halo-text">${c.ref || 'R'}: ${c.val || '220Ω'}</text>
+        </g>
+      `;
+    }
+
+    function renderRgbLedSvg(c, p, rot) {
+      const cIdx = getColIdx(c.col);
+      const isHoriz = (rot === 0 || rot === 180);
+      const pStart = holeToPos(c.col, c.row);
+      const pEnd = holeToPos(
+        isHoriz ? getColName(cIdx + 3) : c.col,
+        isHoriz ? c.row : c.row + 3
+      );
+      const cx = (pStart.x + pEnd.x) / 2;
+      const cy = (pStart.y + pEnd.y) / 2;
+      const isBottom = (currentLayer === 'bottom');
+      const pinKeys = getComponentPins(c);
+      const pinColors = ['#ef4444', '#94a3b8', '#22c55e', '#38bdf8'];
+      const pinLabels = ['R', 'C', 'G', 'B'];
+      let padsHtml = '';
+      pinKeys.forEach((k, idx) => {
+        const parts = k.split('_');
+        const pos = holeToPos(parts[0], parseInt(parts[1], 10));
+        const colr = pinColors[idx] || '#cbd5e1';
+        padsHtml += `
+          <circle cx="${pos.x}" cy="${pos.y}" r="5.2" fill="url(#copperPad)" stroke="${colr}" stroke-width="1.4" />
+          <circle cx="${pos.x}" cy="${pos.y}" r="2.2" fill="#090d16" />
+          <text x="${pos.x}" y="${pos.y + (isHoriz ? 13 : 3.5)}" dx="${isHoriz ? 0 : 12}" fill="${colr}" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle" class="halo-text">${pinLabels[idx]}</text>
+        `;
+      });
+      return `
+        ${padsHtml}
+        <g transform="translate(${cx}, ${cy}) scale(${isBottom ? -1 : 1}, 1) rotate(${rot})">
+          <line x1="-36" y1="0" x2="-16" y2="0" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="-12" y1="0" x2="-6" y2="0" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="12" y1="0" x2="6" y2="0" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="36" y1="0" x2="16" y2="0" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="0" cy="0" r="19" fill="#0f172a" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)" />
+          <circle cx="0" cy="0" r="15.5" fill="#e2e8f0" opacity="0.22" />
+          <circle cx="-5" cy="-3" r="4.5" fill="#ef4444" opacity="0.88" />
+          <circle cx="4" cy="-4" r="4.5" fill="#22c55e" opacity="0.88" />
+          <circle cx="1" cy="5" r="4.5" fill="#38bdf8" opacity="0.88" />
+          <circle cx="0" cy="0" r="2.2" fill="#ffffff" opacity="0.7" />
+          <text x="0" y="-23" fill="#e2e8f0" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle" class="halo-text">${escapeXmlText(c.ref || 'LED1')}</text>
+        </g>
+      `;
+    }
+
+    function renderRgbStripSvg(c, p, rot) {
+      const numLeds = Math.max(1, Math.min(16, parseInt(c.leds, 10) || 8));
+      const stripLen = numLeds * 2;
+      const cIdx = getColIdx(c.col);
+      const isHoriz = (rot === 0 || rot === 180);
+      const wHoles = isHoriz ? stripLen : 3;
+      const hHoles = isHoriz ? 3 : stripLen;
+      const pStart = holeToPos(c.col, c.row);
+      const pEnd = holeToPos(getColName(cIdx + wHoles - 1), c.row + hHoles - 1);
+      const cx = (pStart.x + pEnd.x) / 2;
+      const cy = (pStart.y + pEnd.y) / 2;
+      const isBottom = (currentLayer === 'bottom');
+      const pinKeys = getComponentPins(c);
+      const pinColors = ['#ef4444', '#22c55e', '#94a3b8'];
+      let padsHtml = '';
+      pinKeys.forEach((k, idx) => {
+        const parts = k.split('_');
+        const pos = holeToPos(parts[0], parseInt(parts[1], 10));
+        padsHtml += `
+          <circle cx="${pos.x}" cy="${pos.y}" r="5.2" fill="url(#copperPad)" stroke="${pinColors[idx]}" stroke-width="1.3" />
+          <circle cx="${pos.x}" cy="${pos.y}" r="2.2" fill="#090d16" />
+        `;
+      });
+
+      const halfW = stripLen * 12;
+      const padX = -(stripLen - 1) * 12;
+      const ledsStartX = padX + 28;
+      const ledsStep = numLeds > 1 ? ((halfW - 18) - ledsStartX) / (numLeds - 1) : 0;
+      const glowPalette = ['#ef4444', '#f59e0b', '#22c55e', '#06b6d4', '#38bdf8', '#a855f7', '#ec4899', '#38bdf8'];
+      let ledsSvg = '';
+      for (let i = 0; i < numLeds; i++) {
+        const lx = numLeds === 1 ? 8 : (ledsStartX + i * ledsStep);
+        const gc = glowPalette[i % glowPalette.length];
+        ledsSvg += `
+          <rect x="${lx - 11}" y="-11" width="22" height="22" rx="2.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1" />
+          <circle cx="${lx}" cy="0" r="7.5" fill="#1e293b" stroke="#475569" stroke-width="0.8" />
+          <circle cx="${lx}" cy="0" r="5" fill="${gc}" opacity="0.92" />
+          <circle cx="${lx - 1.5}" cy="-1.5" r="1.8" fill="#ffffff" opacity="0.65" />
+        `;
+      }
+
+      return `
+        ${padsHtml}
+        <g transform="translate(${cx}, ${cy}) scale(${isBottom ? -1 : 1}, 1) rotate(${rot})">
+          <rect x="${-halfW}" y="-36" width="${halfW * 2}" height="72" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1.5" filter="url(#shadow)" />
+          <rect x="${-halfW + 3}" y="-33" width="${halfW * 2 - 6}" height="66" rx="3.5" fill="#0f172a" stroke="#334155" stroke-width="0.8" />
+          <text x="${padX + 12}" y="-20" fill="#ef4444" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle">5V</text>
+          <text x="${padX + 12}" y="3" fill="#4ade80" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle">DI</text>
+          <text x="${padX + 12}" y="27" fill="#94a3b8" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle">GND</text>
+          ${ledsSvg}
+          <text x="${halfW - 8}" y="-24" fill="#7dd3fc" font-size="7" font-weight="800" font-family="monospace" text-anchor="end">WS2812B (${numLeds}) · ${escapeXmlText(c.ref || 'LED1')}</text>
         </g>
       `;
     }
@@ -6558,6 +6702,35 @@
           pins.push(getColName(cIdx + 12) + '_' + (c.row + 7)); // +
           pins.push(getColName(cIdx + 12) + '_' + (c.row + 5)); // -
         }
+      } else if (c.type === 'rgb_led') {
+        for (let i = 0; i < 4; i++) {
+          const step = (rot === 180 || rot === 270) ? (3 - i) : i;
+          if (isHoriz) {
+            pins.push(getColName(cIdx + step) + '_' + c.row);
+          } else {
+            pins.push(c.col + '_' + (c.row + step));
+          }
+        }
+      } else if (c.type === 'rgb_strip') {
+        const numLeds = Math.max(1, Math.min(16, parseInt(c.leds, 10) || 8));
+        const end = (numLeds * 2) - 1;
+        if (rot === 0) {
+          pins.push(c.col + '_' + c.row);                 // 5V
+          pins.push(c.col + '_' + (c.row + 1));           // DIN
+          pins.push(c.col + '_' + (c.row + 2));           // GND
+        } else if (rot === 180) {
+          pins.push(getColName(cIdx + end) + '_' + (c.row + 2)); // 5V
+          pins.push(getColName(cIdx + end) + '_' + (c.row + 1)); // DIN
+          pins.push(getColName(cIdx + end) + '_' + c.row);       // GND
+        } else if (rot === 90) {
+          pins.push(getColName(cIdx + 2) + '_' + c.row);  // 5V
+          pins.push(getColName(cIdx + 1) + '_' + c.row);  // DIN
+          pins.push(c.col + '_' + c.row);                 // GND
+        } else if (rot === 270) {
+          pins.push(c.col + '_' + (c.row + end));         // 5V
+          pins.push(getColName(cIdx + 1) + '_' + (c.row + end)); // DIN
+          pins.push(getColName(cIdx + 2) + '_' + (c.row + end)); // GND
+        }
       } else if (c.type === 'pcf8575') {
         return getPcf8575PinLayout(c).map(entry => entry.holeKey);
       } else if (c.type === 'ic_74hc595' || c.type === 'ic_74hc165') {
@@ -6645,6 +6818,8 @@
         piezo_disc: 'Piezo Buzzer (35mm Disc)',
         ir_led: 'IR LED 940nm',
         led_red: 'Red LED 5mm',
+        rgb_led: 'RGB LED 5mm (4-Pin)',
+        rgb_strip: 'WS2812B RGB LED Strip',
         q1: '2N2222 Transistor',
         pmos: 'P-MOSFET (AO3401)',
         rx1: 'TSOP38238 Receiver',
@@ -6677,6 +6852,8 @@
         piezo_disc: 'BZ',
         ir_led: 'LED',
         led_red: 'LED',
+        rgb_led: 'LED',
+        rgb_strip: 'LED',
         q1: 'Q',
         pmos: 'Q',
         rx1: 'RX',
@@ -6710,7 +6887,8 @@
         col: startCol,
         row: startRow,
         rotation: (type === 'pico' ? 90 : 0),
-        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (BATTERY_SPECS[type] ? BATTERY_SPECS[type].defaultVal : (type === 'batt_indicator_1s' ? '3.3-4.2V' : (type === 'piezo_disc' ? '35mm' : (type === 'pcf8575' ? '0x20' : '')))))),
+        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (BATTERY_SPECS[type] ? BATTERY_SPECS[type].defaultVal : (type === 'batt_indicator_1s' ? '3.3-4.2V' : (type === 'piezo_disc' ? '35mm' : (type === 'rgb_strip' ? 'WS2812B' : (type === 'pcf8575' ? '0x20' : ''))))))),
+        ...(type === 'rgb_strip' ? { leds: 8 } : {}),
         ...(type === 'eyelet' ? { label: 'TP' } : {}),
         ...(type === 'module_box' ? { label: 'MODULE', cols: 5, rows: 5 } : {})
       };
@@ -6734,7 +6912,7 @@
     function getMirrorComponentRotation(c, axis) {
       const rot = (((c.rotation || 0) % 360) + 360) % 360;
       const t = c.type || '';
-      if (BATTERY_SPECS[t] || t === 'eyelet' || t === 'batt_indicator_1s' || t === 'piezo_disc') {
+      if (BATTERY_SPECS[t] || t === 'eyelet' || t === 'batt_indicator_1s' || t === 'piezo_disc' || t === 'rgb_led' || t === 'rgb_strip') {
         if (axis === 'h' && (rot === 90 || rot === 270)) return (rot === 90 ? 270 : 90);
         if (axis === 'v' && (rot === 0 || rot === 180)) return (rot === 0 ? 180 : 0);
         return rot;
@@ -7509,6 +7687,33 @@
               <span class="prop-value" style="color:#38bdf8; font-size:11px;">${(c.leadExt || 0) > 0 ? 'Extended Standoff Level' : 'Standard Board Level'}</span>
             </div>
           `;
+        } else if (c.type === 'rgb_led') {
+          customFields = `
+            <div class="prop-row" style="margin-top:6px;">
+              <span class="prop-label">Type:</span>
+              <span class="prop-value" style="color:#38bdf8; font-weight:700;">5mm 4-Pin Tri-Color RGB LED</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Pinout:</span>
+              <span class="prop-value" style="color:#f59e0b; font-weight:700;">R · COM · G · B (4-Hole)</span>
+            </div>
+          `;
+        } else if (c.type === 'rgb_strip') {
+          const numLeds = Math.max(1, Math.min(16, parseInt(c.leds, 10) || 8));
+          customFields = `
+            <div class="prop-row" style="margin-top:6px;">
+              <span class="prop-label">LED Count:</span>
+              <input type="number" id="editStripLeds" class="size-input" min="1" max="16" value="${numLeds}" style="width:60px; font-weight:700;">
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Protocol:</span>
+              <span class="prop-value" style="color:#38bdf8; font-weight:700;">WS2812B / NeoPixel</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Pins:</span>
+              <span class="prop-value" style="color:#f59e0b; font-weight:700;">5V · DIN · GND</span>
+            </div>
+          `;
         } else if (BATTERY_SPECS[c.type]) {
           const spec = BATTERY_SPECS[c.type];
           customFields = `
@@ -7714,6 +7919,18 @@
             updateSelectionInspector();
             commitHistory();
           });
+        }
+
+        // Configurable WS2812B LED Strip length
+        const stripLedsIn = document.getElementById('editStripLeds');
+        if (stripLedsIn) {
+          stripLedsIn.addEventListener('input', () => {
+            c.leds = Math.max(1, Math.min(16, parseInt(stripLedsIn.value, 10) || 8));
+            clampComponent(c);
+            renderComponents();
+            updateBom();
+          });
+          stripLedsIn.addEventListener('change', () => commitHistory());
         }
 
         // Slide switch toggle button
@@ -7941,6 +8158,12 @@
       }
       if (c.type === 'led_red') {
         return 'Red LED (5mm)';
+      }
+      if (c.type === 'rgb_led') {
+        return 'RGB LED 5mm (4-Pin R/COM/G/B)';
+      }
+      if (c.type === 'rgb_strip') {
+        return `WS2812B Addressable RGB LED Strip (${c.leds || 8} LEDs)`;
       }
       if (c.type === 'q1') {
         return 'NPN Transistor (2N2222)';
@@ -9132,6 +9355,12 @@
         } else if (c.type === 'slide_switch') {
           const names = rev ? ['Pin2', 'COM', 'Pin1'] : ['Pin1', 'COM', 'Pin2'];
           pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: 'SW', optional: (i !== 1) }));
+        } else if (c.type === 'rgb_led') {
+          const names = ['R', 'COM', 'G', 'B'];
+          pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: 'RGB', optional: false }));
+        } else if (c.type === 'rgb_strip') {
+          const names = ['5V', 'DIN', 'GND'];
+          pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: names[i], optional: false }));
         } else if (c.type === 'ir_led' || c.type === 'led_red' || c.type === 'diode') {
           const names = rev ? ['-', '+'] : ['+', '-'];
           pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: 'LED', optional: false }));
