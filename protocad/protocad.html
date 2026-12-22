@@ -1763,6 +1763,27 @@
               <div class="comp-card-name">RGB LED Strip</div>
               <div class="comp-card-detail">WS2812B 3-Pin (Configurable)</div>
             </div>
+            <div class="component-card" data-comp-type="oled_ssd1306">
+              <svg viewBox="0 0 44 24">
+                <rect x="11" y="2" width="22" height="20" rx="2" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1" />
+                <circle cx="14" cy="4.5" r="1.2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.6" />
+                <circle cx="30" cy="4.5" r="1.2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.6" />
+                <circle cx="14" cy="19.5" r="1.2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.6" />
+                <circle cx="30" cy="19.5" r="1.2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.6" />
+                <circle cx="18.5" cy="4.2" r="0.9" fill="#f59e0b" />
+                <circle cx="20.8" cy="4.2" r="0.9" fill="#f59e0b" />
+                <circle cx="23.1" cy="4.2" r="0.9" fill="#f59e0b" />
+                <circle cx="25.4" cy="4.2" r="0.9" fill="#f59e0b" />
+                <rect x="13" y="6.5" width="18" height="10.5" rx="1" fill="#020617" stroke="#334155" stroke-width="0.7" />
+                <rect x="15" y="9" width="2" height="5" fill="#e2e8f0" />
+                <rect x="18" y="10.5" width="2" height="3.5" fill="#e2e8f0" />
+                <rect x="21" y="8.5" width="2" height="5.5" fill="#e2e8f0" />
+                <rect x="24" y="11" width="5" height="2" fill="#38bdf8" />
+                <rect x="17" y="17" width="10" height="4.5" rx="0.5" fill="#1e293b" stroke="#eab308" stroke-width="0.6" />
+              </svg>
+              <div class="comp-card-name">OLED 0.96" I2C</div>
+              <div class="comp-card-detail">SSD1306 (VCC·GND·SCL·SDA)</div>
+            </div>
             <div class="component-card" data-comp-type="rx1">
               <svg viewBox="0 0 44 24">
                 <line x1="16" y1="17" x2="16" y2="22" stroke="#cbd5e1" stroke-width="1.5" />
@@ -3148,6 +3169,8 @@
           html += renderRgbLedSvg(c, p, rot);
         } else if (c.type === 'rgb_strip') {
           html += renderRgbStripSvg(c, p, rot);
+        } else if (c.type === 'oled_ssd1306') {
+          html += renderOledSsd1306Svg(c, p, rot);
         } else if (c.type === 'q1' || c.type === 'pmos') {
           html += renderTransistorSvg(c, p, rot);
         } else if (c.type === 'rx1') {
@@ -3500,6 +3523,10 @@
         const isHoriz = (rot === 0 || rot === 180);
         wHoles = isHoriz ? stripLen : 3;
         hHoles = isHoriz ? 3 : stripLen;
+      } else if (c.type === 'oled_ssd1306') {
+        const isHoriz = (rot === 0 || rot === 180);
+        wHoles = isHoriz ? 10 : 11;
+        hHoles = isHoriz ? 11 : 10;
       } else if (c.type === 'resistor' || c.type === 'diode' || c.type === 'cap_ceramic' || c.type === 'cap_elec') {
         const isHoriz = (rot === 0 || rot === 180);
         const span = c.span || 2;
@@ -4744,6 +4771,92 @@
           ${ledsSvg}
           <text x="${halfW - 8}" y="-24" fill="#7dd3fc" font-size="7" font-weight="800" font-family="monospace" text-anchor="end">WS2812B (${numLeds}) · ${escapeXmlText(c.ref || 'LED1')}</text>
         </g>
+      `;
+    }
+
+    function renderOledSsd1306Svg(c, p, rot) {
+      const cIdx = getColIdx(c.col);
+      const isHoriz = (rot === 0 || rot === 180);
+      const wHoles = isHoriz ? 10 : 11;
+      const hHoles = isHoriz ? 11 : 10;
+      const pStart = holeToPos(c.col, c.row);
+      const pEnd = holeToPos(getColName(cIdx + wHoles - 1), c.row + hHoles - 1);
+      const cx = (pStart.x + pEnd.x) / 2;
+      const cy = (pStart.y + pEnd.y) / 2;
+      const isBottom = (currentLayer === 'bottom');
+      const pinKeys = getComponentPins(c);
+      const pinColors = ['#ef4444', '#64748b', '#38bdf8', '#f59e0b'];
+      let padsHtml = '';
+      pinKeys.forEach((k, idx) => {
+        const parts = k.split('_');
+        const pos = holeToPos(parts[0], parseInt(parts[1], 10));
+        const colr = pinColors[idx];
+        if (idx === 0) {
+          padsHtml += `
+            <rect x="${pos.x - 5.5}" y="${pos.y - 5.5}" width="11" height="11" rx="1.5" fill="url(#copperPad)" stroke="${colr}" stroke-width="1.3" />
+            <circle cx="${pos.x}" cy="${pos.y}" r="2.2" fill="#090d16" />
+          `;
+        } else {
+          padsHtml += `
+            <circle cx="${pos.x}" cy="${pos.y}" r="5.2" fill="url(#copperPad)" stroke="${colr}" stroke-width="1.3" />
+            <circle cx="${pos.x}" cy="${pos.y}" r="2.2" fill="#090d16" />
+          `;
+        }
+      });
+
+      return `
+        <g transform="translate(${cx}, ${cy}) scale(${isBottom ? -1 : 1}, 1) rotate(${rot})">
+          <!-- 27.3 x 27.8mm Blue OLED Carrier PCB -->
+          <rect x="-122" y="-134" width="244" height="268" rx="10" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow)" />
+          <rect x="-118" y="-130" width="236" height="260" rx="8" fill="#1e3a8a" stroke="#3b82f6" stroke-width="0.8" />
+
+          <!-- 4 Corner Mounting Holes -->
+          <ellipse cx="-102" cy="-114" rx="11" ry="8.5" fill="#090d16" stroke="#cbd5e1" stroke-width="2" />
+          <ellipse cx="102" cy="-114" rx="11" ry="8.5" fill="#090d16" stroke="#cbd5e1" stroke-width="2" />
+          <ellipse cx="-102" cy="114" rx="11" ry="8.5" fill="#090d16" stroke="#cbd5e1" stroke-width="2" />
+          <ellipse cx="102" cy="114" rx="11" ry="8.5" fill="#090d16" stroke="#cbd5e1" stroke-width="2" />
+
+          <!-- White Silkscreen Header Labels (VCC, GND, SCL, SDA) -->
+          <text x="-36" y="-102" fill="#f8fafc" font-size="8.5" font-weight="900" font-family="monospace" text-anchor="middle">VCC</text>
+          <text x="-12" y="-102" fill="#f8fafc" font-size="8.5" font-weight="900" font-family="monospace" text-anchor="middle">GND</text>
+          <text x="12" y="-102" fill="#f8fafc" font-size="8.5" font-weight="900" font-family="monospace" text-anchor="middle">SCL</text>
+          <text x="36" y="-102" fill="#f8fafc" font-size="8.5" font-weight="900" font-family="monospace" text-anchor="middle">SDA</text>
+          <line x1="-116" y1="-94" x2="116" y2="-94" stroke="#e2e8f0" stroke-width="1" opacity="0.65" />
+
+          <!-- Bottom Gold/Dark Striped FPC Flex Cable -->
+          <rect x="-46" y="70" width="92" height="58" rx="3" fill="#ca8a04" opacity="0.85" />
+          <rect x="-40" y="72" width="80" height="54" rx="2" fill="#0f172a" stroke="#334155" stroke-width="1" />
+          <line x1="-30" y1="76" x2="-12" y2="122" stroke="#1e293b" stroke-width="5" />
+          <line x1="-10" y1="76" x2="8" y2="122" stroke="#1e293b" stroke-width="5" />
+          <line x1="10" y1="76" x2="28" y2="122" stroke="#1e293b" stroke-width="5" />
+
+          <!-- 0.96" OLED Glass Panel -->
+          <rect x="-112" y="-88" width="224" height="162" rx="4" fill="#020617" stroke="#334155" stroke-width="1.5" />
+          <rect x="-102" y="-76" width="204" height="132" rx="2" fill="#050b18" stroke="#1e293b" stroke-width="1" />
+
+          <!-- Screen Preview Graphics (128x64 Monochrome Look) -->
+          <rect x="-86" y="-64" width="6" height="12" fill="#e2e8f0" />
+          <rect x="-76" y="-58" width="6" height="6" fill="#e2e8f0" />
+          <rect x="-66" y="-68" width="6" height="16" fill="#e2e8f0" />
+          <rect x="60" y="-66" width="26" height="12" rx="1.5" fill="none" stroke="#e2e8f0" stroke-width="1.5" />
+          <rect x="86" y="-62" width="3" height="5" fill="#e2e8f0" />
+          <rect x="63" y="-63" width="6" height="6" fill="#38bdf8" />
+          <rect x="71" y="-63" width="6" height="6" fill="#38bdf8" />
+          <rect x="79" y="-63" width="4" height="6" fill="#38bdf8" />
+
+          <rect x="-74" y="-34" width="12" height="32" rx="1" fill="#e2e8f0" opacity="0.9" />
+          <rect x="-56" y="-26" width="12" height="24" rx="1" fill="#e2e8f0" opacity="0.9" />
+          <rect x="-38" y="-38" width="12" height="36" rx="1" fill="#38bdf8" opacity="0.95" />
+          <rect x="-20" y="-22" width="12" height="20" rx="1" fill="#e2e8f0" opacity="0.9" />
+          <rect x="-2" y="-14" width="12" height="12" rx="1" fill="#e2e8f0" opacity="0.85" />
+          <rect x="16" y="-8" width="12" height="6" rx="1" fill="#e2e8f0" opacity="0.8" />
+          <rect x="34" y="-18" width="12" height="16" rx="1" fill="#38bdf8" opacity="0.9" />
+          <rect x="52" y="-10" width="12" height="8" rx="1" fill="#e2e8f0" opacity="0.8" />
+
+          <text x="0" y="28" fill="#ffffff" font-size="14" font-weight="900" font-family="monospace" text-anchor="middle">0.96" OLED I2C</text>
+          <text x="0" y="46" fill="#7dd3fc" font-size="10.5" font-weight="800" font-family="monospace" text-anchor="middle">${escapeXmlText(c.val || '0x3C')} · ${escapeXmlText(c.ref || 'DISP1')}</text>
+        </g>
+        ${padsHtml}
       `;
     }
 
@@ -6731,6 +6844,16 @@
           pins.push(getColName(cIdx + 1) + '_' + (c.row + end)); // DIN
           pins.push(getColName(cIdx + 2) + '_' + (c.row + end)); // GND
         }
+      } else if (c.type === 'oled_ssd1306') {
+        if (rot === 0) {
+          for (let i = 3; i <= 6; i++) pins.push(getColName(cIdx + i) + '_' + c.row);
+        } else if (rot === 90) {
+          for (let i = 3; i <= 6; i++) pins.push(getColName(cIdx + 10) + '_' + (c.row + i));
+        } else if (rot === 180) {
+          for (let i = 6; i >= 3; i--) pins.push(getColName(cIdx + i) + '_' + (c.row + 10));
+        } else if (rot === 270) {
+          for (let i = 6; i >= 3; i--) pins.push(c.col + '_' + (c.row + i));
+        }
       } else if (c.type === 'pcf8575') {
         return getPcf8575PinLayout(c).map(entry => entry.holeKey);
       } else if (c.type === 'ic_74hc595' || c.type === 'ic_74hc165') {
@@ -6820,6 +6943,7 @@
         led_red: 'Red LED 5mm',
         rgb_led: 'RGB LED 5mm (4-Pin)',
         rgb_strip: 'WS2812B RGB LED Strip',
+        oled_ssd1306: '0.96" I2C OLED (SSD1306)',
         q1: '2N2222 Transistor',
         pmos: 'P-MOSFET (AO3401)',
         rx1: 'TSOP38238 Receiver',
@@ -6854,6 +6978,7 @@
         led_red: 'LED',
         rgb_led: 'LED',
         rgb_strip: 'LED',
+        oled_ssd1306: 'DISP',
         q1: 'Q',
         pmos: 'Q',
         rx1: 'RX',
@@ -6887,7 +7012,7 @@
         col: startCol,
         row: startRow,
         rotation: (type === 'pico' ? 90 : 0),
-        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (BATTERY_SPECS[type] ? BATTERY_SPECS[type].defaultVal : (type === 'batt_indicator_1s' ? '3.3-4.2V' : (type === 'piezo_disc' ? '35mm' : (type === 'rgb_strip' ? 'WS2812B' : (type === 'pcf8575' ? '0x20' : ''))))))),
+        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (BATTERY_SPECS[type] ? BATTERY_SPECS[type].defaultVal : (type === 'batt_indicator_1s' ? '3.3-4.2V' : (type === 'piezo_disc' ? '35mm' : (type === 'rgb_strip' ? 'WS2812B' : (type === 'oled_ssd1306' ? '0x3C' : (type === 'pcf8575' ? '0x20' : '')))))))),
         ...(type === 'rgb_strip' ? { leds: 8 } : {}),
         ...(type === 'eyelet' ? { label: 'TP' } : {}),
         ...(type === 'module_box' ? { label: 'MODULE', cols: 5, rows: 5 } : {})
@@ -6912,7 +7037,7 @@
     function getMirrorComponentRotation(c, axis) {
       const rot = (((c.rotation || 0) % 360) + 360) % 360;
       const t = c.type || '';
-      if (BATTERY_SPECS[t] || t === 'eyelet' || t === 'batt_indicator_1s' || t === 'piezo_disc' || t === 'rgb_led' || t === 'rgb_strip') {
+      if (BATTERY_SPECS[t] || t === 'eyelet' || t === 'batt_indicator_1s' || t === 'piezo_disc' || t === 'rgb_led' || t === 'rgb_strip' || t === 'oled_ssd1306') {
         if (axis === 'h' && (rot === 90 || rot === 270)) return (rot === 90 ? 270 : 90);
         if (axis === 'v' && (rot === 0 || rot === 180)) return (rot === 0 ? 180 : 0);
         return rot;
@@ -7714,6 +7839,21 @@
               <span class="prop-value" style="color:#f59e0b; font-weight:700;">5V · DIN · GND</span>
             </div>
           `;
+        } else if (c.type === 'oled_ssd1306') {
+          customFields = `
+            <div class="prop-row" style="margin-top:6px;">
+              <span class="prop-label">I2C Address:</span>
+              <input type="text" id="editCompVal" class="size-input" value="${escapeHtml(c.val || '0x3C')}" style="width:75px; text-align:left; font-weight:700;">
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Display:</span>
+              <span class="prop-value" style="color:#38bdf8; font-weight:700;">0.96" 128×64 SSD1306 (3.3V/5V)</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Pin Order:</span>
+              <span class="prop-value" style="color:#f59e0b; font-weight:700;">VCC · GND · SCL · SDA</span>
+            </div>
+          `;
         } else if (BATTERY_SPECS[c.type]) {
           const spec = BATTERY_SPECS[c.type];
           customFields = `
@@ -8164,6 +8304,9 @@
       }
       if (c.type === 'rgb_strip') {
         return `WS2812B Addressable RGB LED Strip (${c.leds || 8} LEDs)`;
+      }
+      if (c.type === 'oled_ssd1306') {
+        return `0.96" I2C OLED Display SSD1306 (${c.val || '0x3C'})`;
       }
       if (c.type === 'q1') {
         return 'NPN Transistor (2N2222)';
@@ -9361,6 +9504,9 @@
         } else if (c.type === 'rgb_strip') {
           const names = ['5V', 'DIN', 'GND'];
           pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: names[i], optional: false }));
+        } else if (c.type === 'oled_ssd1306') {
+          const names = ['VCC', 'GND', 'SCL', 'SDA'];
+          pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: i < 2 ? names[i] : 'I2C', optional: false }));
         } else if (c.type === 'ir_led' || c.type === 'led_red' || c.type === 'diode') {
           const names = rev ? ['-', '+'] : ['+', '-'];
           pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: 'LED', optional: false }));
