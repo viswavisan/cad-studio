@@ -339,3 +339,59 @@ def idle_or_dormant(wake_pins=None):
     dormant_sleep(wake_pins=wake_pins)
     set_cpu_freq(125_000_000)
     return True
+
+
+_LIION_CURVE = (
+    (4.20, 100),
+    (4.05, 90),
+    (3.95, 75),
+    (3.85, 60),
+    (3.78, 45),
+    (3.70, 30),
+    (3.58, 15),
+    (3.40, 5),
+    (3.20, 0),
+)
+
+
+def _voltage_to_pct(voltage):
+    """Interpolate 1S Li-ion/Li-Po cell voltage (3.20V-4.20V) to 0-100%."""
+    if voltage >= _LIION_CURVE[0][0]:
+        return 100
+    if voltage <= _LIION_CURVE[-1][0]:
+        return 0
+    for i in range(len(_LIION_CURVE) - 1):
+        v_hi, p_hi = _LIION_CURVE[i]
+        v_lo, p_lo = _LIION_CURVE[i + 1]
+        if voltage >= v_lo:
+            ratio = (voltage - v_lo) / (v_hi - v_lo)
+            return int(p_lo + ratio * (p_hi - p_lo))
+    return 0
+
+
+def read_battery(adc_pin=29, samples=8):
+    """Read VSYS via internal 1/3 ADC divider (GP29) -> (voltage_v, pct, status)."""
+    if machine is None or not hasattr(machine, "ADC"):
+        return (None, None, "SIMULATED")
+    try:
+        if adc_pin == 29 and is_pico_w():
+            machine.Pin(25, machine.Pin.OUT, value=1)
+        else:
+            machine.Pin(int(adc_pin), machine.Pin.IN)
+
+        adc = machine.ADC(int(adc_pin))
+        adc.read_u16()  # discard first sample after mux switch
+        total = 0
+        count = max(1, int(samples))
+        for _ in range(count):
+            total += adc.read_u16()
+
+        voltage = round((total / count) * (3.3 / 65535.0) * 3.0, 2)
+        if is_usb_connected() or voltage > 4.28:
+            return (voltage, 100, "USB")
+
+        pct = _voltage_to_pct(voltage)
+        status = "OK" if pct >= 30 else ("LOW" if pct > 15 else "CRITICAL")
+        return (voltage, pct, status)
+    except Exception as exc:
+        return (None, None, "ERROR: {}".format(exc))

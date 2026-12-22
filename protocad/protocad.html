@@ -1787,6 +1787,16 @@
               <div class="comp-card-name">Resistor 1/4W</div>
               <div class="comp-card-detail">2-Hole to 5-Hole Span</div>
             </div>
+            <div class="component-card" data-comp-type="piezo_disc">
+              <svg viewBox="0 0 44 24">
+                <circle cx="22" cy="12" r="9" fill="#eab308" stroke="#a16207" stroke-width="1" />
+                <circle cx="22" cy="12" r="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7" />
+                <circle cx="22" cy="9" r="0.9" fill="#ef4444" />
+                <circle cx="27" cy="14" r="0.9" fill="#1e293b" />
+              </svg>
+              <div class="comp-card-name">Piezo Buzzer</div>
+              <div class="comp-card-detail">35mm Brass Piezo Disc</div>
+            </div>
           </div>
         </div>
 
@@ -1865,18 +1875,46 @@
           <div class="palette-grid">
             <div class="component-card" data-comp-type="battery_18650">
               <svg viewBox="0 0 44 24">
-                <!-- Bare 18650 Cylinder Cell (No Holder) -->
+                <!-- Bare 14500 AA-Size Cylinder Cell -->
                 <rect x="6" y="5" width="31" height="14" rx="2.5" fill="#0284c7" stroke="#38bdf8" stroke-width="1" />
                 <!-- Anode Button (+) -->
                 <rect x="37" y="8.5" width="3" height="7" rx="1" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8" />
                 <!-- Cathode Base (-) -->
                 <rect x="4" y="7" width="2" height="10" rx="0.5" fill="#94a3b8" />
-                <text x="20" y="14" fill="#ffffff" font-size="5.5" font-weight="900" font-family="monospace" text-anchor="middle">18650</text>
+                <text x="20" y="14" fill="#ffffff" font-size="5.5" font-weight="900" font-family="monospace" text-anchor="middle">14500</text>
                 <text x="31" y="14" fill="#ef4444" font-size="6" font-weight="900" text-anchor="middle">+</text>
                 <text x="10" y="14" fill="#94a3b8" font-size="6" font-weight="900" text-anchor="middle">-</text>
               </svg>
-              <div class="comp-card-name">18650 Cell</div>
-              <div class="comp-card-detail">3.7V Li-ion (Bare)</div>
+              <div class="comp-card-name">14500 500mAh</div>
+              <div class="comp-card-detail">3.7V AA-Size Li-ion</div>
+            </div>
+            <div class="component-card" data-comp-type="battery_18650_lg">
+              <svg viewBox="0 0 44 24">
+                <!-- Bare 18650 Larger Cylinder Cell -->
+                <rect x="5" y="3" width="33" height="18" rx="3" fill="#0369a1" stroke="#38bdf8" stroke-width="1.1" />
+                <!-- Anode Button (+) -->
+                <rect x="38" y="7.5" width="3.5" height="9" rx="1" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8" />
+                <!-- Cathode Base (-) -->
+                <rect x="3" y="5.5" width="2" height="13" rx="0.5" fill="#94a3b8" />
+                <text x="20.5" y="14" fill="#ffffff" font-size="5.8" font-weight="900" font-family="monospace" text-anchor="middle">18650</text>
+                <text x="32.5" y="14.5" fill="#ef4444" font-size="6.5" font-weight="900" text-anchor="middle">+</text>
+                <text x="9.5" y="14.5" fill="#94a3b8" font-size="6.5" font-weight="900" text-anchor="middle">-</text>
+              </svg>
+              <div class="comp-card-name">18650 2000mAh</div>
+              <div class="comp-card-detail">3.7V Large Li-ion (18×65)</div>
+            </div>
+            <div class="component-card" data-comp-type="battery_lipo_523450">
+              <svg viewBox="0 0 44 24">
+                <!-- Flat Silver Li-Po Pouch 523450 with Kapton Tape & Flying Leads -->
+                <rect x="9" y="3" width="29" height="18" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1" />
+                <rect x="9" y="3" width="6" height="18" rx="1" fill="#eab308" opacity="0.9" />
+                <path d="M 9 9 C 5 9, 4 7, 2 7" fill="none" stroke="#ef4444" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M 9 15 C 5 15, 4 17, 2 17" fill="none" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round" />
+                <text x="26" y="11" fill="#0f172a" font-size="5" font-weight="900" font-family="monospace" text-anchor="middle">523450</text>
+                <text x="26" y="17" fill="#334155" font-size="4.5" font-weight="800" font-family="monospace" text-anchor="middle">2000mAh</text>
+              </svg>
+              <div class="comp-card-name">Li-Po 523450</div>
+              <div class="comp-card-detail">3.7V 2000mAh Flat Pouch</div>
             </div>
             <div class="component-card" data-comp-type="tp4056">
               <svg viewBox="0 0 44 24">
@@ -1894,6 +1932,21 @@
               </svg>
               <div class="comp-card-name">TP4056 Module</div>
               <div class="comp-card-detail">1S Li-ion USB-C + Protect</div>
+            </div>
+            <div class="component-card" data-comp-type="batt_indicator_1s">
+              <svg viewBox="0 0 44 24">
+                <rect x="4" y="4" width="36" height="16" rx="2" fill="#0f172a" stroke="#475569" stroke-width="1" />
+                <circle cx="8" cy="8" r="1.4" fill="#f59e0b" />
+                <circle cx="8" cy="16" r="1.4" fill="#f59e0b" />
+                <rect x="13" y="7" width="21" height="10" rx="1" fill="none" stroke="#ef4444" stroke-width="1.2" />
+                <rect x="34" y="10" width="2" height="4" rx="0.5" fill="#ef4444" />
+                <rect x="15" y="9" width="3.5" height="6" rx="0.5" fill="#22c55e" />
+                <rect x="19.5" y="9" width="3.5" height="6" rx="0.5" fill="#22c55e" />
+                <rect x="24" y="9" width="3.5" height="6" rx="0.5" fill="#22c55e" />
+                <rect x="28.5" y="9" width="3.5" height="6" rx="0.5" fill="#38bdf8" />
+              </svg>
+              <div class="comp-card-name">1S Batt Indicator</div>
+              <div class="comp-card-detail">3.7V 4-LED Level Display</div>
             </div>
           </div>
         </div>
@@ -3079,10 +3132,14 @@
           html += renderEyeletSvg(c, p, rot);
         } else if (c.type === 'module_box') {
           html += renderModuleBoxSvg(c, p, rot);
-        } else if (c.type === 'battery_18650') {
+        } else if (BATTERY_SPECS[c.type]) {
           html += renderBattery18650Svg(c, p, rot);
         } else if (c.type === 'tp4056') {
           html += renderTp4056Svg(c, p, rot);
+        } else if (c.type === 'batt_indicator_1s') {
+          html += renderBattIndicatorSvg(c, p, rot);
+        } else if (c.type === 'piezo_disc') {
+          html += renderPiezoDiscSvg(c, p, rot);
         } else if (c.type === 'pcf8575') {
           html += renderPcf8575Svg(c, p, rot);
         } else if (c.type === 'ic_74hc595' || c.type === 'ic_74hc165') {
@@ -3225,6 +3282,53 @@
       });
     }
 
+    const BATTERY_SPECS = {
+      battery_18650: {
+        cellCode: '14500',
+        title: '14500 500mAh Battery (3.7V)',
+        bomLabel: '14500 Li-ion Battery',
+        chemistry: 'Lithium-ion (14500 AA-Size)',
+        defaultVal: '500mAh',
+        widthHoles: 5,
+        lengthHoles: 21,
+        centerOffset: 2,
+        spanEnd: 20,
+        halfSpanPx: 240,
+        bodyHalfW: 56,
+        bodyHalfH: 220
+      },
+      battery_18650_lg: {
+        cellCode: '18650',
+        title: '18650 2000mAh Battery (3.7V)',
+        bomLabel: '18650 Li-ion Battery',
+        chemistry: 'Lithium-ion (18650 Cylindrical)',
+        defaultVal: '2000mAh',
+        widthHoles: 7,
+        lengthHoles: 27,
+        centerOffset: 3,
+        spanEnd: 26,
+        halfSpanPx: 312,
+        bodyHalfW: 78,
+        bodyHalfH: 292
+      },
+      battery_lipo_523450: {
+        shape: 'pouch',
+        cellCode: '523450',
+        title: 'Li-Po 523450 (3.7V 2000mAh)',
+        bomLabel: '523450 Li-Po Pouch Battery',
+        chemistry: 'Li-Po Flat Pouch (523450, 5.2×34×50mm)',
+        defaultVal: '2000mAh',
+        widthHoles: 13,
+        lengthHoles: 20,
+        pinPosOffset: 5,
+        pinNegOffset: 7,
+        spanEnd: 19,
+        halfSpanPx: 228,
+        bodyHalfW: 144,
+        bodyHalfH: 184
+      }
+    };
+
     const DUAL_ROW_IC_SPECS = {
       ic_74hc595: {
         label: '74HC595',
@@ -3334,14 +3438,22 @@
         const isHoriz = (rot === 90 || rot === 270);
         wHoles = isHoriz ? 8 : 4;
         hHoles = isHoriz ? 4 : 8;
-      } else if (c.type === 'battery_18650') {
+      } else if (BATTERY_SPECS[c.type]) {
+        const spec = BATTERY_SPECS[c.type];
         const isHoriz = (rot === 90 || rot === 270);
-        wHoles = isHoriz ? 21 : 5;
-        hHoles = isHoriz ? 5 : 21;
+        wHoles = isHoriz ? spec.lengthHoles : spec.widthHoles;
+        hHoles = isHoriz ? spec.widthHoles : spec.lengthHoles;
       } else if (c.type === 'tp4056') {
         const isHoriz = (rot === 0 || rot === 180);
         wHoles = isHoriz ? 11 : 7;
         hHoles = isHoriz ? 7 : 11;
+      } else if (c.type === 'batt_indicator_1s') {
+        const isHoriz = (rot === 0 || rot === 180);
+        wHoles = isHoriz ? 16 : 6;
+        hHoles = isHoriz ? 6 : 16;
+      } else if (c.type === 'piezo_disc') {
+        wHoles = 13;
+        hHoles = 13;
       } else if (c.type === 'resistor' || c.type === 'diode' || c.type === 'cap_ceramic' || c.type === 'cap_elec') {
         const isHoriz = (rot === 0 || rot === 180);
         const span = c.span || 2;
@@ -5060,10 +5172,14 @@
     }
 
     function renderBattery18650Svg(c, p, rot) {
+      const spec = BATTERY_SPECS[c.type] || BATTERY_SPECS.battery_18650;
       const cIdx = getColIdx(c.col);
       const isHoriz = (rot === 90 || rot === 270);
-      const wHoles = isHoriz ? 21 : 5;
-      const hHoles = isHoriz ? 5 : 21;
+      const wHoles = isHoriz ? spec.lengthHoles : spec.widthHoles;
+      const hHoles = isHoriz ? spec.widthHoles : spec.lengthHoles;
+      const bw = spec.bodyHalfW;
+      const bh = spec.bodyHalfH;
+      const hs = spec.halfSpanPx;
       const pStart = holeToPos(c.col, c.row);
       const pEnd = holeToPos(getColName(cIdx + wHoles - 1), c.row + hHoles - 1);
       const cx = (pStart.x + pEnd.x) / 2;
@@ -5097,44 +5213,83 @@
         `;
       });
 
+      if (spec.shape === 'pouch') {
+        const capLabel = escapeXmlText(c.val || spec.defaultVal);
+        const refLabel = escapeXmlText(c.ref || 'BAT1');
+        return `
+          ${padsHtml}
+          <g transform="translate(${cx}, ${cy}) scale(${isBottom ? -1 : 1}, 1) rotate(${rot})">
+            <!-- Red (+) & Black (-) Flying Wire Leads from Protection PCB to Solder Holes -->
+            <path d="M -24 ${-bh + 8} C -24 ${-hs + 16}, -24 ${-hs + 10}, -24 ${-hs}" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round" />
+            <path d="M 24 ${-bh + 8} C 24 ${-hs + 16}, 24 ${-hs + 10}, 24 ${-hs}" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Yellow/Amber Kapton Tape Protection Board Collar -->
+            <rect x="${-bw}" y="${-bh}" width="${bw * 2}" height="46" rx="4" fill="#d97706" stroke="#f59e0b" stroke-width="1.2" opacity="0.95" />
+            <rect x="${-bw + 10}" y="${-bh + 6}" width="${bw * 2 - 20}" height="18" rx="2" fill="#92400e" opacity="0.45" />
+
+            <!-- Silver Aluminum-Laminated Li-Po Pouch Body -->
+            <rect x="${-bw}" y="${-bh + 36}" width="${bw * 2}" height="${bh * 2 + 4}" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)" />
+            <!-- Crimped Foil Side Seams -->
+            <rect x="${-bw + 6}" y="${-bh + 42}" width="6" height="${bh * 2 - 8}" rx="2" fill="#94a3b8" opacity="0.55" />
+            <rect x="${bw - 12}" y="${-bh + 42}" width="6" height="${bh * 2 - 8}" rx="2" fill="#94a3b8" opacity="0.55" />
+            <!-- Specular Foil Sheen -->
+            <rect x="${-bw + 24}" y="${-bh + 48}" width="26" height="${bh * 2 - 20}" rx="8" fill="#ffffff" opacity="0.35" />
+
+            <!-- Printed Pouch Markings -->
+            <text x="0" y="-26" fill="#0f172a" font-size="20" font-weight="900" font-family="monospace" text-anchor="middle" letter-spacing="2">${spec.cellCode}  3.7V</text>
+            <text x="0" y="6" fill="#1e293b" font-size="16" font-weight="800" font-family="monospace" text-anchor="middle">${capLabel}  Li-Po</text>
+            <text x="0" y="34" fill="#475569" font-size="10" font-weight="700" font-family="monospace" text-anchor="middle">PROTECTED PACK (B+ / B-)</text>
+
+            <!-- Polarity & Ref Badges -->
+            <circle cx="-24" cy="${-bh + 18}" r="7.5" fill="#dc2626" />
+            <text x="-24" y="${-bh + 21.5}" fill="#ffffff" font-size="11" font-weight="900" font-family="monospace" text-anchor="middle">+</text>
+            <circle cx="24" cy="${-bh + 18}" r="7.5" fill="#1e293b" />
+            <text x="24" y="${-bh + 21.5}" fill="#ffffff" font-size="12" font-weight="900" font-family="monospace" text-anchor="middle">-</text>
+
+            <rect x="-36" y="66" width="72" height="22" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1" />
+            <text x="0" y="81" fill="#ffffff" font-size="11" font-weight="900" font-family="monospace" text-anchor="middle">${refLabel}</text>
+          </g>
+        `;
+      }
+
       return `
         <!-- Perfboard Through-Hole Solder Pads for Battery Terminals -->
         ${padsHtml}
 
-        <!-- 360° Rotatable Realistic Bare 18650 Cylindrical Cell (No Bulky Cradle) -->
+        <!-- 360° Rotatable Realistic Bare Cylindrical Li-ion Cell -->
         <g transform="translate(${cx}, ${cy}) scale(${isBottom ? -1 : 1}, 1) rotate(${rot})">
           <!-- Cylindrical Li-ion Cell Body (Cyan/Teal Heatshrink Sleeve) -->
-          <rect x="-56" y="-220" width="112" height="440" rx="12" fill="url(#bat18650Grad)" stroke="#0284c7" stroke-width="1.5" filter="url(#shadow)" />
+          <rect x="${-bw}" y="${-bh}" width="${bw * 2}" height="${bh * 2}" rx="12" fill="url(#bat18650Grad)" stroke="#0284c7" stroke-width="1.5" filter="url(#shadow)" />
 
           <!-- Top (+) Anode Button Terminal & Crimp Ring -->
-          <rect x="-42" y="-228" width="84" height="8" rx="2" fill="#0c4a6e" stroke="#0284c7" stroke-width="0.8" />
-          <rect x="-20" y="-235" width="40" height="8" rx="2.5" fill="url(#usbGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+          <rect x="${-Math.round(bw * 0.75)}" y="${-bh - 8}" width="${Math.round(bw * 1.5)}" height="8" rx="2" fill="#0c4a6e" stroke="#0284c7" stroke-width="0.8" />
+          <rect x="${-Math.round(bw * 0.36)}" y="${-bh - 15}" width="${Math.round(bw * 0.72)}" height="8" rx="2.5" fill="url(#usbGrad)" stroke="#cbd5e1" stroke-width="1.2" />
           <!-- Nickel Solder Tab extending to perfboard hole -->
-          <path d="M 0 -235 L 0 -240" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 0 ${-bh - 15} L 0 ${-hs}" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" />
           <!-- Red (+) Polarity Indicator -->
-          <circle cx="0" cy="-200" r="9.5" fill="#dc2626" opacity="0.9" />
-          <text x="0" y="-196.5" fill="#ffffff" font-size="13" font-weight="900" font-family="monospace" text-anchor="middle">+</text>
+          <circle cx="0" cy="${-bh + 20}" r="9.5" fill="#dc2626" opacity="0.9" />
+          <text x="0" y="${-bh + 23.5}" fill="#ffffff" font-size="13" font-weight="900" font-family="monospace" text-anchor="middle">+</text>
 
           <!-- Bottom (-) Cathode Terminal & Metal Base -->
-          <rect x="-48" y="220" width="96" height="8" rx="2" fill="url(#usbGrad)" stroke="#94a3b8" stroke-width="1" />
+          <rect x="${-Math.round(bw * 0.85)}" y="${bh}" width="${Math.round(bw * 1.7)}" height="8" rx="2" fill="url(#usbGrad)" stroke="#94a3b8" stroke-width="1" />
           <!-- Nickel Solder Tab extending to perfboard hole -->
-          <path d="M 0 228 L 0 240" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 0 ${bh + 8} L 0 ${hs}" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" />
           <!-- Slate (-) Polarity Indicator -->
-          <circle cx="0" cy="200" r="9.5" fill="#334155" opacity="0.9" />
-          <text x="0" y="203.5" fill="#ffffff" font-size="15" font-weight="900" font-family="monospace" text-anchor="middle">-</text>
+          <circle cx="0" cy="${bh - 20}" r="9.5" fill="#334155" opacity="0.9" />
+          <text x="0" y="${bh - 16.5}" fill="#ffffff" font-size="15" font-weight="900" font-family="monospace" text-anchor="middle">-</text>
 
           <!-- Specular 3D Cylindrical Sheen Highlights -->
-          <rect x="-42" y="-212" width="12" height="424" rx="6" fill="#ffffff" opacity="0.22" />
-          <line x1="-36" y1="-205" x2="-36" y2="205" stroke="#ffffff" stroke-width="1.8" opacity="0.35" stroke-linecap="round" />
-          <line x1="40" y1="-205" x2="40" y2="205" stroke="#0369a1" stroke-width="3" opacity="0.5" stroke-linecap="round" />
+          <rect x="${-bw + 14}" y="${-bh + 8}" width="12" height="${bh * 2 - 16}" rx="6" fill="#ffffff" opacity="0.22" />
+          <line x1="${-bw + 20}" y1="${-bh + 15}" x2="${-bw + 20}" y2="${bh - 15}" stroke="#ffffff" stroke-width="1.8" opacity="0.35" stroke-linecap="round" />
+          <line x1="${bw - 16}" y1="${-bh + 15}" x2="${bw - 16}" y2="${bh - 15}" stroke="#0369a1" stroke-width="3" opacity="0.5" stroke-linecap="round" />
 
           <!-- Silkscreen Battery Markings & Tech Specs -->
-          <text x="0" y="-70" fill="#ffffff" font-size="15" font-weight="900" font-family="sans-serif" text-anchor="middle" letter-spacing="3">18650</text>
+          <text x="0" y="-70" fill="#ffffff" font-size="${bw >= 70 ? 18 : 15}" font-weight="900" font-family="sans-serif" text-anchor="middle" letter-spacing="3">${spec.cellCode}</text>
           <text x="0" y="-48" fill="#e0f2fe" font-size="11" font-weight="800" font-family="sans-serif" text-anchor="middle" letter-spacing="1">Li-ion RECHARGEABLE</text>
           
           <rect x="-46" y="-32" width="92" height="32" rx="5" fill="#082f49" stroke="#38bdf8" stroke-width="1" opacity="0.85" />
           <text x="0" y="-18" fill="#38bdf8" font-size="11" font-weight="900" font-family="monospace" text-anchor="middle">3.7V NOMINAL</text>
-          <text x="0" y="-4" fill="#facc15" font-size="10.5" font-weight="800" font-family="monospace" text-anchor="middle">${c.val || '2000mAh'}</text>
+          <text x="0" y="-4" fill="#facc15" font-size="10.5" font-weight="800" font-family="monospace" text-anchor="middle">${c.val || spec.defaultVal}</text>
 
           <text x="0" y="24" fill="#94a3b8" font-size="8" font-weight="700" font-family="monospace" text-anchor="middle">MAX CHARGE: 4.2V</text>
           <text x="0" y="38" fill="#94a3b8" font-size="8" font-weight="700" font-family="monospace" text-anchor="middle">CAUTION: DO NOT SHORT</text>
@@ -5142,6 +5297,108 @@
           <!-- Component Reference Badge -->
           <rect x="-32" y="60" width="64" height="20" rx="4" fill="#0c4a6e" stroke="#0284c7" stroke-width="1" />
           <text x="0" y="74" fill="#ffffff" font-size="10.5" font-weight="900" font-family="monospace" text-anchor="middle">${c.ref || 'BAT1'}</text>
+        </g>
+      `;
+    }
+
+    function renderPiezoDiscSvg(c, p, rot) {
+      const cIdx = getColIdx(c.col);
+      const pStart = holeToPos(c.col, c.row);
+      const pEnd = holeToPos(getColName(cIdx + 12), c.row + 12);
+      const cx = (pStart.x + pEnd.x) / 2;
+      const cy = (pStart.y + pEnd.y) / 2;
+      const isBottom = (currentLayer === 'bottom');
+      const pinKeys = getComponentPins(c);
+      let padsHtml = '';
+      pinKeys.forEach((k, idx) => {
+        const parts = k.split('_');
+        const pos = holeToPos(parts[0], parseInt(parts[1], 10));
+        const isPos = (idx === 0);
+        padsHtml += `
+          <circle cx="${pos.x}" cy="${pos.y}" r="5.2" fill="url(#copperPad)" stroke="${isPos ? '#ef4444' : '#64748b'}" stroke-width="1.3" />
+          <circle cx="${pos.x}" cy="${pos.y}" r="2.2" fill="#090d16" />
+        `;
+      });
+      return `
+        ${padsHtml}
+        <g transform="translate(${cx}, ${cy}) scale(${isBottom ? -1 : 1}, 1) rotate(${rot})">
+          <!-- Outer 35mm Brass Piezo Disc Plate -->
+          <circle cx="0" cy="0" r="162" fill="#eab308" stroke="#a16207" stroke-width="2" filter="url(#shadow)" />
+          <circle cx="0" cy="0" r="154" fill="none" stroke="#fef08a" stroke-width="1.5" opacity="0.55" />
+
+          <!-- Inner White Piezoelectric Ceramic Element -->
+          <circle cx="0" cy="0" r="112" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="106" fill="none" stroke="#e2e8f0" stroke-width="1" />
+
+          <!-- Wire Leads (+ Ceramic to col+5 row+12, - Brass to col+7 row+12 at rot=0) -->
+          <path d="M 0 -40 C -20 -10, -24 70, -24 144" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" opacity="0.9" />
+          <path d="M 122 52 C 95 100, 36 112, 24 144" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" opacity="0.9" />
+          <circle cx="0" cy="-40" r="5" fill="#94a3b8" stroke="#475569" stroke-width="1" />
+          <circle cx="122" cy="52" r="5" fill="#94a3b8" stroke="#475569" stroke-width="1" />
+
+          <!-- Markings & Polarity Labels -->
+          <text x="0" y="6" fill="#475569" font-size="11" font-weight="900" font-family="monospace" text-anchor="middle">35mm PIEZO</text>
+          <text x="0" y="24" fill="#0f172a" font-size="11" font-weight="900" font-family="monospace" text-anchor="middle">${escapeXmlText(c.ref || 'BZ1')}</text>
+          <text x="-24" y="132" fill="#dc2626" font-size="11" font-weight="900" font-family="monospace" text-anchor="middle">+</text>
+          <text x="24" y="132" fill="#0f172a" font-size="12" font-weight="900" font-family="monospace" text-anchor="middle">-</text>
+        </g>
+      `;
+    }
+
+    function renderBattIndicatorSvg(c, p, rot) {
+      const cIdx = getColIdx(c.col);
+      const isHoriz = (rot === 0 || rot === 180);
+      const wHoles = isHoriz ? 16 : 6;
+      const hHoles = isHoriz ? 6 : 16;
+      const pStart = holeToPos(c.col, c.row);
+      const pEnd = holeToPos(getColName(cIdx + wHoles - 1), c.row + hHoles - 1);
+      const cx = (pStart.x + pEnd.x) / 2;
+      const cy = (pStart.y + pEnd.y) / 2;
+      const isBottom = (currentLayer === 'bottom');
+      const pinKeys = getComponentPins(c);
+      let padsHtml = '';
+      pinKeys.forEach((k, idx) => {
+        const parts = k.split('_');
+        const pos = holeToPos(parts[0], parseInt(parts[1], 10));
+        const isPos = (idx === 0);
+        padsHtml += `
+          <circle cx="${pos.x}" cy="${pos.y}" r="5.2" fill="url(#copperPad)" stroke="${isPos ? '#ef4444' : '#64748b'}" stroke-width="1.3" />
+          <circle cx="${pos.x}" cy="${pos.y}" r="2.2" fill="#090d16" />
+        `;
+      });
+      return `
+        ${padsHtml}
+        <g transform="translate(${cx}, ${cy}) scale(${isBottom ? -1 : 1}, 1) rotate(${rot})">
+          <!-- 40x15mm 1S Battery Capacity Indicator PCB -->
+          <rect x="-192" y="-72" width="384" height="144" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5" filter="url(#shadow)" />
+          <rect x="-188" y="-68" width="376" height="136" rx="4" fill="#111827" stroke="#1e293b" stroke-width="1" />
+
+          <!-- Input Pad Labels (+ / -) -->
+          <text x="-162" y="-32" fill="#ef4444" font-size="13" font-weight="900" font-family="monospace" text-anchor="middle">+</text>
+          <text x="-162" y="40" fill="#94a3b8" font-size="14" font-weight="900" font-family="monospace" text-anchor="middle">-</text>
+
+          <!-- Divider IC + SMD Resistors -->
+          <rect x="-142" y="-14" width="22" height="28" rx="2" fill="#090d16" stroke="#475569" stroke-width="0.9" />
+          <rect x="-144" y="-42" width="16" height="7" rx="1" fill="#1e293b" stroke="#64748b" stroke-width="0.6" />
+          <rect x="-144" y="34" width="16" height="7" rx="1" fill="#1e293b" stroke="#64748b" stroke-width="0.6" />
+
+          <!-- Red Battery Frame Outline & 4-Segment LED Bar Graph (25% / 50% / 75% / 100%) -->
+          <rect x="-92" y="-48" width="248" height="96" rx="6" fill="#050811" stroke="#ef4444" stroke-width="4" />
+          <rect x="156" y="-20" width="14" height="40" rx="3" fill="#ef4444" />
+
+          <rect x="-78" y="-36" width="48" height="72" rx="4" fill="#22c55e" stroke="#4ade80" stroke-width="1" opacity="0.95" />
+          <rect x="-20" y="-36" width="48" height="72" rx="4" fill="#22c55e" stroke="#4ade80" stroke-width="1" opacity="0.95" />
+          <rect x="38" y="-36" width="48" height="72" rx="4" fill="#22c55e" stroke="#4ade80" stroke-width="1" opacity="0.95" />
+          <rect x="96" y="-36" width="48" height="72" rx="4" fill="#38bdf8" stroke="#7dd3fc" stroke-width="1" opacity="0.95" />
+
+          <text x="-54" y="6" fill="#052e16" font-size="11" font-weight="900" font-family="monospace" text-anchor="middle">25%</text>
+          <text x="4" y="6" fill="#052e16" font-size="11" font-weight="900" font-family="monospace" text-anchor="middle">50%</text>
+          <text x="62" y="6" fill="#052e16" font-size="11" font-weight="900" font-family="monospace" text-anchor="middle">75%</text>
+          <text x="120" y="6" fill="#082f49" font-size="10.5" font-weight="900" font-family="monospace" text-anchor="middle">100%</text>
+
+          <!-- Module Silkscreen -->
+          <text x="-132" y="-54" fill="#cbd5e1" font-size="8.5" font-weight="800" font-family="monospace" text-anchor="start">1S 3.7V LEVEL</text>
+          <text x="120" y="60" fill="#94a3b8" font-size="8.5" font-weight="800" font-family="monospace" text-anchor="middle">${escapeXmlText(c.ref || 'U1')}</text>
         </g>
       `;
     }
@@ -6204,23 +6461,40 @@
             pins.push(c.col + '_' + (c.row + i));
           }
         }
-      } else if (c.type === 'battery_18650') {
-        if (rot === 0) {
-          // Vertical 0°: Pin 0 Top (+) at row, Pin 1 Bottom (-) at row + 20
-          pins.push(getColName(cIdx + 2) + '_' + c.row);
-          pins.push(getColName(cIdx + 2) + '_' + (c.row + 20));
-        } else if (rot === 180) {
-          // Vertical 180°: Pin 0 Bottom (+) at row + 20, Pin 1 Top (-) at row
-          pins.push(getColName(cIdx + 2) + '_' + (c.row + 20));
-          pins.push(getColName(cIdx + 2) + '_' + c.row);
-        } else if (rot === 90) {
-          // Horizontal 90° CW: Pin 0 Right (+) at col + 20, Pin 1 Left (-) at col
-          pins.push(getColName(cIdx + 20) + '_' + (c.row + 2));
-          pins.push(c.col + '_' + (c.row + 2));
-        } else if (rot === 270) {
-          // Horizontal 270° CW: Pin 0 Left (+) at col, Pin 1 Right (-) at col + 20
-          pins.push(c.col + '_' + (c.row + 2));
-          pins.push(getColName(cIdx + 20) + '_' + (c.row + 2));
+      } else if (BATTERY_SPECS[c.type]) {
+        const spec = BATTERY_SPECS[c.type];
+        const se = spec.spanEnd;
+        if (spec.shape === 'pouch') {
+          const pOff = spec.pinPosOffset;
+          const nOff = spec.pinNegOffset;
+          if (rot === 0) {
+            pins.push(getColName(cIdx + pOff) + '_' + c.row);
+            pins.push(getColName(cIdx + nOff) + '_' + c.row);
+          } else if (rot === 180) {
+            pins.push(getColName(cIdx + nOff) + '_' + (c.row + se));
+            pins.push(getColName(cIdx + pOff) + '_' + (c.row + se));
+          } else if (rot === 90) {
+            pins.push(getColName(cIdx + se) + '_' + (c.row + pOff));
+            pins.push(getColName(cIdx + se) + '_' + (c.row + nOff));
+          } else if (rot === 270) {
+            pins.push(c.col + '_' + (c.row + nOff));
+            pins.push(c.col + '_' + (c.row + pOff));
+          }
+        } else {
+          const co = spec.centerOffset;
+          if (rot === 0) {
+            pins.push(getColName(cIdx + co) + '_' + c.row);
+            pins.push(getColName(cIdx + co) + '_' + (c.row + se));
+          } else if (rot === 180) {
+            pins.push(getColName(cIdx + co) + '_' + (c.row + se));
+            pins.push(getColName(cIdx + co) + '_' + c.row);
+          } else if (rot === 90) {
+            pins.push(getColName(cIdx + se) + '_' + (c.row + co));
+            pins.push(c.col + '_' + (c.row + co));
+          } else if (rot === 270) {
+            pins.push(c.col + '_' + (c.row + co));
+            pins.push(getColName(cIdx + se) + '_' + (c.row + co));
+          }
         }
       } else if (c.type === 'tp4056') {
         if (rot === 0) {
@@ -6255,6 +6529,34 @@
           pins.push(getColName(cIdx + 2) + '_' + c.row);        // B+
           pins.push(getColName(cIdx + 4) + '_' + c.row);        // B-
           pins.push(getColName(cIdx + 6) + '_' + c.row);        // OUT-
+        }
+      } else if (c.type === 'batt_indicator_1s') {
+        if (rot === 0) {
+          pins.push(c.col + '_' + (c.row + 1));                 // BAT+
+          pins.push(c.col + '_' + (c.row + 4));                 // BAT-
+        } else if (rot === 180) {
+          pins.push(getColName(cIdx + 15) + '_' + (c.row + 4)); // BAT+
+          pins.push(getColName(cIdx + 15) + '_' + (c.row + 1)); // BAT-
+        } else if (rot === 90) {
+          pins.push(getColName(cIdx + 4) + '_' + c.row);        // BAT+
+          pins.push(getColName(cIdx + 1) + '_' + c.row);        // BAT-
+        } else if (rot === 270) {
+          pins.push(getColName(cIdx + 1) + '_' + (c.row + 15)); // BAT+
+          pins.push(getColName(cIdx + 4) + '_' + (c.row + 15)); // BAT-
+        }
+      } else if (c.type === 'piezo_disc') {
+        if (rot === 0) {
+          pins.push(getColName(cIdx + 5) + '_' + (c.row + 12)); // +
+          pins.push(getColName(cIdx + 7) + '_' + (c.row + 12)); // -
+        } else if (rot === 90) {
+          pins.push(c.col + '_' + (c.row + 5));                 // +
+          pins.push(c.col + '_' + (c.row + 7));                 // -
+        } else if (rot === 180) {
+          pins.push(getColName(cIdx + 7) + '_' + c.row);        // +
+          pins.push(getColName(cIdx + 5) + '_' + c.row);        // -
+        } else if (rot === 270) {
+          pins.push(getColName(cIdx + 12) + '_' + (c.row + 7)); // +
+          pins.push(getColName(cIdx + 12) + '_' + (c.row + 5)); // -
         }
       } else if (c.type === 'pcf8575') {
         return getPcf8575PinLayout(c).map(entry => entry.holeKey);
@@ -6334,9 +6636,13 @@
         pcf8575: 'PCF8575 I2C 16-Ch Expander',
         ic_74hc595: '74HC595 8-Bit Shift Register (SIPO)',
         ic_74hc165: '74HC165 8-Bit Shift Register (PISO)',
-        battery_18650: '18650 Battery (3.7V 2000mAh)',
+        battery_18650: BATTERY_SPECS.battery_18650.title,
+        battery_18650_lg: BATTERY_SPECS.battery_18650_lg.title,
+        battery_lipo_523450: BATTERY_SPECS.battery_lipo_523450.title,
         tp4056: 'TP4056 Li-ion Charger',
+        batt_indicator_1s: '1S Battery Capacity Indicator (4-LED)',
         resistor: 'Resistor 1/4W',
+        piezo_disc: 'Piezo Buzzer (35mm Disc)',
         ir_led: 'IR LED 940nm',
         led_red: 'Red LED 5mm',
         q1: '2N2222 Transistor',
@@ -6363,8 +6669,12 @@
         ic_74hc595: 'U',
         ic_74hc165: 'U',
         battery_18650: 'BAT',
+        battery_18650_lg: 'BAT',
+        battery_lipo_523450: 'BAT',
         tp4056: 'U',
+        batt_indicator_1s: 'U',
         resistor: 'R',
+        piezo_disc: 'BZ',
         ir_led: 'LED',
         led_red: 'LED',
         q1: 'Q',
@@ -6400,7 +6710,7 @@
         col: startCol,
         row: startRow,
         rotation: (type === 'pico' ? 90 : 0),
-        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (type === 'battery_18650' ? '2000mAh' : (type === 'pcf8575' ? '0x20' : '')))),
+        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (BATTERY_SPECS[type] ? BATTERY_SPECS[type].defaultVal : (type === 'batt_indicator_1s' ? '3.3-4.2V' : (type === 'piezo_disc' ? '35mm' : (type === 'pcf8575' ? '0x20' : '')))))),
         ...(type === 'eyelet' ? { label: 'TP' } : {}),
         ...(type === 'module_box' ? { label: 'MODULE', cols: 5, rows: 5 } : {})
       };
@@ -6424,7 +6734,7 @@
     function getMirrorComponentRotation(c, axis) {
       const rot = (((c.rotation || 0) % 360) + 360) % 360;
       const t = c.type || '';
-      if (t === 'battery_18650' || t === 'eyelet') {
+      if (BATTERY_SPECS[t] || t === 'eyelet' || t === 'batt_indicator_1s' || t === 'piezo_disc') {
         if (axis === 'h' && (rot === 90 || rot === 270)) return (rot === 90 ? 270 : 90);
         if (axis === 'v' && (rot === 0 || rot === 180)) return (rot === 0 ? 180 : 0);
         return rot;
@@ -7199,7 +7509,8 @@
               <span class="prop-value" style="color:#38bdf8; font-size:11px;">${(c.leadExt || 0) > 0 ? 'Extended Standoff Level' : 'Standard Board Level'}</span>
             </div>
           `;
-        } else if (c.type === 'battery_18650') {
+        } else if (BATTERY_SPECS[c.type]) {
+          const spec = BATTERY_SPECS[c.type];
           customFields = `
             <div class="prop-row" style="margin-top:6px;">
               <span class="prop-label">Voltage:</span>
@@ -7207,11 +7518,11 @@
             </div>
             <div class="prop-row" style="margin-top:4px;">
               <span class="prop-label">Capacity:</span>
-              <input type="text" id="editCompVal" class="size-input" value="${c.val || '2000mAh'}" style="width:85px; text-align:left; font-weight:700;">
+              <input type="text" id="editCompVal" class="size-input" value="${c.val || spec.defaultVal}" style="width:85px; text-align:left; font-weight:700;">
             </div>
             <div class="prop-row" style="margin-top:4px;">
               <span class="prop-label">Chemistry:</span>
-              <span class="prop-value">Lithium-ion (18650 Cylindrical)</span>
+              <span class="prop-value">${spec.chemistry}</span>
             </div>
           `;
         } else if (c.type === 'tp4056') {
@@ -7231,6 +7542,44 @@
             <div class="prop-row" style="margin-top:4px;">
               <span class="prop-label">Solder Pads:</span>
               <span class="prop-value" style="color:#f59e0b; font-weight:700;">IN+, IN-, B+, B-, OUT+, OUT-</span>
+            </div>
+          `;
+        } else if (c.type === 'batt_indicator_1s') {
+          customFields = `
+            <div class="prop-row" style="margin-top:6px;">
+              <span class="prop-label">Range:</span>
+              <span class="prop-value" style="color:#38bdf8; font-weight:700;">1S Li-ion / Li-Po (3.3V–4.2V)</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Thresholds:</span>
+              <span class="prop-value" style="font-size:11px;">3.3V (25%) · 3.6V (50%) · 3.8V (75%) · 4.0V (100%)</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Terminals:</span>
+              <span class="prop-value" style="color:#f59e0b; font-weight:700;">BAT+ (+), BAT- (-)</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Note:</span>
+              <span class="prop-value" style="font-size:11px;">~2–3mA draw (wire via push button for 0mA idle)</span>
+            </div>
+          `;
+        } else if (c.type === 'piezo_disc') {
+          customFields = `
+            <div class="prop-row" style="margin-top:6px;">
+              <span class="prop-label">Type:</span>
+              <span class="prop-value" style="color:#38bdf8; font-weight:700;">Passive Piezo Disc</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Diameter:</span>
+              <span class="prop-value">35 mm (13×13 grid · Brass/Ceramic)</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Drive:</span>
+              <span class="prop-value" style="font-size:11px;">GPIO PWM tone (~2.6–4.0 kHz)</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Leads:</span>
+              <span class="prop-value" style="color:#f59e0b; font-weight:700;">+ (Ceramic), - (Brass Rim)</span>
             </div>
           `;
         } else if (c.type === 'pcf8575') {
@@ -7623,11 +7972,18 @@
       if (c.type === 'slide_switch') {
         return 'Slide Switch (SPDT 3-Pin)';
       }
-      if (c.type === 'battery_18650') {
-        return `18650 Li-ion Battery (${c.val || '3.7V 2000mAh'})`;
+      if (BATTERY_SPECS[c.type]) {
+        const spec = BATTERY_SPECS[c.type];
+        return `${spec.bomLabel} (${c.val || '3.7V ' + spec.defaultVal})`;
       }
       if (c.type === 'tp4056') {
         return 'TP4056 1S Li-ion Charger & Protection Module';
+      }
+      if (c.type === 'batt_indicator_1s') {
+        return '1S Li-ion / Li-Po 4-LED Battery Capacity Indicator (3.7V)';
+      }
+      if (c.type === 'piezo_disc') {
+        return `Piezo Disc Buzzer (${c.val || '35mm Brass'})`;
       }
       if (c.type === 'pcf8575') {
         return `PCF8575 16-Ch I2C Expander (${c.val || '0x20'})`;
@@ -8760,7 +9116,10 @@
         if (c.type === 'tp4056') {
           const names = ['IN+', 'IN-', 'OUT+', 'B+', 'B-', 'OUT-'];
           pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: names[i], optional: (i < 2) }));
-        } else if (c.type === 'battery_18650') {
+        } else if (c.type === 'piezo_disc') {
+          const names = ['+', '-'];
+          pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: 'BZ', optional: false }));
+        } else if (BATTERY_SPECS[c.type] || c.type === 'batt_indicator_1s') {
           const names = ['BAT+', 'BAT-'];
           pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: names[i], optional: false }));
         } else if (c.type === 'q1' || c.type === 'pmos') {

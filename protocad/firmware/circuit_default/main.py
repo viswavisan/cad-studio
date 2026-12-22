@@ -14,6 +14,7 @@ from power import (
     power_init,
     set_cpu_freq,
     idle_or_dormant,
+    read_battery,
 )
 from keypad import Keypad
 from db import CodeDB
@@ -33,7 +34,8 @@ ROW_PINS = (12, 4, 0, 15, 8, 7, 3, 11)
 COL_PINS = (1, 2, 5, 6, 9, 10, 13, 14)
 
 LEARN_KEY = "GP12-GP5"
-SYSTEM_KEYS = (LEARN_KEY,)
+BATT_KEY = "GP12-GP14"
+SYSTEM_KEYS = (LEARN_KEY, BATT_KEY)
 DB_FILE = "ir_codes.json"
 
 ACTIVE_TIMEOUT_MS = 5*60*1000 # minutes*seconds*milliseconds 
@@ -42,8 +44,32 @@ DEBOUNCE_MS = 40
 # =============================================================================
 # INITIALIZE MODULES (Always boot awake at 125MHz so USB/Thonny never locks)
 # =============================================================================
+def report_battery():
+    """Log VSYS battery voltage/percentage and blink 3 slow times if critical."""
+    voltage, pct, status = read_battery()
+    if voltage is None:
+        return
+    print("[Batt] {:.2f}V | {}% ({})".format(voltage, pct, status))
+    if status == "CRITICAL" and not is_usb_connected():
+        led_blink(3, 250)
+
+
+def blink_battery_percentage():
+    """Blink onboard LED 1-10 times to show battery percentage (10% per blink)."""
+    led_off()
+    time.sleep_ms(400)
+    voltage, pct, status = read_battery()
+    if voltage is None:
+        print("[-] Battery ADC unavailable.")
+        return
+    blinks = max(1, min(10, (pct + 5) // 10))
+    print("[Batt] {:.2f}V | {}% ({}) -> {} blinks (10%/blink)".format(voltage, pct, status, blinks))
+    led_blink(blinks, 400)
+
+
 set_cpu_freq(125_000_000)
 led_blink(2, 100)
+report_battery()
 
 db = CodeDB(path=DB_FILE)
 keypad = Keypad(row_pins=ROW_PINS, col_pins=COL_PINS, debounce_ms=DEBOUNCE_MS)
@@ -69,6 +95,11 @@ def run_session():
 
         last_activity = time.ticks_ms()
         print("[KEY] {}".format(key))
+        if key == BATT_KEY:
+            blink_battery_percentage()
+            last_activity = time.ticks_ms()
+            continue
+
         led_on()
         try:
             if key == LEARN_KEY:
@@ -109,3 +140,4 @@ if __name__ == "__main__":
             set_cpu_freq(125_000_000)
             if slept:
                 led_blink(2, 80)
+                report_battery()
