@@ -19,9 +19,7 @@ A unified, local-first CAD web workspace served by **FastAPI**, merging **HomeCA
    - Dual-sided 2.54mm perfboard layout & electronics prototyping (`Top`, `Bottom` mirrored, and `X-Ray` views).
    - RP2040 Pico, ESP32 variants, PCF8575 breakouts, discrete passives, tactile switches, IR optics, orthogonal wiring, netlist/DRC circuit check, custom modules, and Electronics BOM.
    - Models & custom modules stored in `protocad/models/` (`circuit_default.json`) and `protocad/custom_components/`.
-
-4. **Universal IR Remote Hardware & MicroPython Firmware** — `universal-ir-remote/`
-   - Raspberry Pi Pico (RP2040) MicroPython source (`universal-ir-remote/controller code/`), hardware photo, and detailed assembly guide (`universal-ir-remote/README.md`).
+   - Versioned RP2040 MicroPython firmware organized per circuit model under `protocad/firmware/` (`circuit_default/`, `circuit_v1/`).
 
 ---
 
@@ -39,15 +37,14 @@ cad-studio/
 │   │   └── floorplan_default.json
 │   └── custom_components/
 │       └── compact_bath_suite.json
-├── protocad/
-│   ├── protocad.html                   # ProtoBoard CAD electronics editor
-│   ├── models/
-│   │   └── circuit_default.json
-│   └── custom_components/
-└── universal-ir-remote/
-    ├── README.md                       # Hardware & assembly documentation
-    ├── IMG_20261129_120350.jpg
-    └── controller code/                # RP2040 MicroPython firmware
+└── protocad/
+    ├── protocad.html                   # ProtoBoard CAD electronics editor
+    ├── models/
+    │   └── circuit_default.json
+    ├── custom_components/
+    └── firmware/                       # Versioned RP2040 MicroPython firmware
+        ├── circuit_default/
+        └── circuit_v1/
 ```
 
 ---

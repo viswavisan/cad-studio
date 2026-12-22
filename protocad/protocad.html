@@ -6319,7 +6319,11 @@
     // -------------------------------------------------------------
     function spawnComponent(type) {
       if (!typeCounters[type]) typeCounters[type] = 1;
-      const id = `${type}_${typeCounters[type]++}`;
+      while (components[`${type}_${typeCounters[type]}`]) {
+        typeCounters[type]++;
+      }
+      const num = typeCounters[type]++;
+      const id = `${type}_${num}`;
 
       const nameMap = {
         pico: 'RP2040 Pico',
@@ -6381,11 +6385,18 @@
       const startCol = getColName(Math.min(board.cols - 4, 3 + (Object.keys(components).length % 5) * 3));
       const startRow = Math.min(board.rows - 5, 4 + Math.floor(Object.keys(components).length / 5) * 5);
 
+      const usedRefs = new Set(Object.values(components).map(c => c && c.ref).filter(Boolean));
+      const baseRefPrefix = refMap[type] || 'U';
+      let refNum = num;
+      while (usedRefs.has(`${baseRefPrefix}${refNum}`)) {
+        refNum++;
+      }
+
       components[id] = {
         id,
         type,
         name: nameMap[type] || type.toUpperCase(),
-        ref: `${refMap[type] || 'U'}${typeCounters[type] - 1}`,
+        ref: `${baseRefPrefix}${refNum}`,
         col: startCol,
         row: startRow,
         rotation: (type === 'pico' ? 90 : 0),
@@ -7690,6 +7701,25 @@
     // -------------------------------------------------------------
     // PROJECT DATA LOAD & SAVE ENGINE
     // -------------------------------------------------------------
+    function syncTypeCountersFromComponents() {
+      typeCounters = {};
+      Object.entries(components || {}).forEach(([id, c]) => {
+        if (!c || !c.type) return;
+        const t = c.type;
+        if (!typeCounters[t]) typeCounters[t] = 1;
+        const prefix = `${t}_`;
+        if (String(id).startsWith(prefix)) {
+          const n = parseInt(String(id).slice(prefix.length).split('_')[0], 10);
+          if (!isNaN(n) && n >= typeCounters[t]) typeCounters[t] = n + 1;
+        }
+        const refMatch = String(c.ref || '').match(/(\d+)$/);
+        if (refMatch) {
+          const rn = parseInt(refMatch[1], 10);
+          if (!isNaN(rn) && rn >= typeCounters[t]) typeCounters[t] = rn + 1;
+        }
+      });
+    }
+
     function loadProjectData(loaded, notify = false) {
       if (!loaded) return false;
       try {
@@ -7704,6 +7734,7 @@
           if (inRows) inRows.value = board.rows;
         }
         components = loaded.components || {};
+        syncTypeCountersFromComponents();
         wires = loaded.wires || [];
         welds = loaded.welds || {};
         renderBoard();
