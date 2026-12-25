@@ -6,6 +6,8 @@ Modular architecture: power.py | keypad.py | db.py | ir.py
 import time
 
 from power import (
+    init_led,
+    cyw43_wake,
     led_on,
     led_off,
     led_blink,
@@ -13,6 +15,7 @@ from power import (
     is_usb_connected,
     power_init,
     set_cpu_freq,
+    poll_sleep_ms,
     idle_or_dormant,
     read_battery,
 )
@@ -28,7 +31,7 @@ WAKE_COL = 1
 WAKE_PINS = [WAKE_COL]  # GP12-GP1 wakes from DORMANT sleep
 IR_TX_PIN = 22          # GP22 (Pin 29 @ M7) -> R1 (220) -> Q1 -> LED1/LED2
 IR_RX_PIN = 18          # GP18 (Pin 24 @ R7) <- RX1.OUT
-IR_RX_PWR_PIN = None    # RX1.Vs wired to 3V3 (Pin 36 @ F7)
+IR_RX_PWR_PIN = 17      # GP17 (Pin 22 @ T7) -> RX1.Vs (switched ON only during capture)
 
 ROW_PINS = (12, 4, 0, 15, 8, 7, 3, 11)
 COL_PINS = (1, 2, 5, 6, 9, 10, 13, 14)
@@ -38,20 +41,21 @@ BATT_KEY = "GP12-GP14"
 SYSTEM_KEYS = (LEARN_KEY, BATT_KEY)
 DB_FILE = "ir_codes.json"
 
-ACTIVE_TIMEOUT_MS = 5*60*1000 # minutes*seconds*milliseconds 
+ACTIVE_TIMEOUT_MS = 15000  # 15s awake window before DORMANT sleep on battery
+# Keep 125 MHz while awake so Pico W CYW43 PIO/LED stays in sync (DORMANT saves power)
+TURBO_FREQ = 125_000_000
 DEBOUNCE_MS = 40
 
 # =============================================================================
 # INITIALIZE MODULES (Always boot awake at 125MHz so USB/Thonny never locks)
 # =============================================================================
 def report_battery():
-    """Log VSYS battery voltage/percentage and blink 3 slow times if critical."""
+    """Log VSYS battery voltage/percentage (LED blinks only on BATT_KEY press)."""
     voltage, pct, status = read_battery()
     if voltage is None:
+        print("[Batt] {}".format(status))
         return
     print("[Batt] {:.2f}V | {}% ({})".format(voltage, pct, status))
-    if status == "CRITICAL" and not is_usb_connected():
-        led_blink(3, 250)
 
 
 def blink_battery_percentage():
@@ -60,7 +64,7 @@ def blink_battery_percentage():
     time.sleep_ms(400)
     voltage, pct, status = read_battery()
     if voltage is None:
-        print("[-] Battery ADC unavailable.")
+        print("[-] Battery ADC unavailable ({})".format(status))
         return
     blinks = max(1, min(10, (pct + 5) // 10))
     print("[Batt] {:.2f}V | {}% ({}) -> {} blinks (10%/blink)".format(voltage, pct, status, blinks))
@@ -68,6 +72,7 @@ def blink_battery_percentage():
 
 
 set_cpu_freq(125_000_000)
+wifi_off(hard_power_down=False)
 led_blink(2, 100)
 report_battery()
 
@@ -84,13 +89,14 @@ ir = UniversalIR(
 
 def run_session():
     """Handle one awake session until ACTIVE_TIMEOUT_MS of inactivity."""
+    set_cpu_freq(TURBO_FREQ)
     last_activity = time.ticks_ms()
-    print("[Wake] Active {}x{}".format(len(ROW_PINS), len(COL_PINS)))
+    print("[Wake] Active {}x{} (sleep in {}s)".format(len(ROW_PINS), len(COL_PINS), ACTIVE_TIMEOUT_MS // 1000))
 
     while time.ticks_diff(time.ticks_ms(), last_activity) < ACTIVE_TIMEOUT_MS:
         key = keypad.scan_key()
         if not key:
-            time.sleep_ms(20)
+            poll_sleep_ms(50)
             continue
 
         last_activity = time.ticks_ms()
@@ -133,11 +139,13 @@ if __name__ == "__main__":
     while True:
         run_session()
         if not is_usb_connected():
-            wifi_off(hard_power_down=False)
+            led_off()
+            wifi_off(hard_power_down=True)
             keypad.prepare_wake(WAKE_ROW)
             slept = idle_or_dormant(WAKE_PINS)
             keypad.restore_rows()
-            set_cpu_freq(125_000_000)
+            set_cpu_freq(TURBO_FREQ)
             if slept:
+                cyw43_wake()
                 led_blink(2, 80)
                 report_battery()

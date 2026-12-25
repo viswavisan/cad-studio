@@ -5411,18 +5411,20 @@
       const rawLbl = (c.label !== undefined && c.label !== '') ? c.label : 'MODULE';
       const lbl = escapeXmlText(`${rawLbl} (${wHoles}×${hHoles})`);
       const badgeW = Math.max(46, Math.min(w, lbl.length * 5.2 + 12));
+      const boxColor = /^#[0-9a-fA-F]{6}$/.test(c.fillColor || '') ? c.fillColor : '#38bdf8';
+      const boxOpacity = c.fillOpacity !== undefined ? Math.max(0, Math.min(1, Number(c.fillOpacity))) : 0.06;
 
       return `
         <rect x="${x1}" y="${y1}" width="${w}" height="${h}" rx="4"
-          fill="rgba(56, 189, 248, 0.06)" pointer-events="none" />
+          fill="${boxColor}" fill-opacity="${boxOpacity}" pointer-events="none" />
         <rect x="${x1}" y="${y1}" width="${w}" height="${h}" rx="4"
           fill="none" stroke="transparent" stroke-width="10" pointer-events="stroke" />
         <rect x="${x1}" y="${y1}" width="${w}" height="${h}" rx="4"
-          fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 3.5" pointer-events="stroke" />
+          fill="none" stroke="${boxColor}" stroke-width="1.8" stroke-dasharray="6 3.5" pointer-events="stroke" />
         <g pointer-events="all" style="cursor:move;">
           <rect x="${cx - badgeW / 2}" y="${y1 - 8}" width="${badgeW}" height="14" rx="3"
-            fill="#0f172a" stroke="#38bdf8" stroke-width="1.1" />
-          <text x="${cx}" y="${y1 + 1.5}" fill="#7dd3fc" font-size="7.5" font-weight="800"
+            fill="#0f172a" stroke="${boxColor}" stroke-width="1.1" />
+          <text x="${cx}" y="${y1 + 1.5}" fill="${boxColor}" font-size="7.5" font-weight="800"
             font-family="monospace" text-anchor="middle">${lbl}</text>
         </g>
       `;
@@ -7743,6 +7745,20 @@
               <span class="prop-label">Footprint:</span>
               <span class="prop-value" id="dispBoxDimMm" style="color:#38bdf8; font-size:11px;">${bw}×${bh} holes (${mmW}×${mmH} mm span)</span>
             </div>
+            <div class="prop-row" style="margin-top:6px;">
+              <span class="prop-label">Fill Color:</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <input type="color" id="editBoxColor" class="color-picker-input" value="${/^#[0-9a-fA-F]{6}$/.test(c.fillColor || '') ? c.fillColor : '#38bdf8'}" title="Boundary Background &amp; Border Color">
+                <span id="dispBoxColorHex" style="font-size:10px; font-family:monospace; color:#94a3b8;">${/^#[0-9a-fA-F]{6}$/.test(c.fillColor || '') ? c.fillColor : '#38bdf8'}</span>
+              </div>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Fill Opacity:</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <input type="range" id="editBoxOpacity" min="0" max="100" value="${Math.round((c.fillOpacity !== undefined ? Number(c.fillOpacity) : 0.06) * 100)}" style="width:76px; cursor:pointer;">
+                <span id="dispBoxOpacityVal" style="font-size:10px; font-family:monospace; color:#cbd5e1; width:28px; text-align:right;">${Math.round((c.fillOpacity !== undefined ? Number(c.fillOpacity) : 0.06) * 100)}%</span>
+              </div>
+            </div>
           `;
         } else if (c.type === 'esp32') {
           customFields = `
@@ -7968,13 +7984,42 @@
           `;
         }
 
+        const colOptions = Array.from({ length: board.cols }, (_, i) => {
+          const name = getColName(i);
+          return `<option value="${name}" ${c.col === name ? 'selected' : ''}>${name}</option>`;
+        }).join('');
+
         detDiv.innerHTML = `
           <div class="prop-row"><span class="prop-label">Name:</span><span class="prop-value">${c.name}</span></div>
           <div class="prop-row"><span class="prop-label">Reference:</span><span class="prop-value">${c.ref}</span></div>
-          <div class="prop-row"><span class="prop-label">Anchor Hole:</span><span class="prop-value">${c.col}${c.row}</span></div>
+          <div class="prop-row">
+            <span class="prop-label">Anchor Hole:</span>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <select id="editAnchorCol" class="preset-select" style="width:54px; padding:2px 4px; font-family:monospace; font-weight:700;" title="Anchor Column">${colOptions}</select>
+              <input type="number" id="editAnchorRow" class="size-input" min="1" max="${board.rows}" value="${c.row}" style="width:54px; font-family:monospace; font-weight:700;" title="Anchor Row">
+            </div>
+          </div>
           <div class="prop-row"><span class="prop-label">Rotation:</span><span class="prop-value">${c.rotation || 0}°</span></div>
           ${customFields}
         `;
+
+        // Editable Anchor Hole (Col + Row)
+        const anchorColSel = document.getElementById('editAnchorCol');
+        const anchorRowIn = document.getElementById('editAnchorRow');
+        const applyAnchorMove = (commit) => {
+          if (anchorColSel) c.col = anchorColSel.value;
+          if (anchorRowIn) c.row = Math.max(1, Math.min(board.rows, parseInt(anchorRowIn.value, 10) || 1));
+          clampComponent(c);
+          if (anchorColSel) anchorColSel.value = c.col;
+          if (anchorRowIn) anchorRowIn.value = c.row;
+          renderComponents();
+          if (commit) commitHistory();
+        };
+        if (anchorColSel) anchorColSel.addEventListener('change', () => applyAnchorMove(true));
+        if (anchorRowIn) {
+          anchorRowIn.addEventListener('input', () => applyAnchorMove(false));
+          anchorRowIn.addEventListener('change', () => applyAnchorMove(true));
+        }
 
         // Live input listener
         const valInput = document.getElementById('editCompVal');
@@ -8048,6 +8093,29 @@
         if (boxRowsIn) {
           boxRowsIn.addEventListener('input', updateBoxSize);
           boxRowsIn.addEventListener('change', () => commitHistory());
+        }
+
+        const boxColorIn = document.getElementById('editBoxColor');
+        if (boxColorIn) {
+          boxColorIn.addEventListener('input', () => {
+            c.fillColor = boxColorIn.value;
+            const hexEl = document.getElementById('dispBoxColorHex');
+            if (hexEl) hexEl.textContent = c.fillColor;
+            renderComponents();
+          });
+          boxColorIn.addEventListener('change', () => commitHistory());
+        }
+
+        const boxOpacityIn = document.getElementById('editBoxOpacity');
+        if (boxOpacityIn) {
+          boxOpacityIn.addEventListener('input', () => {
+            const pct = Math.max(0, Math.min(100, parseInt(boxOpacityIn.value, 10) || 0));
+            c.fillOpacity = pct / 100;
+            const valEl = document.getElementById('dispBoxOpacityVal');
+            if (valEl) valEl.textContent = `${pct}%`;
+            renderComponents();
+          });
+          boxOpacityIn.addEventListener('change', () => commitHistory());
         }
 
         // Lead standoff / height selector for LEDs

@@ -77,7 +77,14 @@ def is_usb_connected():
 
 # On-board LED indicator (Pico W uses "LED", standard Pico uses GP25)
 status_led = None
-if machine is not None:
+
+
+def init_led():
+    """Initialize onboard LED pin ('LED' on Pico W, fallback GP25 on standard Pico)."""
+    global status_led
+    if machine is None:
+        status_led = None
+        return None
     try:
         status_led = machine.Pin("LED", machine.Pin.OUT)
     except Exception:
@@ -85,27 +92,35 @@ if machine is not None:
             status_led = machine.Pin(25, machine.Pin.OUT)
         except Exception:
             status_led = None
+    return status_led
+
+
+init_led()
+
+
+def _set_led(val):
+    """Drive the single shared onboard status_led pin (1=ON, 0=OFF)."""
+    if status_led:
+        status_led.value(1 if val else 0)
 
 
 def led_on():
     """Turn onboard LED ON."""
-    if status_led:
-        status_led.value(1)
+    _set_led(1)
 
 
 def led_off():
     """Turn onboard LED OFF."""
-    if status_led:
-        status_led.value(0)
+    _set_led(0)
 
 
 def led_blink(times=1, delay_ms=50):
     """Blink the Pico onboard LED to provide crisp tactile feedback."""
     if status_led:
         for _ in range(times):
-            status_led.value(1)
+            _set_led(1)
             time.sleep_ms(delay_ms)
-            status_led.value(0)
+            _set_led(0)
             time.sleep_ms(delay_ms)
 
 
@@ -127,6 +142,7 @@ def wifi_on():
 
 def wifi_off(hard_power_down=False):
     """Shut down CYW43439 Wi-Fi radio on Pico W (and optionally power-down WL_ON on battery)."""
+    global status_led
     try:
         import network
         for if_mode in (network.STA_IF, network.AP_IF):
@@ -141,21 +157,35 @@ def wifi_off(hard_power_down=False):
                     wlan.active(False)
             except Exception:
                 pass
-            if hard_power_down and hasattr(wlan, "deinit"):
+        if hard_power_down:
+            sta = network.WLAN(network.STA_IF)
+            if hasattr(sta, "deinit"):
                 try:
-                    wlan.deinit()
+                    sta.deinit()
                 except Exception:
                     pass
     except Exception:
         pass
 
     if hard_power_down and machine is not None and is_pico_w():
+        status_led = None
+        time.sleep_ms(50)
         try:
             machine.Pin(23, machine.Pin.OUT, value=0)
-            machine.Pin(24, machine.Pin.IN, machine.Pin.PULL_DOWN)
-            machine.Pin(25, machine.Pin.OUT, value=0)
         except Exception:
             pass
+
+
+def cyw43_wake():
+    """Restore CYW43 WL_ON (GP23) after hard_power_down and re-bind fresh status_led."""
+    if machine is not None and is_pico_w():
+        try:
+            machine.Pin(24, machine.Pin.IN)
+            machine.Pin(23, machine.Pin.OUT, value=1)
+            time.sleep_ms(250)
+        except Exception:
+            pass
+    return init_led()
 
 
 def set_cpu_freq(hz=12_000_000):
@@ -252,6 +282,7 @@ def dormant_sleep(wake_pins=None):
     saved_pll_sys = mem[_PLL_SYS_BASE + _PLL_PWR]
     saved_pll_usb = mem[_PLL_USB_BASE + _PLL_PWR]
     saved_rosc = mem[_ROSC_BASE + _ROSC_CTRL]
+    saved_adc_cs = mem[_ADC_CS]
 
     while not (mem[_XOSC_BASE + _XOSC_STATUS] & _XOSC_STATUS_STABLE_BIT):
         pass
@@ -264,6 +295,7 @@ def dormant_sleep(wake_pins=None):
     while not (mem[_CLOCKS_BASE + _CLK_SYS_SELECTED] & (1 << 0)):
         pass
 
+    mem[_ADC_CS] = 0
     mem[_CLOCKS_BASE + _CLK_PERI_CTRL] = 0
     mem[_CLOCKS_BASE + _CLK_USB_CTRL] = 0
     mem[_CLOCKS_BASE + _CLK_ADC_CTRL] = 0
@@ -301,10 +333,10 @@ def dormant_sleep(wake_pins=None):
     mem[_CLOCKS_BASE + _CLK_USB_CTRL] = saved_clk_usb
     mem[_CLOCKS_BASE + _CLK_ADC_CTRL] = saved_clk_adc
     mem[_CLOCKS_BASE + _CLK_RTC_CTRL] = saved_clk_rtc
+    mem[_ADC_CS] = saved_adc_cs
 
     if reg_events:
         _disarm_wake_pins(wake_pins, reg_events)
-
 
 def confirm_battery_mode(samples=10, interval_ms=50):
     """Return True only if USB stays disconnected across multiple samples."""
@@ -329,6 +361,11 @@ def power_init(usb_wait_ms=1000):
     set_cpu_freq(125_000_000 if on_usb else 12_000_000)
     turn_off_unused_peripherals(keep_usb=on_usb)
     return on_usb
+
+
+def poll_sleep_ms(ms=50):
+    """Safe idle delay between keypad scans (avoids lightsleep glitches before DORMANT)."""
+    time.sleep_ms(int(ms))
 
 
 def idle_or_dormant(wake_pins=None):
@@ -374,11 +411,6 @@ def read_battery(adc_pin=29, samples=8):
     if machine is None or not hasattr(machine, "ADC"):
         return (None, None, "SIMULATED")
     try:
-        if adc_pin == 29 and is_pico_w():
-            machine.Pin(25, machine.Pin.OUT, value=1)
-        else:
-            machine.Pin(int(adc_pin), machine.Pin.IN)
-
         adc = machine.ADC(int(adc_pin))
         adc.read_u16()  # discard first sample after mux switch
         total = 0
