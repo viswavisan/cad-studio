@@ -75,8 +75,27 @@ def is_usb_connected():
     return False
 
 
-# On-board LED indicator (Pico W uses "LED", standard Pico uses GP25)
+# Status LED indicator: external RGB LED (RP2040 GPIOs, works with CYW43 fully OFF)
+# or fallback to onboard status_led ('LED' on Pico W, GP25 on standard Pico).
 status_led = None
+_rgb_pins = None
+_rgb_common_anode = False
+
+
+def init_rgb(r_pin, g_pin, b_pin, common_anode=False):
+    """Initialize 3-pin RGB LED on direct RP2040 GPIOs (stays working with Wi-Fi deinit)."""
+    global _rgb_pins, _rgb_common_anode
+    _rgb_common_anode = bool(common_anode)
+    if machine is None:
+        _rgb_pins = None
+        return None
+    off_val = 1 if _rgb_common_anode else 0
+    _rgb_pins = (
+        machine.Pin(int(r_pin), machine.Pin.OUT, value=off_val),
+        machine.Pin(int(g_pin), machine.Pin.OUT, value=off_val),
+        machine.Pin(int(b_pin), machine.Pin.OUT, value=off_val),
+    )
+    return _rgb_pins
 
 
 def init_led():
@@ -99,45 +118,73 @@ init_led()
 
 
 def _set_led(val):
-    """Drive the single shared onboard status_led pin (1=ON, 0=OFF)."""
+    """Drive the shared status indicator (RGB white/off if configured, else status_led)."""
+    if _rgb_pins is not None:
+        set_rgb(1, 1, 1) if val else set_rgb(0, 0, 0)
+        return
     if status_led:
         status_led.value(1 if val else 0)
 
 
+def set_rgb(r=0, g=0, b=0):
+    """Set RGB LED channels (0/1). Falls back to status_led when RGB is not configured."""
+    if _rgb_pins is not None:
+        for pin, level in zip(_rgb_pins, (r, g, b)):
+            on = 1 if level else 0
+            pin.value((1 - on) if _rgb_common_anode else on)
+        return
+    if status_led:
+        status_led.value(1 if (r or g or b) else 0)
+
+
+def rgb_blink(color=(0, 0, 1), times=1, delay_ms=50):
+    """Blink the RGB LED with color=(r,g,b) (falls back to status_led)."""
+    r, g, b = color
+    for _ in range(times):
+        set_rgb(r, g, b)
+        time.sleep_ms(delay_ms)
+        set_rgb(0, 0, 0)
+        time.sleep_ms(delay_ms)
+
+
 def led_on():
-    """Turn onboard LED ON."""
+    """Turn status LED ON."""
     _set_led(1)
 
 
 def led_off():
-    """Turn onboard LED OFF."""
+    """Turn status LED OFF."""
     _set_led(0)
 
 
 def led_blink(times=1, delay_ms=50):
-    """Blink the Pico onboard LED to provide crisp tactile feedback."""
-    if status_led:
-        for _ in range(times):
-            _set_led(1)
-            time.sleep_ms(delay_ms)
-            _set_led(0)
-            time.sleep_ms(delay_ms)
+    """Blink the status LED to provide crisp tactile feedback."""
+    rgb_blink((1, 1, 1), times=times, delay_ms=delay_ms)
+
+
+_wifi_powered_down = False
 
 
 def wifi_on():
     """Power on and activate CYW43439 Wi-Fi (STA_IF) on Pico W."""
+    global _wifi_powered_down
     try:
         import network
         wlan = network.WLAN(network.STA_IF)
         if not wlan.active():
             wlan.active(True)
+        _wifi_powered_down = False
     except Exception:
         pass
 
 
 def wifi_off(hard_power_down=False):
     """Shut down CYW43439 Wi-Fi radio on Pico W (let MicroPython handle WL_ON cleanly)."""
-    global status_led
+    global status_led, _wifi_powered_down
+    if hard_power_down and _wifi_powered_down:
+        if is_pico_w():
+            status_led = None
+        return
     try:
         import network
         for if_mode in (network.STA_IF, network.AP_IF):
@@ -157,6 +204,7 @@ def wifi_off(hard_power_down=False):
             if hasattr(sta, "deinit"):
                 try:
                     sta.deinit()
+                    _wifi_powered_down = True
                 except Exception:
                     pass
     except Exception:
@@ -168,12 +216,14 @@ def wifi_off(hard_power_down=False):
 
 def cyw43_wake():
     """Re-initialize CYW43 driver via WLAN API after deinit() so onboard LED works cleanly."""
+    global _wifi_powered_down
     try:
         import network
         wlan = network.WLAN(network.STA_IF)
         wlan.active(True)
         time.sleep_ms(50)
         wlan.active(False)
+        _wifi_powered_down = False
     except Exception as exc:
         print("[CYW43] wake error: {}".format(exc))
     return init_led()

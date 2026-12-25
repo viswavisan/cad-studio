@@ -1852,6 +1852,17 @@
               <div class="comp-card-name">Resistor 1/4W</div>
               <div class="comp-card-detail">2-Hole to 5-Hole Span</div>
             </div>
+            <div class="component-card" data-comp-type="schottky_1n5819w">
+              <svg viewBox="0 0 44 24">
+                <line x1="6" y1="12" x2="12" y2="12" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+                <line x1="32" y1="12" x2="38" y2="12" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+                <rect x="12" y="7" width="20" height="10" rx="1.2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" />
+                <rect x="26.5" y="7.5" width="3" height="9" fill="#e2e8f0" />
+                <text x="19" y="14" fill="#f8fafc" font-size="5.2" font-weight="800" font-family="monospace" text-anchor="middle">SL</text>
+              </svg>
+              <div class="comp-card-name">1N5819W</div>
+              <div class="comp-card-detail">SOD-123 Schottky 40V 1A</div>
+            </div>
             <div class="component-card" data-comp-type="piezo_disc">
               <svg viewBox="0 0 44 24">
                 <circle cx="22" cy="12" r="9" fill="#eab308" stroke="#a16207" stroke-width="1" />
@@ -3197,6 +3208,8 @@
           html += renderCapSvg(c, p, rot);
         } else if (c.type === 'diode') {
           html += renderDiodeSvg(c, p, rot);
+        } else if (c.type === 'schottky_1n5819w') {
+          html += renderSchottky1n5819wSvg(c, p, rot);
         } else if (c.type.startsWith('header_')) {
           html += renderHeaderSvg(c, p, rot);
         } else if (c.type === 'power_pad') {
@@ -3546,7 +3559,7 @@
         const span = c.span || 2;
         wHoles = isHoriz ? span : 1;
         hHoles = isHoriz ? 1 : span;
-      } else if (c.type === 'ir_led' || c.type === 'led_red' || c.type === 'power_pad') {
+      } else if (c.type === 'ir_led' || c.type === 'led_red' || c.type === 'power_pad' || c.type === 'schottky_1n5819w') {
         const isHoriz = (rot === 0 || rot === 180);
         wHoles = isHoriz ? 2 : 1;
         hHoles = isHoriz ? 1 : 2;
@@ -4704,36 +4717,41 @@
       );
       const cx = (pStart.x + pEnd.x) / 2;
       const cy = (pStart.y + pEnd.y) / 2;
-      const isBottom = (currentLayer === 'bottom');
       const pinKeys = getComponentPins(c);
-      const pinColors = ['#ef4444', '#94a3b8', '#22c55e', '#38bdf8'];
+      const pinColors = ['#ef4444', '#cbd5e1', '#22c55e', '#38bdf8'];
       const pinLabels = ['R', 'C', 'G', 'B'];
       let padsHtml = '';
       pinKeys.forEach((k, idx) => {
         const parts = k.split('_');
         const pos = holeToPos(parts[0], parseInt(parts[1], 10));
         const colr = pinColors[idx] || '#cbd5e1';
+        const lblX = pos.x + (isHoriz ? 0 : 9);
+        const lblY = pos.y + (isHoriz ? 13 : 2.5);
+        const anchor = isHoriz ? 'middle' : 'start';
         padsHtml += `
           <circle cx="${pos.x}" cy="${pos.y}" r="5.2" fill="url(#copperPad)" stroke="${colr}" stroke-width="1.4" />
           <circle cx="${pos.x}" cy="${pos.y}" r="2.2" fill="#090d16" />
-          <text x="${pos.x}" y="${pos.y + (isHoriz ? 13 : 3.5)}" dx="${isHoriz ? 0 : 12}" fill="${colr}" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle" class="halo-text">${pinLabels[idx]}</text>
+          <text x="${lblX}" y="${lblY}" fill="${colr}" font-size="7.2" font-weight="900" font-family="monospace" text-anchor="${anchor}" class="halo-text">${pinLabels[idx]}</text>
         `;
       });
+      // Dome sits slightly offset above the 4 inline pads so all 4 terminals (R, C, G, B) stay fully visible.
       return `
-        ${padsHtml}
-        <g transform="translate(${cx}, ${cy}) scale(${isBottom ? -1 : 1}, 1) rotate(${rot})">
-          <line x1="-36" y1="0" x2="-16" y2="0" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" />
-          <line x1="-12" y1="0" x2="-6" y2="0" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round" />
-          <line x1="12" y1="0" x2="6" y2="0" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" />
-          <line x1="36" y1="0" x2="16" y2="0" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" />
-          <circle cx="0" cy="0" r="19" fill="#0f172a" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)" />
-          <circle cx="0" cy="0" r="15.5" fill="#e2e8f0" opacity="0.22" />
-          <circle cx="-5" cy="-3" r="4.5" fill="#ef4444" opacity="0.88" />
-          <circle cx="4" cy="-4" r="4.5" fill="#22c55e" opacity="0.88" />
-          <circle cx="1" cy="5" r="4.5" fill="#38bdf8" opacity="0.88" />
-          <circle cx="0" cy="0" r="2.2" fill="#ffffff" opacity="0.7" />
-          <text x="0" y="-23" fill="#e2e8f0" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle" class="halo-text">${escapeXmlText(c.ref || 'LED1')}</text>
+        <g transform="translate(${cx}, ${cy}) rotate(${rot})">
+          <!-- 4 distinct formed leads fanning from dome to all 4 pads -->
+          <path d="M -9 -10 L -36 0" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M -3 -10 L -12 0" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 3 -10 L 12 0" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 9 -10 L 36 0" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+          <!-- 5mm RGB LED Diffused Dome -->
+          <circle cx="0" cy="-21" r="13" fill="#0f172a" stroke="#64748b" stroke-width="1.4" filter="url(#shadow)" />
+          <circle cx="0" cy="-21" r="10.4" fill="#e2e8f0" opacity="0.22" />
+          <circle cx="-3.8" cy="-23.2" r="3.2" fill="#ef4444" opacity="0.9" />
+          <circle cx="3.2" cy="-23.8" r="3.2" fill="#22c55e" opacity="0.9" />
+          <circle cx="0.6" cy="-17.5" r="3.2" fill="#38bdf8" opacity="0.9" />
+          <circle cx="0" cy="-21" r="1.6" fill="#ffffff" opacity="0.75" />
+          <text x="0" y="-37" fill="#e2e8f0" font-size="7.2" font-weight="900" font-family="monospace" text-anchor="middle" class="halo-text">${escapeXmlText(c.ref || 'LED1')}</text>
         </g>
+        ${padsHtml}
       `;
     }
 
@@ -5441,6 +5459,44 @@
         <g transform="rotate(${rot}, ${mx}, ${my})">
           <rect x="${mx - 10}" y="${my - 5}" width="20" height="10" rx="1.5" fill="#0f172a" stroke="#64748b" stroke-width="1" />
           <line x1="${mx + 5}" y1="${my - 5}" x2="${mx + 5}" y2="${my + 5}" stroke="#cbd5e1" stroke-width="2" />
+        </g>
+      `;
+    }
+
+    function renderSchottky1n5819wSvg(c, p, rot) {
+      const cIdx = getColIdx(c.col);
+      const isHoriz = (rot === 0 || rot === 180);
+      const rev = (rot === 180 || rot === 270);
+      const pEnd = isHoriz ? holeToPos(getColName(cIdx + 1), c.row) : holeToPos(c.col, c.row + 1);
+      const pA = rev ? pEnd : p;
+      const pK = rev ? p : pEnd;
+      const mx = (p.x + pEnd.x) / 2;
+      const my = (p.y + pEnd.y) / 2;
+      const lblOffX = isHoriz ? 0 : 12;
+      const lblOffY = isHoriz ? -10 : 3;
+      const lblAnchor = isHoriz ? 'middle' : 'start';
+
+      return `
+        <!-- SOD-123 Perfboard Solder Pads (A = Anode, K = Cathode band) -->
+        <circle cx="${pA.x}" cy="${pA.y}" r="4.8" fill="url(#copperPad)" stroke="#f59e0b" stroke-width="1.3" />
+        <circle cx="${pA.x}" cy="${pA.y}" r="2.0" fill="#090d16" />
+        <circle cx="${pK.x}" cy="${pK.y}" r="4.8" fill="url(#copperPad)" stroke="#38bdf8" stroke-width="1.3" />
+        <circle cx="${pK.x}" cy="${pK.y}" r="2.0" fill="#090d16" />
+
+        <text x="${pA.x + lblOffX}" y="${pA.y + lblOffY}" fill="#f59e0b" font-size="6.8" font-weight="900" font-family="monospace" text-anchor="${lblAnchor}" class="halo-text">A(+)</text>
+        <text x="${pK.x + lblOffX}" y="${pK.y + lblOffY}" fill="#38bdf8" font-size="6.8" font-weight="900" font-family="monospace" text-anchor="${lblAnchor}" class="halo-text">K(-)</text>
+
+        <!-- Rotatable SOD-123 SMD Body (3.7 x 1.6 mm class, similar to 1206) -->
+        <g transform="rotate(${rot}, ${mx}, ${my})">
+          <!-- Silver Flat End Leads -->
+          <rect x="${mx - 15}" y="${my - 2.6}" width="5.5" height="5.2" rx="0.6" fill="url(#tsopLeadGrad)" />
+          <rect x="${mx + 9.5}" y="${my - 2.6}" width="5.5" height="5.2" rx="0.6" fill="url(#tsopLeadGrad)" />
+          <!-- Molded Black Epoxy Body -->
+          <rect x="${mx - 11}" y="${my - 6.2}" width="22" height="12.4" rx="1.4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.1" filter="url(#shadow)" />
+          <!-- Cathode Polarity Band -->
+          <rect x="${mx + 5.8}" y="${my - 5.4}" width="3.4" height="10.8" rx="0.4" fill="#e2e8f0" />
+          <!-- Top Laser Marking -->
+          <text x="${mx - 2.2}" y="${my + 1.8}" fill="#f8fafc" font-size="5.6" font-weight="900" font-family="monospace" text-anchor="middle">SL</text>
         </g>
       `;
     }
@@ -6787,7 +6843,7 @@
         } else {
           pins.push(c.col + '_' + (c.row + span - 1));
         }
-      } else if (c.type === 'ir_led' || c.type === 'led_red' || c.type === 'power_pad' || c.type === 'cap_ceramic' || c.type === 'cap_elec' || c.type === 'diode') {
+      } else if (c.type === 'ir_led' || c.type === 'led_red' || c.type === 'power_pad' || c.type === 'cap_ceramic' || c.type === 'cap_elec' || c.type === 'diode' || c.type === 'schottky_1n5819w') {
         pins.push(c.col + '_' + c.row);
         if (isHoriz) {
           pins.push(getColName(cIdx + 1) + '_' + c.row);
@@ -7073,6 +7129,7 @@
         cap_ceramic: 'Ceramic Cap',
         cap_elec: 'Electrolytic Cap',
         diode: '1N4007 Diode',
+        schottky_1n5819w: '1N5819W Schottky Diode (SOD-123)',
         header_1x4: 'Header 1×4',
         power_pad: 'Power Eyelets',
         eyelet: 'Single Eyelet',
@@ -7109,6 +7166,7 @@
         cap_ceramic: 'C',
         cap_elec: 'C',
         diode: 'D',
+        schottky_1n5819w: 'D',
         header_1x4: 'J',
         power_pad: 'PWR',
         eyelet: 'TP',
@@ -7134,7 +7192,7 @@
         col: startCol,
         row: startRow,
         rotation: (type === 'pico' ? 90 : 0),
-        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (BATTERY_SPECS[type] ? BATTERY_SPECS[type].defaultVal : (type === 'batt_indicator_1s' ? '3.3-4.2V' : (type === 'piezo_disc' ? '35mm' : (type === 'rgb_strip' ? 'WS2812B' : (type === 'oled_ssd1306' ? '0x3C' : (type === 'pmos_sot23' ? 'AO3401A' : (type === 'pcf8575' ? '0x20' : ''))))))))),
+        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (BATTERY_SPECS[type] ? BATTERY_SPECS[type].defaultVal : (type === 'batt_indicator_1s' ? '3.3-4.2V' : (type === 'piezo_disc' ? '35mm' : (type === 'rgb_strip' ? 'WS2812B' : (type === 'oled_ssd1306' ? '0x3C' : (type === 'pmos_sot23' ? 'AO3401A' : (type === 'schottky_1n5819w' ? '40V 1A' : (type === 'pcf8575' ? '0x20' : '')))))))))),
         ...(type === 'rgb_strip' ? { leds: 8 } : {}),
         ...(type === 'eyelet' ? { label: 'TP' } : {}),
         ...(type === 'module_box' ? { label: 'MODULE', cols: 5, rows: 5 } : {})
@@ -7164,7 +7222,7 @@
         if (axis === 'v' && (rot === 0 || rot === 180)) return (rot === 0 ? 180 : 0);
         return rot;
       }
-      if (t === 'q1' || t === 'pmos' || t === 'resistor' || t === 'slide_switch') {
+      if (t === 'q1' || t === 'pmos' || t === 'resistor' || t === 'slide_switch' || t === 'schottky_1n5819w') {
         if (axis === 'h') return (rot === 0 ? 180 : (rot === 180 ? 0 : rot));
         if (axis === 'v') return (rot === 90 ? 270 : (rot === 270 ? 90 : rot));
       }
@@ -7967,6 +8025,21 @@
               <span class="prop-value" style="color:#f59e0b; font-weight:700;">1:G · 2:S · 3:D (Top View)</span>
             </div>
           `;
+        } else if (c.type === 'schottky_1n5819w') {
+          customFields = `
+            <div class="prop-row" style="margin-top:6px;">
+              <span class="prop-label">Package:</span>
+              <span class="prop-value" style="color:#38bdf8; font-weight:700;">SOD-123 SMD (2-Pad)</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Rating:</span>
+              <span class="prop-value" style="color:#f8fafc; font-weight:700;">40V · 1A · Vf ≤ 600mV</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Polarity:</span>
+              <span class="prop-value" style="color:#f59e0b; font-weight:700;">A(+) → K(-) White Band</span>
+            </div>
+          `;
         } else if (c.type === 'rgb_led') {
           customFields = `
             <div class="prop-row" style="margin-top:6px;">
@@ -8578,6 +8651,9 @@
       }
       if (c.type === 'diode') {
         return `Diode (${c.val || '1N4148'})`;
+      }
+      if (c.type === 'schottky_1n5819w') {
+        return `1N5819W Schottky Diode SOD-123 (${c.val || '40V 1A'})`;
       }
       if (c.type && c.type.startsWith('header_')) {
         return `Pin Header (${c.pins || c.type.replace('header_', '')}-pin)`;
@@ -9720,7 +9796,7 @@
         } else if (c.type === 'oled_ssd1306') {
           const names = ['VCC', 'GND', 'SCL', 'SDA'];
           pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: i < 2 ? names[i] : 'I2C', optional: false }));
-        } else if (c.type === 'ir_led' || c.type === 'led_red' || c.type === 'diode') {
+        } else if (c.type === 'ir_led' || c.type === 'led_red' || c.type === 'diode' || c.type === 'schottky_1n5819w') {
           const names = rev ? ['-', '+'] : ['+', '-'];
           pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: 'LED', optional: false }));
         } else if (c.type === 'eyelet') {

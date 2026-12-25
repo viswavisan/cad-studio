@@ -1,11 +1,6 @@
 """
-power.py - Configurable Power Management, MOSFET Cutoff Latch & Sleep Engine
-Supports:
-  - External P-MOSFET + NPN soft-latch auto-cutoff (`latch_pin`, `auto_cut_timeout_ms`)
-  - RP2040 hardware DORMANT sleep fallback (`lowpower.py`)
-  - Dynamic CPU frequency scaling (`freq_turbo_hz` / `freq_idle_hz`)
-  - CYW43439 Wi-Fi shutdown on Pico W
-  - Battery voltage monitoring via VSYS/3 ADC (`vsys_adc_pin`)
+power.py - RP2040 Hardware Power Latch Cutoff, RGB LED, Wi-Fi Shutdown & Battery ADC
+Tailored for circuit_v1 (AO3401A P-MOSFET + 1N5819W Schottky + Q_LATCH_2_2 on GP16).
 """
 
 import time
@@ -15,10 +10,14 @@ try:
 except ImportError:
     machine = None
 
-try:
-    import lowpower
-except ImportError:
-    lowpower = None
+_USB_SIE_STATUS = 0x50110050
+_USB_SIE_CONNECTED_BIT = 1 << 16
+
+_power_hold_pin = None
+_rgb_pins = None
+_rgb_common_anode = False
+_wifi_powered_down = False
+status_led = None
 
 
 def is_pico_w():
@@ -30,236 +29,215 @@ def is_pico_w():
         return False
 
 
-class PowerManager:
-    """Manages MOSFET latch, Wi-Fi shutdown, CPU clocks, ADC battery monitor, and standby sleep."""
-
-    def __init__(self, power_cfg):
-        self.cfg = power_cfg or {}
-        self.latch_pin_num = self.cfg.get("latch_pin", None)
-        self.latch_active_high = bool(self.cfg.get("latch_active_high", True))
-        self.auto_cut_timeout_ms = int(self.cfg.get("auto_cut_timeout_ms", 0) or 0)
-        self.standby_timeout_ms = int(self.cfg.get("standby_timeout_ms", 3000) or 3000)
-        self.dormant_enabled = bool(self.cfg.get("dormant_enabled", True))
-        self.freq_turbo_hz = int(self.cfg.get("freq_turbo_hz", 125000000))
-        self.freq_idle_hz = int(self.cfg.get("freq_idle_hz", 24000000))
-        self.battery_mah = int(self.cfg.get("battery_mah", 500))
-        self.vsys_adc_pin = self.cfg.get("vsys_adc_pin", 29)
-        self.v_min = float(self.cfg.get("v_min", 3.2))
-        self.v_max = float(self.cfg.get("v_max", 4.2))
-        self.disable_wifi_flag = bool(self.cfg.get("disable_wifi", True))
-
-        self.latch_pin = None
-        self.latch_on()
-
-    def _latch_level(self, active):
-        return (1 if active else 0) if self.latch_active_high else (0 if active else 1)
-
-    def latch_on(self):
-        """Engage external MOSFET power latch immediately at boot."""
-        if machine is None or self.latch_pin_num is None:
-            return False
-        try:
-            self.latch_pin = machine.Pin(
-                int(self.latch_pin_num),
-                machine.Pin.OUT,
-                value=self._latch_level(True),
-            )
-            return True
-        except Exception:
-            self.latch_pin = None
-            return False
-
-    def cut_power(self):
-        """Release external MOSFET power latch (VSYS drops to 0V on battery)."""
-        if self.latch_pin is None:
-            return False
-        try:
-            self.latch_pin.value(self._latch_level(False))
-            return True
-        except Exception:
-            return False
-
-    def disable_wifi(self):
-        """Shut down CYW43 Wi-Fi radio on Pico W to avoid parasitic idle draw."""
-        if not self.disable_wifi_flag:
-            return
-        try:
-            import network
-            for if_mode in (network.STA_IF, network.AP_IF):
-                wlan = network.WLAN(if_mode)
-                try:
-                    if wlan.active():
-                        wlan.active(False)
-                except Exception:
-                    pass
-                if hasattr(wlan, "deinit"):
-                    try:
-                        wlan.deinit()
-                    except Exception:
-                        pass
-        except Exception:
-            pass
-
-        try:
-            if machine is not None and is_pico_w():
-                machine.Pin(23, machine.Pin.OUT, value=0)
-        except Exception:
-            pass
-
-    def set_cpu_freq(self, hz):
-        """Scale RP2040 CPU frequency safely."""
-        if machine is not None and hasattr(machine, "freq"):
-            try:
-                machine.freq(int(hz))
-            except Exception:
-                try:
-                    machine.freq(48000000)
-                except Exception:
-                    pass
-
-    def set_turbo(self):
-        self.set_cpu_freq(self.freq_turbo_hz)
-
-    def set_idle(self):
-        self.set_cpu_freq(self.freq_idle_hz)
-
-    def is_usb_connected(self):
-        """Detect active USB host connection."""
-        if lowpower is not None:
-            try:
-                return bool(lowpower.is_usb_connected(is_pico_w=is_pico_w()))
-            except Exception:
-                pass
+def is_usb_connected():
+    """Return True when a USB host / VBUS connection is active."""
+    if machine is None:
         return False
-
-    def sleep_ms(self, ms):
-        """Low-power sleep using hardware lightsleep when available."""
-        if machine is not None and hasattr(machine, "lightsleep"):
-            try:
-                machine.lightsleep(ms)
-                return
-            except Exception:
-                pass
-        time.sleep_ms(ms)
-
-    def read_battery(self):
-        """
-        Measure VSYS via RP2040 internal ADC3 (VSYS / 3).
-        Returns (voltage_v, percentage, status_text) or (None, None, reason).
-        """
-        if machine is None or self.vsys_adc_pin is None:
-            return (None, None, "SIMULATED")
-        try:
-            adc = machine.ADC(int(self.vsys_adc_pin))
-            raw = adc.read_u16()
-            voltage = raw * 3.3 / 65535.0 * 3.0
-            span = max(0.1, self.v_max - self.v_min)
-            pct = max(0, min(100, int((voltage - self.v_min) / span * 100)))
-            if voltage > self.v_max + 0.05:
-                status = "CHARGING / USB"
-            elif voltage >= 3.70:
-                status = "HEALTHY"
-            elif voltage >= 3.30:
-                status = "LOW BATTERY"
-            else:
-                status = "CRITICAL"
-            return (voltage, pct, status)
-        except Exception as exc:
-            return (None, None, "ERROR: {}".format(exc))
-
-    def _lightsleep_until_key(self, keypad, max_wait_ms=None):
-        """Wait in lightsleep with falling-edge IRQ wake on keypad columns."""
-        self.set_idle()
-        wake_state = [False]
-        irq_type = getattr(machine.Pin, "IRQ_FALLING", 2)
-        wait_start = time.ticks_ms()
-
-        def _wake_handler(_pin):
-            wake_state[0] = True
-
-        for col in keypad.cols:
-            try:
-                col.irq(trigger=irq_type, handler=_wake_handler)
-            except Exception:
-                pass
-
-        try:
-            while not wake_state[0]:
-                if any(col.value() == 0 for col in keypad.cols):
-                    return True
-                chunk = 5000
-                if max_wait_ms is not None:
-                    elapsed = time.ticks_diff(time.ticks_ms(), wait_start)
-                    remaining = max_wait_ms - elapsed
-                    if remaining <= 0:
-                        return False
-                    chunk = min(1000, remaining)
-                try:
-                    machine.lightsleep(chunk)
-                except Exception:
-                    time.sleep_ms(min(100, chunk))
-                    if any(col.value() == 0 for col in keypad.cols):
-                        return True
+    try:
+        if hasattr(machine, "mem32") and (machine.mem32[_USB_SIE_STATUS] & _USB_SIE_CONNECTED_BIT):
             return True
-        finally:
-            for col in keypad.cols:
+    except Exception:
+        pass
+    if not is_pico_w():
+        try:
+            return machine.Pin(24, machine.Pin.IN).value() == 1
+        except Exception:
+            pass
+    return False
+
+
+def hold_power_on(hold_gpio):
+    """Latch the AO3401A cutoff circuit ON immediately at boot (call ASAP)."""
+    global _power_hold_pin
+    if machine is None:
+        _power_hold_pin = None
+        return None
+    _power_hold_pin = machine.Pin(int(hold_gpio), machine.Pin.OUT, value=1)
+    return _power_hold_pin
+
+
+def cut_power(hold_gpio=None):
+    """Release Q_LATCH_2_2 so R4_2_2 (100k) pulls AO3401A Gate HIGH (< 1 uA cutoff)."""
+    global _power_hold_pin
+    if machine is None:
+        return
+    if _power_hold_pin is None and hold_gpio is not None:
+        _power_hold_pin = machine.Pin(int(hold_gpio), machine.Pin.OUT, value=0)
+    elif _power_hold_pin is not None:
+        _power_hold_pin.value(0)
+
+
+def init_rgb(r_pin, g_pin, b_pin, common_anode=False):
+    """Initialize 4-pin RGB LED on direct RP2040 GPIOs (works with CYW43 fully OFF)."""
+    global _rgb_pins, _rgb_common_anode
+    _rgb_common_anode = bool(common_anode)
+    if machine is None:
+        _rgb_pins = None
+        return None
+    off_val = 1 if _rgb_common_anode else 0
+    _rgb_pins = (
+        machine.Pin(int(r_pin), machine.Pin.OUT, value=off_val),
+        machine.Pin(int(g_pin), machine.Pin.OUT, value=off_val),
+        machine.Pin(int(b_pin), machine.Pin.OUT, value=off_val),
+    )
+    return _rgb_pins
+
+
+def init_led():
+    """Fallback onboard LED initializer ('LED' on Pico W, GP25 on standard Pico)."""
+    global status_led
+    if machine is None:
+        status_led = None
+        return None
+    try:
+        status_led = machine.Pin("LED", machine.Pin.OUT)
+    except Exception:
+        try:
+            status_led = machine.Pin(25, machine.Pin.OUT)
+        except Exception:
+            status_led = None
+    return status_led
+
+
+def set_rgb(r=0, g=0, b=0):
+    """Set RGB LED channels (0/1). Falls back to status_led if RGB is not initialized."""
+    if _rgb_pins is not None:
+        for pin, level in zip(_rgb_pins, (r, g, b)):
+            on = 1 if level else 0
+            pin.value((1 - on) if _rgb_common_anode else on)
+        return
+    if status_led:
+        status_led.value(1 if (r or g or b) else 0)
+
+
+def rgb_blink(color=(0, 0, 1), times=1, delay_ms=50):
+    """Blink the RGB LED with color=(r, g, b)."""
+    r, g, b = color
+    for _ in range(times):
+        set_rgb(r, g, b)
+        time.sleep_ms(delay_ms)
+        set_rgb(0, 0, 0)
+        time.sleep_ms(delay_ms)
+
+
+def led_off():
+    """Turn status RGB / onboard LED OFF."""
+    set_rgb(0, 0, 0)
+
+
+def set_cpu_freq(hz=125_000_000):
+    """Scale RP2040 CPU frequency with safe fallbacks."""
+    if machine is None or not hasattr(machine, "freq"):
+        return
+    for target in (int(hz), 24_000_000, 48_000_000):
+        try:
+            machine.freq(target)
+            return
+        except Exception:
+            pass
+
+
+def wifi_off(hard_power_down=True):
+    """Shut down CYW43439 Wi-Fi radio once on Pico W (safe no-op on standard Pico)."""
+    global status_led, _wifi_powered_down
+    if hard_power_down and _wifi_powered_down:
+        if is_pico_w():
+            status_led = None
+        return
+    try:
+        import network
+        for if_mode in (network.STA_IF, network.AP_IF):
+            wlan = network.WLAN(if_mode)
+            try:
+                if hasattr(wlan, "disconnect"):
+                    wlan.disconnect()
+            except Exception:
+                pass
+            try:
+                if wlan.active():
+                    wlan.active(False)
+            except Exception:
+                pass
+        if hard_power_down:
+            sta = network.WLAN(network.STA_IF)
+            if hasattr(sta, "deinit"):
                 try:
-                    col.irq(handler=None)
+                    sta.deinit()
+                    _wifi_powered_down = True
                 except Exception:
                     pass
+    except Exception:
+        pass
 
-    def standby_until_wake(self, keypad=None):
-        """
-        Enter configured power-saving standby:
-          1. If keypad is active, drive all rows LOW to detect any keypress.
-          2. On battery with `latch_pin` & `auto_cut_timeout_ms > 0`, wait remaining
-             window then drop `latch_pin` to cut VSYS completely (0 uA).
-          3. Otherwise enter RP2040 DORMANT mode on battery (if enabled), or lightsleep.
-        """
-        if machine is None:
-            time.sleep_ms(100)
-            return
+    if hard_power_down and is_pico_w():
+        status_led = None
 
-        has_keypad = bool(keypad and getattr(keypad, "enabled", False) and keypad.rows and keypad.cols)
-        if not has_keypad:
-            if not self.is_usb_connected() and self.latch_pin is not None and self.auto_cut_timeout_ms > 0:
-                self.sleep_ms(self.auto_cut_timeout_ms)
-                self.cut_power()
-                time.sleep_ms(150)
-                self.latch_on()
-            else:
-                self.sleep_ms(200)
-            return
 
-        for r in keypad.rows:
-            r.value(0)
+def confirm_battery_mode(samples=10, interval_ms=50):
+    """Return True only if USB stays disconnected across multiple samples."""
+    for i in range(int(samples)):
+        if is_usb_connected():
+            return False
+        if machine is not None and i < samples - 1:
+            time.sleep_ms(interval_ms)
+    return True
 
-        try:
-            if any(c.value() == 0 for c in keypad.cols):
-                return
 
-            on_usb = self.is_usb_connected()
-            if not on_usb and self.latch_pin is not None and self.auto_cut_timeout_ms > 0:
-                wait_ms = max(0, self.auto_cut_timeout_ms - self.standby_timeout_ms)
-                if self._lightsleep_until_key(keypad, max_wait_ms=wait_ms):
-                    return
-                self.cut_power()
-                time.sleep_ms(150)
-                if any(c.value() == 0 for c in keypad.cols):
-                    self.latch_on()
-                    return
+def poll_sleep_ms(ms=50):
+    """Safe idle delay between keypad scans."""
+    time.sleep_ms(int(ms))
 
-            if self.dormant_enabled and lowpower is not None and hasattr(machine, "mem32") and not on_usb:
-                try:
-                    lowpower.dormant_until_pins(keypad.col_pin_nums, edge=False, high=False)
-                    self.latch_on()
-                    return
-                except Exception as exc:
-                    print("[Power] Dormant fallback ({})".format(exc))
 
-            self._lightsleep_until_key(keypad)
-            self.latch_on()
-        finally:
-            for r in keypad.rows:
-                r.value(1)
-            self.set_turbo()
+_LIION_CURVE = (
+    (4.20, 100),
+    (4.05, 90),
+    (3.95, 75),
+    (3.85, 60),
+    (3.78, 45),
+    (3.70, 30),
+    (3.58, 15),
+    (3.40, 5),
+    (3.20, 0),
+)
+
+
+def _voltage_to_pct(voltage):
+    """Interpolate 1S Li-ion/Li-Po cell voltage (3.20V-4.20V) to 0-100%."""
+    if voltage >= _LIION_CURVE[0][0]:
+        return 100
+    if voltage <= _LIION_CURVE[-1][0]:
+        return 0
+    for i in range(len(_LIION_CURVE) - 1):
+        v_hi, p_hi = _LIION_CURVE[i]
+        v_lo, p_lo = _LIION_CURVE[i + 1]
+        if voltage >= v_lo:
+            ratio = (voltage - v_lo) / (v_hi - v_lo)
+            return int(p_lo + ratio * (p_hi - p_lo))
+    return 0
+
+
+def read_battery(adc_pin=29, samples=8):
+    """Read VSYS via internal 1/3 ADC divider (GP29) -> (voltage_v, pct, status).
+
+    Note: On Pico W with CYW43 de-initialized, GP29 shares its divider FET with
+    WL_CS (GP25). Verify printed voltage once over Thonny.
+    """
+    if machine is None or not hasattr(machine, "ADC"):
+        return (None, None, "SIMULATED")
+    try:
+        adc = machine.ADC(int(adc_pin))
+        adc.read_u16()  # discard first sample after mux switch
+        total = 0
+        count = max(1, int(samples))
+        for _ in range(count):
+            total += adc.read_u16()
+
+        voltage = round((total / count) * (3.3 / 65535.0) * 3.0, 2)
+        if is_usb_connected() or voltage > 4.28:
+            return (voltage, 100, "USB")
+
+        pct = _voltage_to_pct(voltage)
+        status = "OK" if pct >= 30 else ("LOW" if pct > 15 else "CRITICAL")
+        return (voltage, pct, status)
+    except Exception as exc:
+        return (None, None, "ERROR: {}".format(exc))

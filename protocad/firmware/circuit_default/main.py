@@ -6,14 +6,12 @@ Modular architecture: power.py | keypad.py | db.py | ir.py
 import time
 
 from power import (
-    init_led,
-    cyw43_wake,
-    led_on,
+    init_rgb,
+    set_rgb,
+    rgb_blink,
     led_off,
-    led_blink,
     wifi_off,
     is_usb_connected,
-    power_init,
     set_cpu_freq,
     poll_sleep_ms,
     idle_or_dormant,
@@ -32,6 +30,16 @@ WAKE_PINS = [WAKE_COL]  # GP12-GP1 wakes from DORMANT sleep
 IR_TX_PIN = 22          # GP22 (Pin 29 @ M7) -> R1 (220) -> Q1 -> LED1/LED2
 IR_RX_PIN = 18          # GP18 (Pin 24 @ R7) <- RX1.OUT
 IR_RX_PWR_PIN = 17      # GP17 (Pin 22 @ T7) -> RX1.Vs (switched ON only during capture)
+
+# External 4-pin RGB LED on free consecutive pins: H7(GP28), I7(GND), J7(GP27), K7(GP26)
+# Put 220Ω-1kΩ series resistors on R, G, and B legs.
+RGB_PINS = (28, 27, 26)  # (R, G, B)
+RGB_COMMON_ANODE = False
+
+COLOR_BOOT = (0, 0, 1)   # Blue
+COLOR_WAKE = (0, 1, 0)   # Green
+COLOR_TX = (0, 0, 1)     # Blue
+COLOR_LEARN = (1, 0, 1)  # Magenta
 
 ROW_PINS = (12, 4, 0, 15, 8, 7, 3, 11)
 COL_PINS = (1, 2, 5, 6, 9, 10, 13, 14)
@@ -59,7 +67,7 @@ def report_battery():
 
 
 def blink_battery_percentage():
-    """Blink onboard LED 1-10 times to show battery percentage (10% per blink)."""
+    """Blink RGB LED 1-10 times to show battery percentage (10%/blink, color-coded)."""
     led_off()
     time.sleep_ms(400)
     voltage, pct, status = read_battery()
@@ -67,13 +75,15 @@ def blink_battery_percentage():
         print("[-] Battery ADC unavailable ({})".format(status))
         return
     blinks = max(1, min(10, (pct + 5) // 10))
+    color = (0, 1, 0) if pct >= 50 else ((1, 1, 0) if pct >= 25 else (1, 0, 0))
     print("[Batt] {:.2f}V | {}% ({}) -> {} blinks (10%/blink)".format(voltage, pct, status, blinks))
-    led_blink(blinks, 400)
+    rgb_blink(color, blinks, 400)
 
 
 set_cpu_freq(125_000_000)
-wifi_off(hard_power_down=False)
-led_blink(2, 100)
+init_rgb(*RGB_PINS, common_anode=RGB_COMMON_ANODE)
+wifi_off(hard_power_down=True)  # Fully power down CYW43 Wi-Fi chip (~1-3 mA in DORMANT)
+rgb_blink(COLOR_BOOT, 2, 100)
 report_battery()
 
 db = CodeDB(path=DB_FILE)
@@ -106,7 +116,7 @@ def run_session():
             last_activity = time.ticks_ms()
             continue
 
-        led_on()
+        set_rgb(*(COLOR_LEARN if key == LEARN_KEY else COLOR_TX))
         try:
             if key == LEARN_KEY:
                 print("[LEARN] Press target key...")
@@ -140,11 +150,11 @@ if __name__ == "__main__":
         run_session()
         if not is_usb_connected():
             led_off()
-            wifi_off(hard_power_down=False)
+            wifi_off(hard_power_down=True)
             keypad.prepare_wake(WAKE_ROW)
             slept = idle_or_dormant(WAKE_PINS)
             keypad.restore_rows()
             set_cpu_freq(TURBO_FREQ)
             if slept:
-                led_blink(2, 80)
+                rgb_blink(COLOR_WAKE, 2, 80)
                 report_battery()
