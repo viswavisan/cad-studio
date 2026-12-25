@@ -126,11 +126,6 @@ def led_blink(times=1, delay_ms=50):
 
 def wifi_on():
     """Power on and activate CYW43439 Wi-Fi (STA_IF) on Pico W."""
-    if machine is not None and is_pico_w():
-        try:
-            machine.Pin(23, machine.Pin.OUT, value=1)
-        except Exception:
-            pass
     try:
         import network
         wlan = network.WLAN(network.STA_IF)
@@ -141,7 +136,7 @@ def wifi_on():
 
 
 def wifi_off(hard_power_down=False):
-    """Shut down CYW43439 Wi-Fi radio on Pico W (and optionally power-down WL_ON on battery)."""
+    """Shut down CYW43439 Wi-Fi radio on Pico W (let MicroPython handle WL_ON cleanly)."""
     global status_led
     try:
         import network
@@ -167,24 +162,20 @@ def wifi_off(hard_power_down=False):
     except Exception:
         pass
 
-    if hard_power_down and machine is not None and is_pico_w():
+    if hard_power_down and is_pico_w():
         status_led = None
-        time.sleep_ms(50)
-        try:
-            machine.Pin(23, machine.Pin.OUT, value=0)
-        except Exception:
-            pass
 
 
 def cyw43_wake():
-    """Restore CYW43 WL_ON (GP23) after hard_power_down and re-bind fresh status_led."""
-    if machine is not None and is_pico_w():
-        try:
-            machine.Pin(24, machine.Pin.IN)
-            machine.Pin(23, machine.Pin.OUT, value=1)
-            time.sleep_ms(250)
-        except Exception:
-            pass
+    """Re-initialize CYW43 driver via WLAN API after deinit() so onboard LED works cleanly."""
+    try:
+        import network
+        wlan = network.WLAN(network.STA_IF)
+        wlan.active(True)
+        time.sleep_ms(50)
+        wlan.active(False)
+    except Exception as exc:
+        print("[CYW43] wake error: {}".format(exc))
     return init_led()
 
 

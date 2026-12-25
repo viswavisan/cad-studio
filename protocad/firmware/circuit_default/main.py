@@ -140,12 +140,11 @@ if __name__ == "__main__":
         run_session()
         if not is_usb_connected():
             led_off()
-            wifi_off(hard_power_down=True)
+            wifi_off(hard_power_down=False)
             keypad.prepare_wake(WAKE_ROW)
             slept = idle_or_dormant(WAKE_PINS)
             keypad.restore_rows()
             set_cpu_freq(TURBO_FREQ)
             if slept:
-                cyw43_wake()
                 led_blink(2, 80)
                 report_battery()

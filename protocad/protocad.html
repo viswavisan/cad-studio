@@ -1824,6 +1824,18 @@
               <div class="comp-card-name">P-MOSFET</div>
               <div class="comp-card-detail">AO3401 (D-G-S)</div>
             </div>
+            <div class="component-card" data-comp-type="pmos_sot23">
+              <svg viewBox="0 0 44 24">
+                <line x1="22" y1="3" x2="22" y2="8" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+                <line x1="16" y1="16" x2="16" y2="21" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+                <line x1="28" y1="16" x2="28" y2="21" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+                <rect x="11" y="7" width="22" height="10" rx="1.2" fill="#0f172a" stroke="#a855f7" stroke-width="1.2" />
+                <circle cx="14.5" cy="14.2" r="0.9" fill="#e9d5ff" />
+                <text x="23" y="13.5" fill="#f8fafc" font-size="4.6" font-weight="800" font-family="monospace" text-anchor="middle">A19T</text>
+              </svg>
+              <div class="comp-card-name">AO3401 SMD</div>
+              <div class="comp-card-detail">SOT-23-3 (G-S-D)</div>
+            </div>
           </div>
         </div>
 
@@ -3173,6 +3185,8 @@
           html += renderOledSsd1306Svg(c, p, rot);
         } else if (c.type === 'q1' || c.type === 'pmos') {
           html += renderTransistorSvg(c, p, rot);
+        } else if (c.type === 'pmos_sot23') {
+          html += renderPmosSot23Svg(c, p, rot);
         } else if (c.type === 'rx1') {
           html += renderReceiverSvg(c, p, rot);
         } else if (c.type === 'button') {
@@ -3540,6 +3554,10 @@
         const isHoriz = (rot === 0 || rot === 180);
         wHoles = isHoriz ? 3 : 1;
         hHoles = isHoriz ? 1 : 3;
+      } else if (c.type === 'pmos_sot23') {
+        const isHoriz = (rot === 0 || rot === 180);
+        wHoles = isHoriz ? 3 : 2;
+        hHoles = isHoriz ? 2 : 3;
       } else if (c.type === 'button') {
         const isHoriz = (rot === 0 || rot === 180);
         wHoles = isHoriz ? 3 : 2;
@@ -5071,6 +5089,87 @@
           <!-- Authentic Crisp Laser Markings on Face -->
           <text x="${cx + 2}" y="${cy - 1}" fill="#f8fafc" font-size="6.5" font-weight="900" font-family="monospace" text-anchor="middle" letter-spacing="0.3">${partText}</text>
           <text x="${cx + 2}" y="${cy + 3.2}" fill="${typeColor}" font-size="4.5" font-weight="700" font-family="monospace" text-anchor="middle">${typeText}</text>
+        </g>
+      `;
+    }
+
+    function renderPmosSot23Svg(c, p, rot) {
+      const cIdx = getColIdx(c.col);
+      // JEDEC SOT-23-3 AO3401A Top View: Pin 1=G (bottom-left), Pin 2=S (bottom-right), Pin 3=D (top-center)
+      let pG, pS, pD;
+      let gOff = { x: 0, y: 12, a: 'middle' };
+      let sOff = { x: 0, y: 12, a: 'middle' };
+      let dOff = { x: 0, y: -9, a: 'middle' };
+
+      if (rot === 0) {
+        pG = holeToPos(c.col, c.row + 1);
+        pS = holeToPos(getColName(cIdx + 2), c.row + 1);
+        pD = holeToPos(getColName(cIdx + 1), c.row);
+      } else if (rot === 90) {
+        pG = holeToPos(c.col, c.row);
+        pS = holeToPos(c.col, c.row + 2);
+        pD = holeToPos(getColName(cIdx + 1), c.row + 1);
+        gOff = { x: -11, y: 3, a: 'end' };
+        sOff = { x: -11, y: 3, a: 'end' };
+        dOff = { x: 11, y: 3, a: 'start' };
+      } else if (rot === 180) {
+        pG = holeToPos(getColName(cIdx + 2), c.row);
+        pS = holeToPos(c.col, c.row);
+        pD = holeToPos(getColName(cIdx + 1), c.row + 1);
+        gOff = { x: 0, y: -9, a: 'middle' };
+        sOff = { x: 0, y: -9, a: 'middle' };
+        dOff = { x: 0, y: 12, a: 'middle' };
+      } else {
+        pG = holeToPos(getColName(cIdx + 1), c.row + 2);
+        pS = holeToPos(getColName(cIdx + 1), c.row);
+        pD = holeToPos(c.col, c.row + 1);
+        gOff = { x: 11, y: 3, a: 'start' };
+        sOff = { x: 11, y: 3, a: 'start' };
+        dOff = { x: -11, y: 3, a: 'end' };
+      }
+
+      const cx = (rot === 0 || rot === 180) ? (pG.x + pS.x) / 2 : (pG.x + pD.x) / 2;
+      const cy = (rot === 0 || rot === 180) ? (pG.y + pD.y) / 2 : (pG.y + pS.y) / 2;
+
+      const gCol = '#a855f7';
+      const sCol = '#f59e0b';
+      const dCol = '#ef4444';
+
+      return `
+        <!-- SOT-23-3 Perfboard Solder Pads (G, S, D) -->
+        <circle cx="${pG.x}" cy="${pG.y}" r="5.0" fill="url(#copperPad)" stroke="${gCol}" stroke-width="1.3" />
+        <circle cx="${pG.x}" cy="${pG.y}" r="2.1" fill="#090d16" />
+
+        <circle cx="${pS.x}" cy="${pS.y}" r="5.0" fill="url(#copperPad)" stroke="${sCol}" stroke-width="1.3" />
+        <circle cx="${pS.x}" cy="${pS.y}" r="2.1" fill="#090d16" />
+
+        <circle cx="${pD.x}" cy="${pD.y}" r="5.0" fill="url(#copperPad)" stroke="${dCol}" stroke-width="1.3" />
+        <circle cx="${pD.x}" cy="${pD.y}" r="2.1" fill="#090d16" />
+
+        <!-- Pinout Labels -->
+        <text x="${pG.x + gOff.x}" y="${pG.y + gOff.y}" fill="${gCol}" font-size="6.8" font-weight="900" font-family="monospace" text-anchor="${gOff.a}" class="halo-text">1:G</text>
+        <text x="${pS.x + sOff.x}" y="${pS.y + sOff.y}" fill="${sCol}" font-size="6.8" font-weight="900" font-family="monospace" text-anchor="${sOff.a}" class="halo-text">2:S</text>
+        <text x="${pD.x + dOff.x}" y="${pD.y + dOff.y}" fill="${dCol}" font-size="6.8" font-weight="900" font-family="monospace" text-anchor="${dOff.a}" class="halo-text">3:D</text>
+
+        <!-- Rotatable SOT-23-3 SMD Package Body -->
+        <g transform="rotate(${rot}, ${cx}, ${cy})">
+          <!-- Gull-Wing Silver SMD Leads routed to perfboard pads -->
+          <path d="M ${cx} ${cy - 12} L ${cx} ${cy - 6}" stroke="url(#tsopLeadGrad)" stroke-width="3.6" stroke-linecap="butt" />
+          <path d="M ${cx - 24} ${cy + 12} L ${cx - 24} ${cy + 9.5} L ${cx - 10} ${cy + 9.5} L ${cx - 10} ${cy + 6}" fill="none" stroke="url(#tsopLeadGrad)" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M ${cx + 24} ${cy + 12} L ${cx + 24} ${cy + 9.5} L ${cx + 10} ${cy + 9.5} L ${cx + 10} ${cy + 6}" fill="none" stroke="url(#tsopLeadGrad)" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Molded Black Epoxy SOT-23-3 Body -->
+          <rect x="${cx - 17}" y="${cy - 8.5}" width="34" height="17" rx="1.8"
+                fill="#111827" stroke="#a855f7" stroke-width="1.2" filter="url(#shadow)" />
+          <rect x="${cx - 15.2}" y="${cy - 6.7}" width="30.4" height="13.4" rx="1"
+                fill="#0b0f19" stroke="#334155" stroke-width="0.6" />
+
+          <!-- Pin 1 (Gate) Dot -->
+          <circle cx="${cx - 11.5}" cy="${cy + 3.5}" r="1.4" fill="#e9d5ff" />
+
+          <!-- Laser Top Marking (AO3401A = A19T) -->
+          <text x="${cx + 1}" y="${cy - 0.6}" fill="#f8fafc" font-size="6.4" font-weight="900" font-family="monospace" text-anchor="middle" letter-spacing="0.4">A19T</text>
+          <text x="${cx + 1}" y="${cy + 4.8}" fill="#c084fc" font-size="4.3" font-weight="700" font-family="monospace" text-anchor="middle">AO3401</text>
         </g>
       `;
     }
@@ -6704,6 +6803,25 @@
           pins.push(c.col + '_' + (c.row + 1));
           pins.push(c.col + '_' + (c.row + 2));
         }
+      } else if (c.type === 'pmos_sot23') {
+        // Order: [Pin 1: G, Pin 2: S, Pin 3: D]
+        if (rot === 0) {
+          pins.push(c.col + '_' + (c.row + 1));
+          pins.push(getColName(cIdx + 2) + '_' + (c.row + 1));
+          pins.push(getColName(cIdx + 1) + '_' + c.row);
+        } else if (rot === 90) {
+          pins.push(c.col + '_' + c.row);
+          pins.push(c.col + '_' + (c.row + 2));
+          pins.push(getColName(cIdx + 1) + '_' + (c.row + 1));
+        } else if (rot === 180) {
+          pins.push(getColName(cIdx + 2) + '_' + c.row);
+          pins.push(c.col + '_' + c.row);
+          pins.push(getColName(cIdx + 1) + '_' + (c.row + 1));
+        } else {
+          pins.push(getColName(cIdx + 1) + '_' + (c.row + 2));
+          pins.push(getColName(cIdx + 1) + '_' + c.row);
+          pins.push(c.col + '_' + (c.row + 1));
+        }
       } else if (c.type === 'button') {
         const wHoles = isHoriz ? 3 : 2;
         const hHoles = isHoriz ? 2 : 3;
@@ -6948,6 +7066,7 @@
         oled_ssd1306: '0.96" I2C OLED (SSD1306)',
         q1: '2N2222 Transistor',
         pmos: 'P-MOSFET (AO3401)',
+        pmos_sot23: 'P-MOSFET AO3401 SMD (SOT-23-3)',
         rx1: 'TSOP38238 Receiver',
         button: 'Tactile Switch',
         slide_switch: 'Slide Switch SPDT',
@@ -6983,6 +7102,7 @@
         oled_ssd1306: 'DISP',
         q1: 'Q',
         pmos: 'Q',
+        pmos_sot23: 'Q',
         rx1: 'RX',
         button: 'SW',
         slide_switch: 'SW',
@@ -7014,7 +7134,7 @@
         col: startCol,
         row: startRow,
         rotation: (type === 'pico' ? 90 : 0),
-        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (BATTERY_SPECS[type] ? BATTERY_SPECS[type].defaultVal : (type === 'batt_indicator_1s' ? '3.3-4.2V' : (type === 'piezo_disc' ? '35mm' : (type === 'rgb_strip' ? 'WS2812B' : (type === 'oled_ssd1306' ? '0x3C' : (type === 'pcf8575' ? '0x20' : '')))))))),
+        val: (type === 'resistor' ? '220Ω' : (type === 'button' ? 'K' : (BATTERY_SPECS[type] ? BATTERY_SPECS[type].defaultVal : (type === 'batt_indicator_1s' ? '3.3-4.2V' : (type === 'piezo_disc' ? '35mm' : (type === 'rgb_strip' ? 'WS2812B' : (type === 'oled_ssd1306' ? '0x3C' : (type === 'pmos_sot23' ? 'AO3401A' : (type === 'pcf8575' ? '0x20' : ''))))))))),
         ...(type === 'rgb_strip' ? { leds: 8 } : {}),
         ...(type === 'eyelet' ? { label: 'TP' } : {}),
         ...(type === 'module_box' ? { label: 'MODULE', cols: 5, rows: 5 } : {})
@@ -7047,6 +7167,10 @@
       if (t === 'q1' || t === 'pmos' || t === 'resistor' || t === 'slide_switch') {
         if (axis === 'h') return (rot === 0 ? 180 : (rot === 180 ? 0 : rot));
         if (axis === 'v') return (rot === 90 ? 270 : (rot === 270 ? 90 : rot));
+      }
+      if (t === 'pmos_sot23') {
+        if (axis === 'v') return (rot === 0 ? 180 : (rot === 180 ? 0 : rot));
+        if (axis === 'h') return (rot === 90 ? 270 : (rot === 270 ? 90 : rot));
       }
       return rot;
     }
@@ -7828,6 +7952,21 @@
               <span class="prop-value" style="color:#38bdf8; font-size:11px;">${(c.leadExt || 0) > 0 ? 'Extended Standoff Level' : 'Standard Board Level'}</span>
             </div>
           `;
+        } else if (c.type === 'pmos_sot23') {
+          customFields = `
+            <div class="prop-row" style="margin-top:6px;">
+              <span class="prop-label">Package:</span>
+              <span class="prop-value" style="color:#c084fc; font-weight:700;">SOT-23-3 SMD (TO-236-3)</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Marking:</span>
+              <span class="prop-value" style="color:#38bdf8; font-weight:700;">A19T (AO3401A, -30V/-4A)</span>
+            </div>
+            <div class="prop-row" style="margin-top:4px;">
+              <span class="prop-label">Pinout:</span>
+              <span class="prop-value" style="color:#f59e0b; font-weight:700;">1:G · 2:S · 3:D (Top View)</span>
+            </div>
+          `;
         } else if (c.type === 'rgb_led') {
           customFields = `
             <div class="prop-row" style="margin-top:6px;">
@@ -8381,6 +8520,9 @@
       }
       if (c.type === 'pmos') {
         return 'Logic-Level P-MOSFET (AO3401)';
+      }
+      if (c.type === 'pmos_sot23') {
+        return 'P-MOSFET AO3401A SMD (SOT-23-3, A19T)';
       }
       if (c.type === 'rx1') {
         return 'IR Receiver (TSOP38238)';
@@ -9559,6 +9701,9 @@
         } else if (c.type === 'q1' || c.type === 'pmos') {
           const rawNames = c.type === 'pmos' ? ['D', 'G', 'S'] : ['C', 'B', 'E'];
           const names = rev ? [...rawNames].reverse() : rawNames;
+          pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: names[i], optional: false }));
+        } else if (c.type === 'pmos_sot23') {
+          const names = ['G', 'S', 'D'];
           pins.forEach((hk, i) => pushPin(hk, { compId: c.id, ref, type: c.type, pinName: names[i], netRole: names[i], optional: false }));
         } else if (c.type === 'rx1') {
           const names = rev ? ['Vs', 'GND', 'OUT'] : ['OUT', 'GND', 'Vs'];
